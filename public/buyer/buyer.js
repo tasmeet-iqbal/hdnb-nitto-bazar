@@ -648,12 +648,20 @@
   }
 
   function addToCart(p, qty) {
+    // One order carries one seller (server enforces it too): adding from a second
+    // shop offers to clear the cart first, the standard marketplace pattern.
+    var pSeller = p.seller_id != null ? String(p.seller_id) : null;
+    if (pSeller && state.cart.length && state.cart[0].seller_id != null && String(state.cart[0].seller_id) !== pSeller) {
+      var swap = window.confirm('আপনার কার্টে অন্য দোকানের পণ্য আছে। কার্ট খালি করে এই পণ্যটি যোগ করবেন?\nYour cart has items from another shop. Clear it and add this item?');
+      if (!swap) return;
+      state.cart = [];
+    }
     var existing = null;
     for (var i = 0; i < state.cart.length; i++) { if (String(state.cart[i].product_id) === String(p.id)) { existing = state.cart[i]; break; } }
     if (existing) { existing.qty = Math.min(existing.qty + qty, existing.stock_qty || 99); }
     else {
       state.cart.push({
-        product_id: p.id, name_bn: bnName(p), name_en: enName(p), price: Number(p.price) || 0,
+        product_id: p.id, seller_id: p.seller_id != null ? p.seller_id : null, name_bn: bnName(p), name_en: enName(p), price: Number(p.price) || 0,
         image: resolveImagePath(p) || '', category: p.category || '', seller_name: p.seller_name || '', stock_qty: Number(p.stock_qty) || 99, qty: qty
       });
     }

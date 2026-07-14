@@ -8,9 +8,13 @@
     "seed": "node --no-warnings=ExperimentalWarning seed/seed.js",
     "verify": "node --no-warnings=ExperimentalWarning seed/verify.js",
     "start": "node --no-warnings=ExperimentalWarning server/server.js",
-    "test": "node --no-warnings=ExperimentalWarning -e \"console.log('no tests yet (owned by C1)')\""
+    "lint": "node --no-warnings=ExperimentalWarning scripts/lint-content.js",
+    "test": "playwright test"
   },
   "dependencies": {
     "express": "^4.22.2"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.61.1"
   }
 }

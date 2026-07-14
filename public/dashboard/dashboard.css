@@ -231,3 +231,8 @@ body { background: var(--nb-bg); }
   .dash-funnel-row { grid-template-columns: 1fr; }
   .dash-funnel-meta { align-items: flex-start; }
 }
+
+/* Hub link (C2 finding S4) */
+.dash-topbar { display: flex; }
+.dash-hub-link { margin-left: auto; align-self: center; font-size: 13px; color: var(--nb-grey); text-decoration: none; }
+.dash-hub-link:hover { color: var(--nb-ink); text-decoration: underline; }

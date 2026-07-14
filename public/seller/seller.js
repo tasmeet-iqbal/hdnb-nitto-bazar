@@ -148,6 +148,7 @@
   function buildShell() {
     var app = document.getElementById('sc-app');
     app.innerHTML = '';
+    app.classList.add('sc-ready'); // enables the 100vh shell (see seller.css)
 
     var top = el('header', { class: 'nb-topbar', 'data-testid': 'seller-topbar' }, [
       wordmark(),
@@ -156,7 +157,8 @@
       el('span', { class: 'sc-seller-name', 'data-testid': 'seller-name' }, [
         document.createTextNode('Logged in as '),
         el('strong', { id: 'sc-seller-name-value', text: 'Seller' })
-      ])
+      ]),
+      el('a', { class: 'sc-hub-link', href: '../index.html', 'data-testid': 'seller-hub-link', text: 'Hub' })
     ]);
     app.appendChild(top);
 

@@ -27,10 +27,16 @@
 html, body { height: 100%; }
 
 #sc-app {
-  min-height: 100vh;
   display: flex;
   flex-direction: column;
 }
+/* Only reserve the viewport once the shell has been built (seller.js adds .sc-ready);
+   a pre-login #sc-app reserving 100vh pushes the shared login stage (mounted on body)
+   a full viewport below the fold. Not :empty, whitespace text nodes defeat it. */
+#sc-app.sc-ready { min-height: 100vh; }
+
+.sc-hub-link { margin-left: 16px; font-size: 13px; color: var(--nb-grey); text-decoration: none; }
+.sc-hub-link:hover { color: var(--nb-ink); text-decoration: underline; }
 
 .sc-portal-label {
   font-size: 13px;

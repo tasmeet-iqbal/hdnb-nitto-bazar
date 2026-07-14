@@ -106,7 +106,7 @@ body.cx-body {
 
 /* ---------- Results pane ---------- */
 
-.cx-pane-results { min-height: 420px; }
+.cx-pane-results { min-height: 420px; min-width: 0; }
 
 /* Big single-number readout: an intentional exception to the 14px body-text
    floor, per the work order's back-of-the-room legibility requirement. */

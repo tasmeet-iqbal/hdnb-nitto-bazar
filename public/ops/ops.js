@@ -136,6 +136,7 @@
       class: 'ops-topbar-persona', 'data-testid': 'ops-persona',
       text: 'Signed in as ops@nittobazar.example'
     }));
+    bar.appendChild(el('a', { class: 'ops-hub-link', href: '../index.html', 'data-testid': 'ops-hub-link', text: 'Hub' }));
     return bar;
   }
 

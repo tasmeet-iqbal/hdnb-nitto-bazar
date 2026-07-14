@@ -596,15 +596,11 @@ function main() {
   phase('app_reviews');
 
   // ---------- demo personas: 4 in-flight July orders ----------
-  // DEVIATION (documented): numbers.md section 12 asks for 4 seeded in-flight July
-  // orders so queues look alive. Work-order acceptance #6 requires
-  // "SELECT COUNT(*) FROM orders" to return exactly 206600, which those 4 extra
-  // order rows would break (206604). The exact-count invariant is the teaching
-  // point and an explicit gate, so it wins: the 4 rows are not seeded. Queues are
-  // populated live by the happy-path demo (buyer places an order). The builder is
-  // kept below (commented call) so it can be re-enabled if the count rule changes.
-  // emitJulyInflight();
-  // phase('July in-flight demo orders');
+  // V57 scopes to placed_at < '2026-07-01', so these July rows cannot move any
+  // asserted figure. They exist so seller/ops/rider queues look alive on a fresh
+  // reset (numbers.md section 12) instead of empty until the first live demo.
+  emitJulyInflight();
+  phase('July in-flight demo orders');
 
   txEnd();
 

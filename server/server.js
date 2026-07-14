@@ -104,7 +104,7 @@ app.get('/api/products', (req, res) => {
   if (search) { where.push('(p.name LIKE ? OR p.name_bn LIKE ?)'); params.push('%' + search + '%', '%' + search + '%'); }
   const whereSql = where.length ? 'WHERE ' + where.join(' AND ') : '';
   const rows = all(
-    `SELECT p.id, p.name, p.name_bn, p.category, p.price, p.stock_qty, p.image, s.name AS seller_name
+    `SELECT p.id, p.name, p.name_bn, p.category, p.price, p.stock_qty, p.image, p.seller_id, s.name AS seller_name
      FROM products p JOIN sellers s ON p.seller_id = s.id
      ${whereSql}
      ORDER BY CASE WHEN p.id <= 16 THEN 0 ELSE 1 END, p.id
@@ -150,6 +150,7 @@ app.post('/api/orders', (req, res) => {
     if (!p) return res.status(400).json({ error: 'product_not_found', product_id: pid });
     if (p.stock_qty < qty) return res.status(400).json({ error: 'out_of_stock', product_id: pid, available: p.stock_qty });
     if (sellerId === null) sellerId = p.seller_id;
+    else if (sellerId !== p.seller_id) return res.status(400).json({ error: 'multi_seller_cart', message: 'One order carries items from one seller only.' });
     itemTotal += p.price * qty;
     resolved.push({ pid, qty, price: p.price });
   }
@@ -312,7 +313,7 @@ app.get('/api/ops/agents', (req, res) => {
   const params = [];
   if (city) { where.push('city = ?'); params.push(city); }
   const rows = all(
-    `SELECT id, name, city, onboarded_via FROM delivery_agents WHERE ${where.join(' AND ')} ORDER BY id LIMIT 200`, params);
+    `SELECT id, name, city, onboarded_via FROM delivery_agents WHERE ${where.join(' AND ')} ORDER BY (id = 999003) DESC, id LIMIT 200`, params);
   res.json({ agents: rows });
 });
 
