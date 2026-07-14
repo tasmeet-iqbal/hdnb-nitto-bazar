@@ -1,0 +1,159 @@
+/* ============================================================================
+   docs.css: page-specific rules for the documents tile (the reading room).
+   Loads on top of ../cases/cases.css, which supplies the shared document-world
+   tokens (--doc-*), the memo/index components, and the print stylesheet. This
+   file only adds what cases.css does not already have: section grouping on
+   the reading-room index, the interview transcript layout, and the voice of
+   the customer reader list. No new colors: everything here uses the existing
+   --doc-* tokens, so the "one neutral border" rule holds here too.
+   ============================================================================ */
+
+/* ---- reading-room index: grouped sections ---- */
+.docs-group { margin: 0 0 40px; }
+.docs-group:last-of-type { margin-bottom: 0; }
+.docs-group-title {
+  font-family: var(--doc-sans);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: var(--doc-ink);
+  margin: 0 0 12px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--doc-hair);
+}
+.docs-group-note {
+  font-family: var(--doc-sans);
+  font-size: 12.5px;
+  color: var(--doc-grey-light);
+  margin: 10px 2px 0;
+}
+
+/* ---- email header variant (Support request reads as a note, not a memo) ---- */
+.memo-meta p span.memo-label.is-wide { width: 70px; }
+
+/* ---- interview transcript pack ---- */
+.transcript-list { margin: 0; padding: 0; list-style: none; }
+.transcript {
+  border: 1px solid var(--doc-hair);
+  background: var(--doc-paper);
+  padding: 20px 24px;
+  margin: 0 0 18px;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+.transcript:last-child { margin-bottom: 0; }
+.transcript-meta {
+  font-family: var(--doc-sans);
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+  color: var(--doc-grey);
+  margin: 0 0 14px;
+}
+.transcript-turn {
+  margin: 0 0 10px;
+  max-width: 68ch;
+}
+.transcript-turn:last-child { margin-bottom: 0; }
+.transcript-speaker {
+  display: block;
+  font-family: var(--doc-sans);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .05em;
+  text-transform: uppercase;
+  color: var(--doc-grey);
+  margin: 0 0 3px;
+}
+.transcript-turn.is-probe {
+  padding-left: 14px;
+  border-left: 2px solid var(--doc-hair);
+}
+.transcript-turn.is-probe .transcript-speaker { color: var(--doc-ink); }
+
+/* ---- voice of the customer: reader list ---- */
+.voc-toolbar-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 4px 0 28px;
+}
+.voc-link-btn {
+  font-family: var(--doc-sans);
+  font-size: 12.5px;
+  font-weight: 700;
+  letter-spacing: .01em;
+  text-decoration: none;
+  color: var(--doc-ink);
+  border: 1px solid var(--doc-hair);
+  background: var(--doc-paper);
+  border-radius: 6px;
+  padding: 8px 14px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: border-color var(--doc-t) ease;
+}
+.voc-link-btn:hover { border-color: var(--doc-ink); }
+
+.voc-list { margin: 0 0 8px; padding: 0; list-style: none; }
+.voc-item {
+  border: 1px solid var(--doc-hair);
+  background: var(--doc-paper);
+  padding: 16px 20px;
+  margin: 0 0 12px;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+.voc-item:last-child { margin-bottom: 0; }
+.voc-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 8px;
+  font-family: var(--doc-sans);
+}
+.voc-tag {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .05em;
+  text-transform: uppercase;
+  color: var(--doc-grey);
+  border: 1px solid var(--doc-hair);
+  border-radius: 4px;
+  padding: 3px 8px;
+  white-space: nowrap;
+}
+.voc-ref {
+  font-size: 12px;
+  color: var(--doc-grey-light);
+}
+.voc-body { margin: 0; max-width: 68ch; }
+
+.voc-outlier {
+  border: 1px solid var(--doc-hair);
+  background: var(--doc-tint);
+  padding: 20px 24px;
+  margin: 0 0 28px;
+}
+.voc-outlier .voc-meta { margin-bottom: 10px; }
+.voc-outlier-label {
+  display: block;
+  font-family: var(--doc-sans);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .07em;
+  text-transform: uppercase;
+  color: var(--doc-grey);
+  margin: 0 0 10px;
+}
+
+/* ---- sensitivity table cell styling (Marketing proposal) ---- */
+.memo-table td.is-base-case { font-weight: 700; background: var(--doc-tint); }
+
+@media print {
+  .voc-toolbar-row { display: none; }
+}
