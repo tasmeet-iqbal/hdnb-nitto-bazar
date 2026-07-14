@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>P2: Cart size below target, Nitto Bazar</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="cases.css">
+</head>
+<body>
+
+<div class="doc-toolbar">
+  <a class="doc-back" href="index.html" data-testid="case-p2-back">Back to case list</a>
+  <div class="doc-toolbar-actions">
+    <button type="button" class="doc-print" data-testid="case-p2-print">Print</button>
+  </div>
+</div>
+
+<main>
+<article class="memo" data-testid="case-p2-memo">
+  <p class="memo-classification">Nitto Bazar internal</p>
+
+  <div class="memo-meta">
+    <p><span class="memo-label">To</span> Product leadership</p>
+    <p><span class="memo-label">From</span> Product (PM desk)</p>
+    <p><span class="memo-label">Date</span> 8 July 2026</p>
+    <p><span class="memo-label">Re</span> Cart size below target</p>
+  </div>
+
+  <div class="memo-title-row">
+    <h1 class="memo-title">P2: Cart size below target</h1>
+    <span class="memo-depth">Full</span>
+  </div>
+
+  <section class="memo-section" data-testid="case-p2-section-1">
+    <h2><span class="memo-num">1</span> Current constraint</h2>
+    <p>Average order value is 450 BDT against a 500 BDT target<sup class="fn"><a href="#case-p2-fn1" data-testid="case-p2-cite-1">[1]</a></sup>. Several campaigns have run this year without moving it.</p>
+  </section>
+
+  <section class="memo-section" data-testid="case-p2-section-2">
+    <h2><span class="memo-num">2</span> What we analysed</h2>
+    <p>The June order value distribution across the standard bands, and the arithmetic behind three candidate levers to close the gap: checkout add-ons, product recommendations, and free delivery above a threshold.</p>
+  </section>
+
+  <section class="memo-section" data-testid="case-p2-section-3">
+    <h2><span class="memo-num">3</span> Findings</h2>
+    <p>Orders split into three bands. Under 400 BDT: 15,000 orders, 30% of the month<sup class="fn"><a href="#case-p2-fn2" data-testid="case-p2-cite-2">[2]</a></sup>. 400 to 499 BDT: 16,000 orders, 32%<sup class="fn"><a href="#case-p2-fn3" data-testid="case-p2-cite-3">[3]</a></sup>. 500 BDT and above: 19,000 orders, already 38%<sup class="fn"><a href="#case-p2-fn4" data-testid="case-p2-cite-4">[4]</a></sup>. More than a third of orders already clear the target on their own. The average is held down by the bottom two bands, which together are 62% of volume.</p>
+  </section>
+
+  <section class="memo-section" data-testid="case-p2-section-4">
+    <h2><span class="memo-num">4</span> Root cause</h2>
+    <p>There is no single behavior driving the gap. This is a distribution problem, not a friction problem: most orders are sized to what the buyer came for, and nothing in the current checkout or catalog experience prompts a buyer to add anything once they have it.</p>
+  </section>
+
+  <section class="memo-section" data-testid="case-p2-section-5">
+    <h2><span class="memo-num">5</span> Size of the problem</h2>
+    <p>Closing the 50 BDT gap across 50,000 monthly orders<sup class="fn"><a href="#case-p2-fn5" data-testid="case-p2-cite-5">[5]</a></sup> is worth 2,500,000 BDT of GMV a month, roughly 375,000 BDT of commission at the standard rate. That is the ceiling, not a forecast. No lever closes the gap for every order.</p>
+  </section>
+
+  <section class="memo-section" data-testid="case-p2-section-6">
+    <h2><span class="memo-num">6</span> Options considered</h2>
+    <div class="memo-table-wrap">
+      <table class="memo-table" data-testid="case-p2-options-table">
+        <thead>
+          <tr><th scope="col">Option</th><th scope="col">Build size</th><th scope="col">Effect</th><th scope="col">Cost</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="is-recommended">A. Add-ons at checkout ("add a phone case, 80 BDT")</td>
+            <td>S</td>
+            <td>Modest lift on a subset of orders</td>
+            <td>Near zero</td>
+          </tr>
+          <tr>
+            <td class="is-recommended">B. "Users also bought" recommendations</td>
+            <td>M</td>
+            <td>Broader lift, touches more orders</td>
+            <td>Engineering time to build and maintain a recommendation service</td>
+          </tr>
+          <tr>
+            <td class="is-rejected">C. Free delivery above 500 BDT</td>
+            <td class="is-rejected">S build</td>
+            <td class="is-rejected">Largest apparent lift</td>
+            <td class="is-rejected">Value destroying, see below</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p>Option C looks like the best return for the build size. It is not.</p>
+
+    <div class="memo-callout" data-testid="case-p2-option-c-math">
+      <span class="memo-callout-label">Option C arithmetic</span>
+      <p>19,000 orders already sit above 500 BDT<sup class="fn"><a href="#case-p2-fn6" data-testid="case-p2-cite-6">[6]</a></sup>. Under this option they get free delivery for nothing: 19,000 x 60 BDT = 1,140,000 BDT a month of pure giveaway.</p>
+      <p>Optimistically, 6,000 orders from the 400 to 499 band cross the threshold, each rising by about 30 BDT: plus 180,000 BDT GMV, about 27,000 BDT of incremental commission. Those 6,000 orders also now receive free delivery: minus 360,000 BDT.</p>
+      <p>Net: roughly minus 1,470,000 BDT a month, and AOV goes up<sup class="fn"><a href="#case-p2-fn7" data-testid="case-p2-cite-7">[7]</a></sup>. The metric improves and the business loses money.</p>
+    </div>
+  </section>
+
+  <section class="memo-section" data-testid="case-p2-section-7">
+    <h2><span class="memo-num">7</span> Recommendation</h2>
+    <p>Option A now, option B next. Reject option C on the arithmetic above. It raises the metric we are trying to move while destroying more value than it creates.</p>
+  </section>
+
+  <section class="memo-section" data-testid="case-p2-section-8">
+    <h2><span class="memo-num">8</span> Success metrics</h2>
+    <p>Average order value, currently 450 BDT<sup class="fn"><a href="#case-p2-fn8" data-testid="case-p2-cite-8">[8]</a></sup>. Attach rate on the checkout add-on, the share of orders that include at least one add-on item. Contribution per order, not GMV per order alone, since option C is a reminder that a rising average can still lose money once delivery cost is netted out.</p>
+  </section>
+
+  <section class="memo-section" data-testid="case-p2-section-9">
+    <h2><span class="memo-num">9</span> What we are not claiming</h2>
+    <ul>
+      <li>Attach-rate lift for option A is unproven. Nothing like it has run on this platform, so there is no historical baseline for how many buyers add an 80 BDT item at checkout.</li>
+      <li>The 6,000-order crossover estimate for option C is a modeling assumption, not a measurement. No buyer has ever been offered free delivery here, so we do not know the true elasticity.</li>
+      <li>Option B's engineering cost and ongoing recommendation quality are not sized in this memo. A real estimate needs a scoping pass with engineering.</li>
+      <li>The band split is a June snapshot. Whether it holds through the rest of the year is not something this data can tell us.</li>
+    </ul>
+  </section>
+
+  <footer class="memo-footnotes" data-testid="case-p2-footnotes">
+    <h3>Notes</h3>
+    <ol>
+      <li id="case-p2-fn1">[1] V03: June AOV, data console.</li>
+      <li id="case-p2-fn2">[2] V05: Band under 400, data console.</li>
+      <li id="case-p2-fn3">[3] V06: Band 400 to 499, data console.</li>
+      <li id="case-p2-fn4">[4] V07: Band 500 plus, data console.</li>
+      <li id="case-p2-fn5">[5] V01: June orders, data console.</li>
+      <li id="case-p2-fn6">[6] V07: Band 500 plus, data console.</li>
+      <li id="case-p2-fn7">[7] internal estimate, not in the sandbox database. Option C was never launched, so no discount or waived delivery fee exists in the seeded data. The 60 BDT delivery cost per run is the platform's standard cost, confirmed at V48. Every other figure in this block, the 6,000-order crossover, the GMV and commission gain, and the net, is a model built on that constant, not a query result.</li>
+      <li id="case-p2-fn8">[8] V03: June AOV, data console.</li>
+    </ol>
+  </footer>
+</article>
+</main>
+
+<script src="cases.js"></script>
+</body>
+</html>

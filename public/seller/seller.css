@@ -1,0 +1,242 @@
+/*
+  seller.css: page-specific layout for the NittoBazar seller portal.
+
+  Rules of the house (matches ../shared/nitto.css and the build contract):
+  - Colours, radii and fonts come ONLY from nitto.css tokens via var(--nb-*). No
+    hardcoded Nitto hex here (never fork token values).
+  - One uniform neutral border on cards and tables. No colored accent stripes, no
+    tinted decorative fills. Colour carries meaning only: status pills (from
+    nitto.css), the active nav item, and the primary action button (Accept).
+  - Quality bar for this surface: desktop, dense, workmanlike, fewer refinements
+    than the buyer app. Tables over cards. English UI.
+
+  Class map (sc- = seller-center local):
+    .sc-body / .sc-nav / .sc-main     two-pane shell below the shared .nb-topbar
+    .sc-nav-item                      left nav entry (Orders / Products / Payouts)
+    .sc-page-head / .sc-page-title    per-screen heading
+    .sc-toolbar / .sc-search          products search bar
+    .sc-table-scroll                  horizontal scroll guard around wide tables
+    .sc-row-btn                       compact action button sized for table rows
+    .sc-pagination                    products page footer (P3 prop: friction, not polish)
+    .sc-pending / .sc-avg-line        payouts pending bucket + dull summary line
+    .sc-modal-scrim / .sc-modal       the stock-edit modal (P3 prop: single-SKU only)
+*/
+
+/* ---------- Page shell ---------- */
+
+html, body { height: 100%; }
+
+#sc-app {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.sc-portal-label {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--nb-grey);
+  padding-left: 14px;
+  margin-left: 6px;
+  border-left: 1px solid var(--nb-hair);
+}
+
+.sc-seller-name {
+  font-size: 13px;
+  color: var(--nb-grey);
+  white-space: nowrap;
+}
+.sc-seller-name strong { color: var(--nb-ink); font-weight: 600; }
+
+.sc-body {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+}
+
+.sc-nav {
+  flex: 0 0 auto;
+  width: 208px;
+  background: var(--nb-white);
+  border-right: 1px solid var(--nb-hair);
+  padding: 14px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+.sc-nav-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 10px 22px;
+  border: none;
+  background: transparent;
+  color: var(--nb-grey);
+  font: inherit;
+  font-size: 13.5px;
+  font-weight: 500;
+  text-align: left;
+  cursor: pointer;
+}
+.sc-nav-item svg { flex: 0 0 auto; color: inherit; }
+.sc-nav-item:hover { background: var(--nb-bg); color: var(--nb-ink); }
+.sc-nav-item.is-active {
+  color: var(--nb-primary);
+  background: rgba(14, 122, 110, .08);
+  font-weight: 600;
+}
+
+.sc-main {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow-y: auto;
+  padding: 24px 28px 40px;
+}
+
+.sc-page-head { margin-bottom: 16px; }
+.sc-page-title { font-size: 18px; font-weight: 700; margin: 0 0 3px; letter-spacing: -.01em; }
+.sc-page-sub { font-size: 13px; color: var(--nb-grey); margin: 0; }
+
+/* ---------- Toolbar / search ---------- */
+
+.sc-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+  flex-wrap: wrap;
+}
+.sc-search {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 280px;
+  max-width: 100%;
+  height: 36px;
+  padding: 0 12px;
+  border: 1px solid var(--nb-hair);
+  border-radius: var(--nb-radius-sm);
+  background: var(--nb-white);
+  color: var(--nb-grey);
+}
+.sc-search:focus-within { border-color: var(--nb-primary); }
+.sc-search svg { flex: 0 0 auto; color: var(--nb-grey-light); }
+.sc-search input {
+  flex: 1;
+  min-width: 0;
+  border: none;
+  outline: none;
+  background: transparent;
+  font: inherit;
+  font-size: 13px;
+  color: var(--nb-ink);
+}
+.sc-search input::placeholder { color: var(--nb-grey-light); }
+
+/* ---------- Tables ---------- */
+
+.sc-table-scroll { overflow-x: auto; }
+.sc-table-scroll .nb-table { min-width: 640px; }
+
+.sc-row-btn { height: 30px; padding: 0 12px; font-size: 12.5px; }
+
+/* ---------- Pagination (products) ---------- */
+
+.sc-pagination {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 12px;
+  font-size: 12.5px;
+  color: var(--nb-grey);
+}
+.sc-pagination .sc-row-btn { width: 30px; padding: 0; }
+
+/* ---------- Empty / loading / error states ---------- */
+
+.sc-loading, .sc-empty {
+  padding: 44px 20px;
+  text-align: center;
+  color: var(--nb-grey);
+  font-size: 13px;
+}
+.sc-empty svg { color: var(--nb-grey-light); margin-bottom: 10px; }
+.sc-empty p { margin: 0; }
+
+.sc-err {
+  margin: 0 0 14px;
+  padding: 10px 14px;
+  border: 1px solid var(--nb-hair);
+  border-radius: var(--nb-radius);
+  background: var(--nb-white);
+  color: var(--nb-status-cancelled);
+  font-size: 13px;
+}
+
+/* ---------- Payouts ---------- */
+
+.sc-pending {
+  display: flex;
+  align-items: center;
+  gap: 40px;
+  padding: 16px 20px;
+  margin-bottom: 16px;
+}
+.sc-pending-item { display: flex; flex-direction: column; gap: 3px; }
+.sc-pending-label { font-size: 12px; color: var(--nb-grey); }
+.sc-pending-value { font-size: 20px; font-weight: 700; letter-spacing: -.01em; }
+
+.sc-avg-line { font-size: 13px; color: var(--nb-ink); margin: 0 0 12px; }
+
+.sc-days-slow { font-weight: 700; }
+
+/* ---------- Stock-edit modal (P3 prop: the round trip must feel like work) ---------- */
+
+.sc-modal-scrim {
+  position: fixed;
+  inset: 0;
+  background: rgba(26, 29, 35, .45);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  z-index: 50;
+}
+.sc-modal-scrim.is-open { display: flex; }
+
+.sc-modal {
+  width: 100%;
+  max-width: 380px;
+  background: var(--nb-white);
+  border: 1px solid var(--nb-hair);
+  border-radius: var(--nb-radius);
+  box-shadow: var(--nb-shadow-pop);
+  padding: 22px;
+}
+.sc-modal h2 { font-size: 15px; font-weight: 700; margin: 0 0 4px; }
+.sc-modal-sub { font-size: 12.5px; color: var(--nb-grey); margin: 0 0 16px; }
+.sc-modal-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 13px;
+  color: var(--nb-grey);
+  padding: 9px 0;
+  border-bottom: 1px solid var(--nb-hair);
+  margin-bottom: 14px;
+}
+.sc-modal-row strong { color: var(--nb-ink); font-weight: 600; }
+.sc-modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 18px;
+}
+.sc-modal-err { font-size: 12.5px; color: var(--nb-status-cancelled); margin-top: 8px; display: none; }
+
+/* ---------- Login stage inherited from login.js (nb-login-stage) ---------- */
+/* No overrides needed: the shared login card already renders correctly on a
+   plain background outside the phone frame (frame:false for this persona). */

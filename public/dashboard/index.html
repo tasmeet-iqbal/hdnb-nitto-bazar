@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<!--
+  Dashboard: Nitto Bazar Analytics (the exec view).
+  Owns public/dashboard/**. Tokens and base components come from ../shared/nitto.css
+  (owned by A2); dashboard.css holds page-specific refinements only. Single page,
+  no nav, no persona/login: the dashboard summary endpoints are unauthenticated.
+  Honors ?nomotion=1 (see ../shared/common.js and dashboard.js).
+
+  Teaching note: this page's job is to look healthy in aggregate. It shows six KPI
+  tiles, the checkout funnel, and four six-month trend charts (orders, GMV, AOV,
+  tickets). The settlement-days trend and any per-seller-band, promo-funnel, or
+  settlement-histogram cut are deliberately not charted here; those cuts live in
+  the SQL console and the written cases, not on this page.
+-->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nitto Bazar Analytics</title>
+<!-- Empty inline icon suppresses the browser's default /favicon.ico request (no network). -->
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../shared/nitto.css">
+<link rel="stylesheet" href="dashboard.css">
+</head>
+<body>
+
+<header class="nb-topbar dash-topbar">
+  <div class="dash-brand">
+    <svg class="nb-icon dash-brand-icon" aria-hidden="true"><use href="/shared/icons.svg#icon-chart"></use></svg>
+    <span class="dash-brand-text">
+      <span class="dash-brand-title" data-testid="dash-title">Nitto Bazar Analytics</span>
+      <span class="dash-brand-sub" data-testid="dash-subtitle">June 2026</span>
+    </span>
+  </div>
+</header>
+
+<main class="dash-shell" id="dash-shell" data-testid="dash-page">
+
+  <section class="dash-kpi-grid" id="dash-kpi-grid" data-testid="dash-kpi-grid" aria-label="Key metrics">
+    <!-- Six stat tiles injected by dashboard.js: orders, gmv, aov, cancel-rate, settlement, tickets. -->
+  </section>
+
+  <section class="nb-card dash-funnel-card" data-testid="dash-funnel">
+    <div class="dash-funnel-header">
+      <h2 class="dash-funnel-title">Checkout funnel</h2>
+      <p class="dash-funnel-summary" id="dash-funnel-summary" data-testid="dash-funnel-summary"></p>
+    </div>
+    <div class="dash-funnel-rows" id="dash-funnel-rows">
+      <!-- Four funnel rows injected by dashboard.js. -->
+    </div>
+  </section>
+
+  <section class="dash-trends">
+    <h2 class="dash-section-title">Six-month trends</h2>
+    <div class="dash-trends-grid" id="dash-trends-grid">
+      <!-- Four chart cards injected by dashboard.js: orders, gmv, aov, tickets. -->
+    </div>
+  </section>
+
+</main>
+
+<!-- Shared helpers (A2). dashboard.js degrades gracefully if a helper is absent. -->
+<script src="../shared/common.js"></script>
+<script src="dashboard.js"></script>
+</body>
+</html>

@@ -1,0 +1,233 @@
+/* ============================================================================
+   dashboard.css: page-specific refinements for the Nitto Bazar Analytics
+   dashboard. Tokens come from ../shared/nitto.css; nothing here forks a token
+   value. Teal + greys only, per the build contract's dashboard row (no rainbow).
+   ============================================================================ */
+
+body { background: var(--nb-bg); }
+
+/* ---- Topbar: two-line brand (title + "June 2026" subtitle), no nav ---- */
+.dash-topbar {
+  height: auto;
+  min-height: 56px;
+  padding: 14px 32px;
+}
+.dash-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.dash-brand-icon {
+  color: var(--nb-primary);
+  width: 26px;
+  height: 26px;
+}
+.dash-brand-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.3;
+}
+.dash-brand-title {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--nb-ink);
+}
+.dash-brand-sub {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--nb-grey);
+}
+
+/* ---- Page shell ---- */
+.dash-shell {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 28px 32px 64px;
+}
+.dash-section-title {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--nb-ink);
+  margin: 0 0 12px;
+}
+
+/* ---- KPI row: six neutral stat tiles ---- */
+.dash-kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin-bottom: 24px;
+}
+.dash-kpi {
+  padding: 20px 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.dash-kpi-label {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--nb-grey);
+}
+.dash-kpi-value {
+  font-size: 30px;
+  font-weight: 700;
+  line-height: 1.15;
+  color: var(--nb-ink);
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1;
+}
+.dash-kpi-trend {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--nb-grey);
+}
+
+/* ---- Checkout funnel ---- */
+.dash-funnel-card { padding: 24px; margin-bottom: 24px; }
+.dash-funnel-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 18px;
+}
+.dash-funnel-title {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--nb-ink);
+  margin: 0;
+}
+.dash-funnel-summary {
+  font-size: 13px;
+  color: var(--nb-grey);
+  margin: 0;
+}
+.dash-funnel-summary strong { color: var(--nb-ink); font-weight: 700; }
+
+.dash-funnel-rows {
+  display: flex;
+  flex-direction: column;
+}
+.dash-funnel-row {
+  display: grid;
+  grid-template-columns: 176px 1fr 128px;
+  align-items: center;
+  gap: 18px;
+  padding: 11px 0;
+  border-bottom: 1px solid var(--nb-hair);
+}
+.dash-funnel-row:last-child { border-bottom: none; }
+.dash-funnel-label {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--nb-ink);
+}
+.dash-funnel-track {
+  position: relative;
+  height: 26px;
+  background: var(--nb-bg);
+  border-radius: var(--nb-radius-sm);
+  overflow: hidden;
+}
+.dash-funnel-fill {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  background: var(--nb-primary);
+  border-radius: var(--nb-radius-sm);
+  transform-box: fill-box;
+  transform-origin: left center;
+  transform: scaleX(0);
+  transition: transform 700ms cubic-bezier(.22, .61, .36, 1);
+}
+.dash-funnel-fill.is-in { transform: scaleX(1); }
+.dash-funnel-meta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 2px;
+}
+.dash-funnel-count {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--nb-ink);
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1;
+}
+.dash-funnel-pct {
+  font-size: 12px;
+  color: var(--nb-grey);
+}
+
+/* ---- Six-month trends: 2x2 grid of hand-rolled inline SVG charts ---- */
+.dash-trends-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+}
+.dash-chart-card { padding: 20px 20px 12px; }
+.dash-chart-title {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--nb-ink);
+  margin: 0 0 8px;
+}
+.dash-chart-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* Chart primitives (inline SVG, classes applied by dashboard.js) */
+.dash-axis-line { stroke: var(--nb-hair); stroke-width: 1; }
+.dash-baseline { stroke: var(--nb-grey-light); stroke-width: 1; }
+.dash-axis-label {
+  fill: var(--nb-grey);
+  font-family: var(--nb-font);
+  font-size: 12px;
+}
+.dash-series-bar {
+  fill: var(--nb-primary);
+  transform-box: fill-box;
+  transform-origin: bottom center;
+  transform: scaleY(0);
+  transition: transform 700ms cubic-bezier(.22, .61, .36, 1);
+}
+.dash-series-bar.is-in { transform: scaleY(1); }
+.dash-series-line {
+  fill: none;
+  stroke: var(--nb-primary);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: stroke-dashoffset 700ms cubic-bezier(.22, .61, .36, 1);
+}
+.dash-series-dot {
+  fill: var(--nb-white);
+  stroke: var(--nb-primary);
+  stroke-width: 2;
+  opacity: 0;
+  transition: opacity 400ms ease 300ms;
+}
+.dash-series-dot.is-in { opacity: 1; }
+.dash-target-line { stroke: var(--nb-grey-light); stroke-width: 1; stroke-dasharray: 4 4; }
+.dash-target-label { fill: var(--nb-grey); font-family: var(--nb-font); font-size: 12px; }
+.dash-value-callout {
+  fill: var(--nb-ink);
+  font-family: var(--nb-font);
+  font-size: 14px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---- Responsive: keep legible down to a laptop, collapse grids gracefully ---- */
+@media (max-width: 1180px) {
+  .dash-kpi-grid { grid-template-columns: repeat(2, 1fr); }
+  .dash-trends-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 640px) {
+  .dash-kpi-grid { grid-template-columns: 1fr; }
+  .dash-funnel-row { grid-template-columns: 1fr; }
+  .dash-funnel-meta { align-items: flex-start; }
+}

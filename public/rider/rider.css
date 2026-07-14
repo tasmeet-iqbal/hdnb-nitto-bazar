@@ -1,0 +1,395 @@
+/*
+  rider.css: page-specific rules for the NittoBazar rider app.
+
+  Rules of the house (same as buyer.css, plus the rider brief):
+  - Colours and radii come ONLY from nitto.css tokens via var(--nb-*). No hardcoded
+    Nitto hex here (never fork token values).
+  - One uniform neutral border on cards. No colored accent stripes, no tinted
+    decorative fills. Colour carries meaning only: status pills, the COD amount,
+    the primary action button, the completed-delivery check.
+  - RUGGED, not pretty: high contrast, 18px+ base text, huge tap targets (min
+    52px), plain flat surfaces, minimal imagery. A rider reads this outdoors,
+    one-handed, in a hurry.
+  - Bangla-first labels with English secondary. Bengali font fallback stack
+    keeps glyphs from becoming tofu even before the vendored webfont loads.
+
+  Class map (rd- = rider-local):
+    .rd-stage / .rd-fit           page canvas + scaled footprint for the phone frame
+    .rd-app / .rd-body / .rd-hd   in-frame layout: sticky header, scroll body
+    .rd-btn variants               action buttons (primary / ghost / block), 52px+
+    .rd-login                      login screen
+    .rd-list / .rd-card            delivery card list
+    .rd-pickup / .rd-drop          pickup / drop info rows on a card
+    .rd-cod / .rd-prepaid          COD collect line (big, bold) / prepaid badge
+    .rd-pill                       order-state pill (assigned / picked up)
+    .rd-done-row                   collapsed completed-delivery row
+    .rd-empty                      empty state
+    .rd-onboard / .rd-steps        onboarding stepper shell + progress segments
+    .rd-step-panel                 per-step content (icon, heading, body)
+    .rd-checklist / .rd-check-row  documents checklist (step 2)
+    .rd-paper / .rd-paper-*        dense paper-form mock (step 3, P4 prop)
+    .rd-foot                       sticky footer action bar (onboarding back/next)
+*/
+
+/* ---------- Stage and phone scaling (same tuning as buyer, proven at 1366x768 / 1920x1080) ---------- */
+
+.rd-stage {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background: var(--nb-bg);
+  box-sizing: border-box;
+}
+
+:root { --rd-scale: 1; }
+@media (max-height: 900px) { :root { --rd-scale: 0.95; } }
+@media (max-height: 840px) { :root { --rd-scale: 0.88; } }
+@media (max-height: 780px) { :root { --rd-scale: 0.84; } }
+@media (max-height: 720px) { :root { --rd-scale: 0.76; } }
+@media (max-width: 460px)  { :root { --rd-scale: 0.90; } }
+
+.rd-fit {
+  width: calc(390px * var(--rd-scale));
+  height: calc(844px * var(--rd-scale));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.rd-fit > .nb-phone {
+  transform: scale(var(--rd-scale));
+  transform-origin: center center;
+  position: relative;
+}
+
+/* ---------- In-frame app layout ---------- */
+
+.rd-app {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: var(--nb-white);
+  border-radius: inherit;
+  font-family: Inter, "Noto Sans Bengali", "Nirmala UI", system-ui, sans-serif;
+  font-size: 18px;
+  line-height: 1.4;
+  color: var(--nb-ink);
+  -webkit-font-smoothing: antialiased;
+}
+
+.rd-screen { display: flex; flex-direction: column; height: 100%; min-height: 0; }
+
+.rd-body {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  overscroll-behavior: contain;
+  padding: 14px 16px 20px;
+}
+
+.rd-bn { font-family: var(--nb-font-bn); }
+
+/* ---------- Header ---------- */
+
+.rd-hd {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 14px;
+  background: var(--nb-white);
+  border-bottom: 1.5px solid var(--nb-hair);
+}
+.rd-hd-title { font-size: 19px; font-weight: 800; letter-spacing: -0.01em; }
+.rd-hd-sub { font-size: 13px; color: var(--nb-grey); margin-top: 1px; font-weight: 600; }
+
+.rd-iconbtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 52px; height: 52px;
+  border: none;
+  background: transparent;
+  color: var(--nb-ink);
+  cursor: pointer;
+  flex: 0 0 auto;
+  margin: -8px;
+}
+
+.rd-topbar {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 16px 16px 12px;
+  background: var(--nb-white);
+  border-bottom: 1.5px solid var(--nb-hair);
+}
+.rd-wordmark {
+  display: inline-flex; align-items: center; gap: 8px;
+  font-weight: 800; font-size: 19px; letter-spacing: -0.02em;
+  color: var(--nb-primary);
+}
+.rd-wordmark svg { color: var(--nb-primary); flex: 0 0 auto; }
+
+.rd-navlink {
+  display: inline-flex; align-items: center; gap: 6px;
+  border: 1.5px solid var(--nb-hair);
+  border-radius: var(--nb-radius-sm);
+  background: var(--nb-white);
+  color: var(--nb-ink);
+  padding: 8px 12px;
+  min-height: 40px;
+  font: inherit; font-size: 13px; font-weight: 700;
+  cursor: pointer;
+}
+.rd-navlink:hover { border-color: var(--nb-ink); }
+.rd-navlink svg { flex: 0 0 auto; }
+
+/* ---------- Buttons (huge tap targets, minimum 52px) ---------- */
+
+.rd-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  min-height: 52px;
+  padding: 12px 18px;
+  border-radius: var(--nb-radius-sm);
+  border: 1.5px solid transparent;
+  font: inherit; font-size: 18px; font-weight: 700;
+  cursor: pointer;
+  line-height: 1.15;
+}
+.rd-btn-primary { background: var(--nb-primary); color: var(--nb-white); }
+.rd-btn-primary:hover { background: var(--nb-primary-dark); }
+.rd-btn-primary:disabled { opacity: 0.5; cursor: default; }
+.rd-btn-ghost { background: var(--nb-white); color: var(--nb-ink); border-color: var(--nb-hair); }
+.rd-btn-ghost:hover { border-color: var(--nb-ink); }
+.rd-btn-ghost:disabled { opacity: 0.4; cursor: default; }
+.rd-btn-block { width: 100%; }
+.rd-btn .rd-btn-sub { font-size: 12.5px; font-weight: 600; opacity: 0.85; }
+.rd-btn-stack { flex-direction: column; gap: 1px; }
+
+.rd-foot {
+  flex: 0 0 auto;
+  padding: 12px 16px 16px;
+  background: var(--nb-white);
+  border-top: 1.5px solid var(--nb-hair);
+}
+.rd-foot-split { display: flex; align-items: center; gap: 10px; }
+.rd-foot-split .rd-btn { flex: 1; }
+
+/* ---------- Login ---------- */
+
+.rd-login { height: 100%; display: flex; flex-direction: column; justify-content: center; padding: 28px 22px; gap: 20px; background: var(--nb-white); }
+.rd-login-brand { display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center; }
+.rd-login-brand .rd-wordmark { font-size: 24px; }
+.rd-login-brand .rd-wordmark svg { width: 28px; height: 28px; }
+.rd-login-tag { font-size: 14px; color: var(--nb-grey); font-weight: 600; text-align: center; }
+.rd-login-form { display: flex; flex-direction: column; gap: 12px; }
+.rd-field { display: flex; flex-direction: column; gap: 6px; }
+.rd-field label { font-size: 13px; font-weight: 700; color: var(--nb-ink); }
+.rd-field input {
+  min-height: 52px;
+  padding: 10px 14px;
+  border: 1.5px solid var(--nb-hair);
+  border-radius: var(--nb-radius-sm);
+  font: inherit; font-size: 17px; color: var(--nb-ink);
+  background: var(--nb-white);
+}
+.rd-field input:focus { outline: none; border-color: var(--nb-primary); }
+.rd-login-cap { font-size: 12.5px; color: var(--nb-grey-light); text-align: center; font-weight: 600; }
+.rd-login-onboard-link {
+  border: none; background: transparent; color: var(--nb-primary);
+  font: inherit; font-size: 13.5px; font-weight: 700; cursor: pointer;
+  text-decoration: underline; text-underline-offset: 2px; text-align: center;
+  padding: 6px;
+}
+
+/* ---------- Delivery list + card ---------- */
+
+.rd-section-label {
+  font-size: 12.5px; font-weight: 800; letter-spacing: .04em; text-transform: uppercase;
+  color: var(--nb-grey); margin: 4px 0 8px;
+}
+.rd-list { display: flex; flex-direction: column; gap: 14px; }
+
+.rd-card {
+  border: 1.5px solid var(--nb-hair);
+  border-radius: var(--nb-radius);
+  background: var(--nb-white);
+  padding: 14px;
+  display: flex; flex-direction: column; gap: 12px;
+}
+.rd-card-hd { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.rd-card-oid { font-size: 19px; font-weight: 800; }
+
+.rd-pill {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 5px 11px;
+  border-radius: 999px;
+  font-size: 13px; font-weight: 800;
+  color: var(--pc, var(--nb-grey));
+  background: color-mix(in srgb, var(--pc, var(--nb-grey)) 14%, var(--nb-white));
+  white-space: nowrap;
+}
+.rd-pill::before { content: ""; width: 7px; height: 7px; border-radius: 999px; background: var(--pc, var(--nb-grey)); }
+
+.rd-stop { display: flex; align-items: flex-start; gap: 10px; }
+.rd-stop-icon {
+  width: 34px; height: 34px; flex: 0 0 auto;
+  border: 1.5px solid var(--nb-hair);
+  border-radius: var(--nb-radius-sm);
+  display: inline-flex; align-items: center; justify-content: center;
+  color: var(--nb-ink);
+}
+.rd-stop-main { flex: 1; min-width: 0; }
+.rd-stop-label { font-size: 12.5px; font-weight: 800; letter-spacing: .03em; text-transform: uppercase; color: var(--nb-grey); }
+.rd-stop-value { font-size: 17px; font-weight: 700; margin-top: 2px; line-height: 1.3; }
+.rd-stop-sub { font-size: 13.5px; color: var(--nb-grey); margin-top: 1px; }
+
+.rd-pay-block {
+  border: 1.5px solid var(--nb-hair);
+  border-radius: var(--nb-radius-sm);
+  padding: 12px 14px;
+  display: flex; align-items: center; gap: 12px;
+}
+.rd-pay-icon { color: var(--nb-ink); flex: 0 0 auto; }
+.rd-pay-main { flex: 1; min-width: 0; }
+.rd-cod-amount { font-size: 25px; font-weight: 800; color: var(--nb-status-placed); letter-spacing: -0.01em; }
+.rd-cod-sub { font-size: 13px; color: var(--nb-grey); font-weight: 600; margin-top: 2px; }
+.rd-prepaid-label { font-size: 18px; font-weight: 800; color: var(--nb-status-delivered); }
+.rd-prepaid-sub { font-size: 13px; color: var(--nb-grey); font-weight: 600; margin-top: 2px; }
+
+.rd-card-action { margin-top: 2px; }
+.rd-card-err { font-size: 13.5px; color: var(--nb-status-cancelled); font-weight: 700; margin-top: 6px; }
+
+/* ---------- Completed / done row ---------- */
+
+.rd-done-row {
+  display: flex; align-items: center; gap: 12px;
+  border: 1.5px solid var(--nb-hair);
+  border-radius: var(--nb-radius);
+  padding: 12px 14px;
+  background: var(--nb-bg);
+}
+.rd-done-check {
+  width: 30px; height: 30px; flex: 0 0 auto;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--nb-status-delivered) 16%, var(--nb-white));
+  display: inline-flex; align-items: center; justify-content: center;
+  color: var(--nb-status-delivered);
+}
+.rd-done-main { flex: 1; min-width: 0; }
+.rd-done-oid { font-size: 15.5px; font-weight: 800; }
+.rd-done-sub { font-size: 13px; color: var(--nb-grey); font-weight: 600; margin-top: 1px; }
+
+/* ---------- Empty / loading / error ---------- */
+
+.rd-empty { padding: 64px 20px; text-align: center; color: var(--nb-grey); display: flex; flex-direction: column; align-items: center; gap: 14px; }
+.rd-empty svg { width: 48px; height: 48px; color: var(--nb-grey-light); }
+.rd-empty p { font-size: 16px; font-weight: 700; }
+.rd-empty .rd-empty-en { font-size: 13.5px; font-weight: 600; color: var(--nb-grey-light); }
+
+.rd-loading { padding: 56px 24px; text-align: center; color: var(--nb-grey); font-size: 15px; font-weight: 700; }
+.rd-err { margin: 4px 0; padding: 13px 14px; border: 1.5px solid var(--nb-hair); border-radius: var(--nb-radius); color: var(--nb-status-cancelled); font-size: 14px; font-weight: 700; }
+
+/* ---------- Onboarding: stepper ---------- */
+
+.rd-steps { display: flex; gap: 6px; margin: 2px 0 10px; }
+.rd-step-seg { flex: 1; height: 7px; border-radius: 4px; background: var(--nb-hair); }
+.rd-step-seg.is-done { background: var(--nb-primary); }
+.rd-step-count { font-size: 13px; font-weight: 800; color: var(--nb-grey); margin-bottom: 16px; }
+
+.rd-step-panel { display: flex; flex-direction: column; gap: 10px; }
+.rd-step-icon {
+  width: 56px; height: 56px;
+  border: 1.5px solid var(--nb-hair);
+  border-radius: var(--nb-radius);
+  display: inline-flex; align-items: center; justify-content: center;
+  color: var(--nb-ink);
+  margin-bottom: 4px;
+}
+.rd-step-title-bn { font-size: 22px; font-weight: 800; line-height: 1.25; }
+.rd-step-title-en { font-size: 14.5px; color: var(--nb-grey); font-weight: 700; margin-top: -2px; }
+.rd-step-body-bn { font-size: 17px; line-height: 1.55; margin: 6px 0 0; }
+.rd-step-body-en { font-size: 14px; line-height: 1.5; color: var(--nb-grey); margin: 2px 0 0; }
+
+/* ---------- Onboarding: documents checklist (step 2) ---------- */
+
+.rd-checklist { display: flex; flex-direction: column; gap: 2px; margin-top: 6px; }
+.rd-check-row {
+  display: flex; align-items: center; gap: 12px;
+  padding: 12px 4px;
+  border-bottom: 1.5px solid var(--nb-hair);
+}
+.rd-check-row:last-child { border-bottom: none; }
+.rd-check-box {
+  width: 24px; height: 24px; flex: 0 0 auto;
+  border: 2px solid var(--nb-ink);
+  border-radius: 4px;
+}
+.rd-check-text { flex: 1; min-width: 0; }
+.rd-check-bn { font-size: 16.5px; font-weight: 700; line-height: 1.3; }
+.rd-check-en { font-size: 13px; color: var(--nb-grey); font-weight: 600; margin-top: 1px; }
+
+/* ---------- Onboarding: dense paper-form mock (step 3, P4 prop) ----------
+   Deliberately tiny and crowded, an artifact of a physical form, not app
+   copy. Exempt from the 18px reading floor by design (the point is that it
+   reads as tedious at a glance, on a projector, in under two seconds). */
+
+.rd-paper {
+  margin-top: 8px;
+  border: 1.5px solid var(--nb-ink);
+  background: var(--nb-white);
+  padding: 10px;
+  font-family: Georgia, "Noto Sans Bengali", "Times New Roman", serif;
+  color: var(--nb-ink);
+}
+.rd-paper-hd {
+  text-align: center;
+  border-bottom: 1.5px solid var(--nb-ink);
+  padding-bottom: 6px;
+  margin-bottom: 8px;
+}
+.rd-paper-hd .rd-paper-title-bn { font-size: 12.5px; font-weight: 700; font-family: var(--nb-font-bn); }
+.rd-paper-hd .rd-paper-title-en { font-size: 8.5px; letter-spacing: .06em; text-transform: uppercase; color: var(--nb-grey); margin-top: 1px; }
+
+.rd-paper-row { display: flex; gap: 5px; margin-bottom: 5px; }
+.rd-paper-field { flex: 1; min-width: 0; border: 1px solid var(--nb-ink); padding: 3px 4px 4px; }
+.rd-paper-field.is-wide { flex: 2; }
+.rd-paper-label { font-size: 7px; letter-spacing: .02em; color: var(--nb-grey); text-transform: uppercase; }
+.rd-paper-label .rd-paper-label-bn { font-family: var(--nb-font-bn); font-size: 7.5px; color: var(--nb-grey); text-transform: none; }
+.rd-paper-blank { height: 12px; }
+
+.rd-paper-digits { display: flex; gap: 2px; margin-top: 2px; }
+.rd-paper-digit { width: 13px; height: 15px; border: 1px solid var(--nb-ink); flex: 0 0 auto; }
+
+.rd-paper-check-row { display: flex; gap: 12px; align-items: center; margin-top: 3px; }
+.rd-paper-check-opt { display: inline-flex; align-items: center; gap: 4px; font-size: 8px; }
+.rd-paper-check-opt .rd-paper-check-box { width: 9px; height: 9px; border: 1px solid var(--nb-ink); display: inline-block; }
+
+.rd-paper-photobox {
+  width: 100%; height: 46px;
+  border: 1px dashed var(--nb-ink);
+  display: flex; align-items: center; justify-content: center;
+  color: var(--nb-grey-light);
+}
+
+.rd-paper-office {
+  margin-top: 6px;
+  border-top: 1.5px dashed var(--nb-ink);
+  padding-top: 6px;
+}
+.rd-paper-office .rd-paper-title-en { font-size: 7.5px; letter-spacing: .06em; text-transform: uppercase; color: var(--nb-grey); margin-bottom: 4px; }
+
+/* ---------- Motion ---------- */
+
+.rd-screen-anim { animation: rd-fade 200ms ease both; }
+@keyframes rd-fade {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.nomotion .rd-screen-anim { animation: none !important; }

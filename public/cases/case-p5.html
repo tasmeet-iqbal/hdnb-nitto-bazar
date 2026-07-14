@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>P5: Seller payout settlement time, Nitto Bazar</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="cases.css">
+</head>
+<body>
+
+<div class="doc-toolbar">
+  <a class="doc-back" href="index.html" data-testid="case-p5-back">Back to case list</a>
+  <div class="doc-toolbar-actions">
+    <button type="button" class="doc-print" data-testid="case-p5-print">Print</button>
+  </div>
+</div>
+
+<main>
+<article class="memo" data-testid="case-p5-memo">
+  <p class="memo-classification">Nitto Bazar internal</p>
+
+  <div class="memo-meta">
+    <p><span class="memo-label">To</span> Product leadership</p>
+    <p><span class="memo-label">From</span> Product (PM desk)</p>
+    <p><span class="memo-label">Date</span> 8 July 2026</p>
+    <p><span class="memo-label">Re</span> Seller payout settlement time</p>
+  </div>
+
+  <div class="memo-title-row">
+    <h1 class="memo-title">P5: Seller payout settlement time</h1>
+    <span class="memo-depth">Full</span>
+  </div>
+
+  <section class="memo-section" data-testid="case-p5-section-1">
+    <h2><span class="memo-num">1</span> Current constraint</h2>
+    <p>Sellers are churning, and slow settlement comes up as the reason. Average settlement time has moved from 3.1 days to 5.2 days<sup class="fn"><a href="#case-p5-fn1" data-testid="case-p5-cite-1">[1]</a></sup> as the seller base has grown.</p>
+  </section>
+
+  <section class="memo-section" data-testid="case-p5-section-2">
+    <h2><span class="memo-num">2</span> What we analysed</h2>
+    <p>Monthly payout records for settlement time and reconciliation type, seller counts and churn dates, and average GMV per seller, to size what slow settlement is costing in seller retention.</p>
+  </section>
+
+  <section class="memo-section" data-testid="case-p5-section-3">
+    <h2><span class="memo-num">3</span> Findings</h2>
+    <p>1,890 active sellers, 63% of the active base, are currently settling in more than 4 days<sup class="fn"><a href="#case-p5-fn2" data-testid="case-p5-cite-2">[2]</a></sup>. Sellers settling in 4 days or fewer churn at 3.0% a month. Sellers settling in more than 4 days churn at 11.0% a month<sup class="fn"><a href="#case-p5-fn3" data-testid="case-p5-cite-3">[3]</a></sup>. 90% of settlements are routine matches, delivered order against collected payment against standard deductions. Only 10% are genuine exceptions<sup class="fn"><a href="#case-p5-fn4" data-testid="case-p5-cite-4">[4]</a></sup>.</p>
+  </section>
+
+  <section class="memo-section" data-testid="case-p5-section-4">
+    <h2><span class="memo-num">4</span> Root cause</h2>
+    <p>Active sellers grew from 1,100 to 3,000 over six months<sup class="fn"><a href="#case-p5-fn5" data-testid="case-p5-cite-5">[5]</a></sup>. The finance team performing manual reconciliation is still four people. A process sized for 1,100 sellers is now running against nearly three times the volume, and settlement time has moved with it.</p>
+  </section>
+
+  <section class="memo-section" data-testid="case-p5-section-5">
+    <h2><span class="memo-num">5</span> Size of the problem</h2>
+    <p>Applying the 8-point churn gap, 11% minus 3%, to the 1,890 sellers over 4 days is about 152 extra sellers lost a month<sup class="fn"><a href="#case-p5-fn6" data-testid="case-p5-cite-6">[6]</a></sup>. At an average of 7,500 BDT GMV per seller a month<sup class="fn"><a href="#case-p5-fn7" data-testid="case-p5-cite-7">[7]</a></sup>, that is roughly 1,140,000 BDT of GMV lost a month, and it compounds. Every month it happens, the active base is smaller going into the next one.</p>
+  </section>
+
+  <section class="memo-section" data-testid="case-p5-section-6">
+    <h2><span class="memo-num">6</span> Options considered</h2>
+    <ul>
+      <li><strong>Hire more finance staff.</strong> Scales headcount with seller count. Fixes throughput at the cost of adding permanent headcount for work that, by the data, is 90% routine.</li>
+      <li><strong>Automate routine matches, route the 10% exceptions to a person.</strong> Matches the actual shape of the work. The 90% that already follows a standard pattern does not need a person to touch it.</li>
+      <li><strong>Pay faster on platform credit.</strong> Settle sooner using an internal credit balance rather than cash, decoupling settlement speed from the reconciliation backlog. Changes what "settled" means to a seller, and needs a real answer on whether credit is an acceptable substitute for cash.</li>
+    </ul>
+  </section>
+
+  <section class="memo-section" data-testid="case-p5-section-7">
+    <h2><span class="memo-num">7</span> Recommendation</h2>
+    <p>Automate the 90%, and keep a human queue for the 10% exceptions. Same shape as the onboarding problem in P4: the majority of the work does not require judgment, and a small share does. Hiring adds cost to a process that mostly should not need a person at all. Platform credit is a real option, but it changes the nature of what we offer sellers and needs to be tested with them first, not assumed.</p>
+  </section>
+
+  <section class="memo-section" data-testid="case-p5-section-8">
+    <h2><span class="memo-num">8</span> Success metrics</h2>
+    <p>Median settlement days, currently 5.2<sup class="fn"><a href="#case-p5-fn8" data-testid="case-p5-cite-8">[8]</a></sup>. Share of active sellers settling in more than 4 days, currently 63%<sup class="fn"><a href="#case-p5-fn9" data-testid="case-p5-cite-9">[9]</a></sup>. Seller churn split by settlement cohort, currently 3.0% versus 11.0%<sup class="fn"><a href="#case-p5-fn10" data-testid="case-p5-cite-10">[10]</a></sup>.</p>
+  </section>
+
+  <section class="memo-section" data-testid="case-p5-section-9">
+    <h2><span class="memo-num">9</span> What we are not claiming</h2>
+    <ul>
+      <li>Churn rates are cohort correlations, not a controlled test. Slow settlement and churn could share a third cause, for example smaller or newer sellers being both slower to reconcile and more likely to leave regardless.</li>
+      <li>The 152-seller estimate assumes today's churn gap holds at a different settlement speed. Automation could close the gap by less if payment collection, not reconciliation, turns out to be the real bottleneck for some sellers.</li>
+      <li>We have not tested paying on platform credit with sellers. We do not know whether credit is an acceptable substitute for cash to them.</li>
+      <li>The two churn figures, 11.0% and 3.0%, are the only figures in this case with a small tolerance band in how they are computed. Every other figure here is exact.</li>
+    </ul>
+  </section>
+
+  <footer class="memo-footnotes" data-testid="case-p5-footnotes">
+    <h3>Notes</h3>
+    <ol>
+      <li id="case-p5-fn1">[1] V37 / V36: Jan avg settlement, June avg settlement (active), data console.</li>
+      <li id="case-p5-fn2">[2] V38 / V39: Active sellers over 4 days, Share over 4 days, data console.</li>
+      <li id="case-p5-fn3">[3] V40 / V41: Churn rate slow cohort, Churn rate fast cohort, data console.</li>
+      <li id="case-p5-fn4">[4] V42: Routine reconciliation share, data console.</li>
+      <li id="case-p5-fn5">[5] V35 / V34: Sellers six months ago, Active sellers, data console.</li>
+      <li id="case-p5-fn6">[6] V38 / V40 / V41: Active sellers over 4 days, Churn rate slow cohort, Churn rate fast cohort, data console.</li>
+      <li id="case-p5-fn7">[7] V02 / V34: June GMV, Active sellers, data console.</li>
+      <li id="case-p5-fn8">[8] V36: June avg settlement (active), data console.</li>
+      <li id="case-p5-fn9">[9] V38 / V39: Active sellers over 4 days, Share over 4 days, data console.</li>
+      <li id="case-p5-fn10">[10] V40 / V41: Churn rate slow cohort, Churn rate fast cohort, data console.</li>
+    </ol>
+  </footer>
+</article>
+</main>
+
+<script src="cases.js"></script>
+</body>
+</html>

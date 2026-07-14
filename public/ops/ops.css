@@ -1,0 +1,268 @@
+/* ============================================================================
+   ops.css: page-specific rules for the Nitto Ops console.
+
+   Rules of the house (same as buyer.css):
+   - Colours and radii come ONLY from nitto.css tokens via var(--nb-*). No hardcoded
+     Nitto hex here (never fork token values).
+   - One uniform neutral border on cards/tables. No colored accent stripes, no tinted
+     decorative fills. Colour carries meaning only: status pills, the exception-type
+     tag on payout rows, active tab, the primary action button.
+   - This is the least designed surface in the platform on purpose: dense tables,
+     minimal chrome, small type (13px base), few refinements. Resist making it nice.
+
+   Class map (ops- = ops-local):
+     .ops-shell / .ops-main       page frame, full width, no phone chrome
+     .ops-topbar                  slim header: "Nitto Ops" + signed-in persona
+     .ops-tabs / .ops-tab         tab strip (Orders / Payout reconciliation / Tickets)
+     .ops-toolbar                 filter row above a table (select, counter, note)
+     .ops-counter                 "N sellers to reconcile this period" (P5 prop)
+     .ops-table-wrap              horizontal-scroll safety belt around wide tables
+     .ops-expand-row / .ops-assign-form   inline row expansion for "Assign rider"
+     .ops-chip                    neutral text chip (ticket category, payout type)
+     .ops-chip.is-warn            amber variant, reuses --nb-status-placed (P5 exception)
+     .ops-row-click                clickable table row (ticket expansion)
+     .ops-ticket-body             expanded full ticket body row
+     .ops-pagination               tickets prev / next controls
+     .ops-loading / .ops-empty / .ops-error   list states
+     .ops-banner                  transient inline confirmation after assign
+   ============================================================================ */
+
+html, body { background: var(--nb-bg); }
+
+.ops-shell {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  font-size: 13px;
+}
+
+.ops-main {
+  flex: 1 1 auto;
+  width: 100%;
+  max-width: 1500px;
+  margin: 0 auto;
+  padding: 20px 24px 48px;
+  box-sizing: border-box;
+}
+
+/* ---------- Topbar ---------- */
+.ops-topbar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: 48px;
+  padding: 0 24px;
+  background: var(--nb-white);
+  border-bottom: 1px solid var(--nb-hair);
+}
+.ops-topbar-title {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--nb-ink);
+  letter-spacing: -.01em;
+}
+.ops-topbar-spacer { flex: 1 1 auto; }
+.ops-topbar-persona {
+  font-size: 12px;
+  color: var(--nb-grey);
+}
+
+/* ---------- Tab strip ---------- */
+.ops-tabs {
+  display: flex;
+  gap: 4px;
+  padding: 0 24px;
+  background: var(--nb-white);
+  border-bottom: 1px solid var(--nb-hair);
+}
+.ops-tab {
+  appearance: none;
+  border: none;
+  background: transparent;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--nb-grey);
+  padding: 11px 4px;
+  margin: 0 10px;
+  border-bottom: 2px solid transparent;
+  cursor: pointer;
+  transition: color var(--nb-t) ease, border-color var(--nb-t) ease;
+}
+.ops-tab:hover { color: var(--nb-ink); }
+.ops-tab.is-active { color: var(--nb-primary); border-bottom-color: var(--nb-primary); }
+.ops-tab:focus-visible { outline: 2px solid var(--nb-primary); outline-offset: 2px; }
+
+/* ---------- Section heading ---------- */
+.ops-h1 {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--nb-ink);
+  margin: 4px 0 2px;
+}
+.ops-sub {
+  font-size: 12px;
+  color: var(--nb-grey);
+  margin: 0 0 16px;
+}
+
+/* ---------- Toolbar row (filters + counter) ---------- */
+.ops-toolbar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-bottom: 12px;
+}
+.ops-field-inline {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.ops-field-inline label {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--nb-grey);
+}
+.ops-field-inline select.nb-input {
+  width: auto;
+  height: 30px;
+  padding: 0 8px;
+  font-size: 13px;
+}
+.ops-toolbar-spacer { flex: 1 1 auto; }
+.ops-counter {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--nb-ink);
+  background: var(--nb-white);
+  border: 1px solid var(--nb-hair);
+  border-radius: var(--nb-radius-sm);
+  padding: 5px 10px;
+}
+
+/* ---------- Table wrap + card ---------- */
+.ops-table-wrap {
+  background: var(--nb-white);
+  border: 1px solid var(--nb-hair);
+  border-radius: var(--nb-radius);
+  overflow-x: auto;
+}
+.ops-table-wrap table.nb-table { font-size: 13px; }
+.ops-table-wrap table.nb-table th,
+.ops-table-wrap table.nb-table td { white-space: nowrap; }
+.ops-table-wrap table.nb-table td.ops-wrap { white-space: normal; }
+
+.ops-note {
+  font-size: 12px;
+  color: var(--nb-grey);
+  margin: 8px 2px 0;
+}
+
+/* ---------- Row expansion: assign rider ---------- */
+.ops-expand-row td {
+  background: var(--nb-bg);
+  padding: 14px 16px;
+}
+.ops-assign-form {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.ops-assign-form .nb-input { width: auto; min-width: 220px; height: 32px; font-size: 13px; }
+.ops-assign-label {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--nb-grey);
+}
+.ops-assign-msg { font-size: 12px; }
+.ops-assign-msg.is-error { color: var(--nb-status-cancelled); }
+.ops-assign-msg.is-ok { color: var(--nb-status-delivered); }
+
+/* ---------- Chips (neutral, one style; warn variant reuses the placed status color) ---------- */
+.ops-chip {
+  display: inline-flex;
+  align-items: center;
+  height: 20px;
+  padding: 0 8px;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--nb-grey);
+  background: var(--nb-white);
+  border: 1px solid var(--nb-hair);
+  border-radius: var(--nb-radius-sm);
+  white-space: nowrap;
+}
+.ops-chip.is-warn { color: var(--nb-status-placed); border-color: var(--nb-status-placed); }
+.ops-chip + .ops-chip { margin-left: 6px; }
+
+/* ---------- Buttons: small variant for dense rows ---------- */
+.nb-btn.ops-btn-sm { height: 28px; padding: 0 10px; font-size: 12px; }
+.nb-btn.ops-btn-sm.is-done { color: var(--nb-status-delivered); border-color: var(--nb-status-delivered); }
+
+/* ---------- Ticket rows ---------- */
+.ops-row-click { cursor: pointer; }
+.ops-row-click:hover td { background: var(--nb-bg); }
+.ops-ticket-body td {
+  background: var(--nb-bg);
+  padding: 14px 16px;
+  font-size: 13px;
+  color: var(--nb-ink);
+  line-height: 1.5;
+}
+.ops-ticket-body-label {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+  color: var(--nb-grey);
+  margin-bottom: 4px;
+}
+.ops-excerpt { color: var(--nb-ink); }
+
+/* ---------- Pagination ---------- */
+.ops-pagination {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 12px;
+  font-size: 12px;
+  color: var(--nb-grey);
+}
+
+/* ---------- List states ---------- */
+.ops-loading, .ops-empty, .ops-error {
+  padding: 28px 16px;
+  text-align: center;
+  font-size: 13px;
+  color: var(--nb-grey);
+}
+.ops-error { color: var(--nb-status-cancelled); }
+
+/* ---------- Transient confirmation banner ---------- */
+.ops-banner {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  color: var(--nb-status-delivered);
+  background: var(--nb-white);
+  border: 1px solid var(--nb-hair);
+  border-radius: var(--nb-radius-sm);
+  padding: 8px 12px;
+  margin-bottom: 12px;
+}
+.ops-banner .nb-icon { width: 16px; height: 16px; }
+.ops-banner-link {
+  margin-left: auto;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--nb-primary);
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-family: inherit;
+  padding: 0;
+}
+.ops-banner-link:hover { text-decoration: underline; }

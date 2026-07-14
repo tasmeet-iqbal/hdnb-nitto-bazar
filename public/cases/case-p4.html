@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>P4: Delivery agent onboarding cost, Nitto Bazar</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="cases.css">
+</head>
+<body>
+
+<div class="doc-toolbar">
+  <a class="doc-back" href="index.html" data-testid="case-p4-back">Back to case list</a>
+  <div class="doc-toolbar-actions">
+    <button type="button" class="doc-print" data-testid="case-p4-print">Print</button>
+  </div>
+</div>
+
+<main>
+<article class="memo" data-testid="case-p4-memo">
+  <p class="memo-classification">Nitto Bazar internal</p>
+
+  <div class="memo-meta">
+    <p><span class="memo-label">To</span> Product leadership</p>
+    <p><span class="memo-label">From</span> Product (PM desk)</p>
+    <p><span class="memo-label">Date</span> 8 July 2026</p>
+    <p><span class="memo-label">Re</span> Delivery agent onboarding cost</p>
+  </div>
+
+  <div class="memo-title-row">
+    <h1 class="memo-title">P4: Delivery agent onboarding cost</h1>
+    <span class="memo-depth">Full</span>
+  </div>
+
+  <section class="memo-section" data-testid="case-p4-section-1">
+    <h2><span class="memo-num">1</span> Current constraint</h2>
+    <p>Onboarding a new delivery agent requires a field-office visit with paper documents, processed by a dedicated team. Growth has already outrun that team's throughput, and next year's plan needs it to go faster still.</p>
+  </section>
+
+  <section class="memo-section" data-testid="case-p4-section-2">
+    <h2><span class="memo-num">2</span> What we analysed</h2>
+    <p>The onboarding proposal from Ops, current field-office headcount and cost, and the count of agents onboarded through the field-office channel this month.</p>
+  </section>
+
+  <section class="memo-section" data-testid="case-p4-section-3">
+    <h2><span class="memo-num">3</span> Findings</h2>
+    <p>450 agents were onboarded through the field office in June<sup class="fn"><a href="#case-p4-fn1" data-testid="case-p4-cite-1">[1]</a></sup>. Ops staffs six people against that volume, plus a dedicated office. Growth projections call for around 700 a month next year, roughly 1.6 times current throughput, on the same manual process.</p>
+  </section>
+
+  <section class="memo-section" data-testid="case-p4-section-4">
+    <h2><span class="memo-num">4</span> Root cause</h2>
+    <p>The process requires an in-person visit for document collection and verification. The team's own accounting of its time shows where that time actually goes: data entry and document collection are 62% of the six FTE's time, verification judgment 24%, training delivery 14%. Nothing about the process is automatable end to end without changing the visit requirement itself.</p>
+  </section>
+
+  <section class="memo-section" data-testid="case-p4-section-5">
+    <h2><span class="memo-num">5</span> Size of the problem</h2>
+    <p>Six FTE at 35,000 BDT a month, plus 120,000 BDT of field-office rent and utilities, is 330,000 BDT a month, about 3,960,000 BDT a year<sup class="fn"><a href="#case-p4-fn2" data-testid="case-p4-cite-2">[2]</a></sup>. Against 450 onboardings a month, that is 733 BDT per agent onboarded. Ops projects roughly 700 agents a month needed next year, which on the current model means adding headcount and a larger office rather than lowering cost per agent.</p>
+  </section>
+
+  <section class="memo-section" data-testid="case-p4-section-6">
+    <h2><span class="memo-num">6</span> Options considered</h2>
+    <p>The internal Ops proposal claims self-serve signup plus in-app training will save 80% of current workforce bandwidth. Under scrutiny that number does not hold. Verification judgment, 24% of the six FTE's time, stays human no matter how signup and training are delivered. Self-serve removes most of data entry, and in-app materials remove most of training, but verification does not go away. A realistic saving is closer to 70%, still about 4 FTE freed plus room to downsize the office.</p>
+    <ul>
+      <li><strong>Full self-serve.</strong> No field visit at all, verification done remotely from submitted documents. Fastest to shrink headcount, highest risk if remote verification misses something a person would catch in person.</li>
+      <li><strong>Hybrid.</strong> Self-serve document intake and in-app training, with human verification kept as a checkpoint before an agent goes active. Matches where the real time actually goes.</li>
+      <li><strong>Status quo plus hires.</strong> Add headcount to keep pace with the roughly 700 a month target. Does not fix cost per onboarding, just scales the current cost linearly.</li>
+    </ul>
+  </section>
+
+  <section class="memo-section" data-testid="case-p4-section-7">
+    <h2><span class="memo-num">7</span> Recommendation</h2>
+    <p>Hybrid. It removes the two thirds of FTE time that does not require judgment, data entry and training delivery, while keeping a human in the loop for the piece that does, verification. Full self-serve trades a real accuracy risk for a saving that scrutiny does not support at 80%. Status quo plus hires solves the volume problem by spending more, not by fixing the process.</p>
+  </section>
+
+  <section class="memo-section" data-testid="case-p4-section-8">
+    <h2><span class="memo-num">8</span> Success metrics</h2>
+    <p>Cost per onboarding, currently about 733 BDT<sup class="fn"><a href="#case-p4-fn3" data-testid="case-p4-cite-3">[3]</a></sup>. Days from application to active agent. Verification queue depth, since that is where the process will still bottleneck under a hybrid model.</p>
+  </section>
+
+  <section class="memo-section" data-testid="case-p4-section-9">
+    <h2><span class="memo-num">9</span> What we are not claiming</h2>
+    <ul>
+      <li>The 62/24/14 time split is a single self-reported estimate from the Ops team lead, not a time-and-motion study.</li>
+      <li>We have not field-tested the self-serve flow. Document upload failure rates and verification turnaround under self-serve are assumptions, not measurements.</li>
+      <li>The 700-a-month figure for next year is a straight-line extrapolation off six months of growth, not a demand forecast model.</li>
+      <li>We cannot yet estimate the risk of a bad agent slipping through if verification judgment is compressed to hit a savings target.</li>
+    </ul>
+  </section>
+
+  <footer class="memo-footnotes" data-testid="case-p4-footnotes">
+    <h3>Notes</h3>
+    <ol>
+      <li id="case-p4-fn1">[1] V44: Agents onboarded June, data console.</li>
+      <li id="case-p4-fn2">[2] internal estimate, not in the sandbox database. Staffing, rent, and per-onboarding cost live in the Ops proposal document, not in a seeded table. Only the 450 agents onboarded in June is queryable, V44.</li>
+      <li id="case-p4-fn3">[3] internal estimate, not in the sandbox database. See note 2.</li>
+    </ol>
+  </footer>
+</article>
+</main>
+
+<script src="cases.js"></script>
+</body>
+</html>

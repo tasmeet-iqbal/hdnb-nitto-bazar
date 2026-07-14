@@ -1,0 +1,205 @@
+/*
+  console.css: page-specific styling for the SQL console (work order B5).
+
+  Rules of the house:
+  - Colours and radii come ONLY from nitto.css tokens via var(--nb-*). No hardcoded
+    Nitto hex here (never fork token values).
+  - One uniform neutral border on cards. No colored accent stripes, no tinted
+    decorative fills. Colour carries meaning only: the error block (a genuine
+    warning) and the primary Run button.
+  - Neutral internal-tool register: between the ops console (least designed) and
+    the dashboard (cleanest back office). Dense-ish, functional, legible from a
+    projector at 1920x1080.
+
+  Class map (cx- = console-local):
+    .cx-topbar / .cx-title / .cx-conn-note   topbar
+    .cx-main / .cx-pane                      two-pane layout (stacks on narrow)
+    .cx-editor-field / .cx-editor            monospace SQL textarea
+    .cx-schema-hint                          tiny table-name reference line
+    .cx-run-row / .cx-run-hint               run button row
+    .cx-stat / .cx-stat-number                large 1x1 result readout (48px)
+    .cx-error / .cx-error-message            plain red-text error block
+    .cx-results-meta / .cx-truncated-note    row count + elapsed ms, truncation note
+    .cx-table-wrap                           horizontal-scroll container for results
+*/
+
+html, body { height: 100%; }
+body.cx-body {
+  background: var(--nb-bg);
+  min-height: 100vh;
+}
+
+/* Defensive: some elements below set an explicit "display" for their shown
+   state (e.g. .cx-error uses flex). That author rule and the UA [hidden]
+   rule share specificity, so without this the shown-state display can win
+   even while the hidden attribute is set. This always wins. */
+[hidden] { display: none !important; }
+
+/* ---------- Topbar ---------- */
+
+.cx-topbar { gap: 12px; }
+.cx-title {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--nb-ink);
+}
+.cx-conn-note {
+  font-size: 12px;
+  color: var(--nb-grey);
+  white-space: nowrap;
+}
+
+/* ---------- Two-pane layout ---------- */
+
+.cx-main {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 24px;
+  display: grid;
+  grid-template-columns: minmax(380px, 460px) 1fr;
+  gap: 20px;
+  align-items: start;
+}
+@media (max-width: 960px) {
+  .cx-main { grid-template-columns: 1fr; }
+}
+
+.cx-pane {
+  background: var(--nb-white);
+  border: 1px solid var(--nb-hair);
+  border-radius: var(--nb-radius);
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+/* ---------- Editor ---------- */
+
+.cx-editor-field { gap: 8px; }
+.cx-editor {
+  font-family: "Courier New", ui-monospace, "SF Mono", Consolas, monospace;
+  font-size: 16px;
+  line-height: 1.5;
+  min-height: 260px;
+  height: 260px;
+}
+
+.cx-schema-hint {
+  margin: 0;
+  font-size: 12px;
+  color: var(--nb-grey);
+  line-height: 1.5;
+}
+
+.cx-run-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.cx-run-hint {
+  font-size: 12px;
+  color: var(--nb-grey-light);
+}
+
+/* ---------- Results pane ---------- */
+
+.cx-pane-results { min-height: 420px; }
+
+/* Big single-number readout: an intentional exception to the 14px body-text
+   floor, per the work order's back-of-the-room legibility requirement. */
+.cx-stat {
+  padding: 18px 4px 6px;
+  border-bottom: 1px solid var(--nb-hair);
+}
+.cx-stat-caption {
+  margin: 0 0 4px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: .02em;
+  color: var(--nb-grey);
+  text-transform: uppercase;
+}
+.cx-stat-number {
+  margin: 0;
+  font-size: 48px;
+  font-weight: 700;
+  line-height: 1.1;
+  color: var(--nb-ink);
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1;
+  word-break: break-word;
+}
+
+/* Plain red-text error block: no toast, no modal, one neutral border. */
+.cx-error {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  padding: 12px;
+  border: 1px solid var(--nb-hair);
+  border-radius: var(--nb-radius-sm);
+}
+.cx-error .nb-icon {
+  color: var(--nb-status-cancelled);
+  flex: none;
+  margin-top: 1px;
+}
+.cx-error-label {
+  margin: 0 0 4px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: .02em;
+  text-transform: uppercase;
+  color: var(--nb-status-cancelled);
+}
+.cx-error-message {
+  margin: 0;
+  font-family: "Courier New", ui-monospace, "SF Mono", Consolas, monospace;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--nb-status-cancelled);
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.cx-results-meta-row {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.cx-results-meta {
+  margin: 0;
+  font-size: 13px;
+  color: var(--nb-grey);
+  font-variant-numeric: tabular-nums;
+}
+.cx-truncated-note {
+  margin: 0;
+  font-size: 13px;
+  color: var(--nb-status-placed);
+  font-weight: 600;
+}
+
+.cx-table-wrap {
+  overflow-x: auto;
+  border: 1px solid var(--nb-hair);
+  border-radius: var(--nb-radius-sm);
+}
+.cx-table-wrap .nb-table { min-width: 100%; }
+.cx-table-wrap .nb-table th,
+.cx-table-wrap .nb-table td { white-space: nowrap; }
+.cx-empty-note {
+  margin: 0;
+  padding: 20px;
+  font-size: 13px;
+  color: var(--nb-grey);
+  text-align: center;
+}
+.cx-null {
+  color: var(--nb-grey-light);
+  font-style: italic;
+}

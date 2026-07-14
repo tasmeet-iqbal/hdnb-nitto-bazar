@@ -1,0 +1,28 @@
+<!--
+  Rider app: NittoBazar delivery rider surface. Rugged, not pretty: high
+  contrast, 18px+ text, huge tap targets. Renders inside the shared .nb-phone
+  frame. Tokens and base components come from ../shared/nitto.css (owned by
+  A2). rider.css holds page-specific rules only. Client-side screen switching
+  via ?screen= and history pushState. Honors ?nomotion=1.
+-->
+<!-- Empty inline icon suppresses the browser's default /favicon.ico request (no network,
+     keeps the demo console clean). Not an external reference. -->
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../shared/nitto.css">
+<link rel="stylesheet" href="rider.css">
+
+<main class="rd-stage" id="rd-stage">
+  <!-- rd-fit reserves the scaled footprint so the fixed 390x844 frame never overflows
+       short projector viewports (1366x768). Scale factor is a CSS var set by media query. -->
+  <div class="rd-fit">
+    <div class="nb-phone" id="rd-phone">
+      <div class="rd-app" id="rd-app" data-testid="rider-app">
+        <!-- Screens are injected here by rider.js -->
+      </div>
+    </div>
+  </div>
+</main>
+
+<!-- Shared helpers (A2). rider.js degrades gracefully if a helper is absent. -->
+<script src="../shared/common.js"></script>
+<script src="rider.js"></script>

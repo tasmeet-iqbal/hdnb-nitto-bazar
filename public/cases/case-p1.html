@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>P1: Promo code redemption, Nitto Bazar</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="cases.css">
+</head>
+<body>
+
+<div class="doc-toolbar">
+  <a class="doc-back" href="index.html" data-testid="case-p1-back">Back to case list</a>
+  <div class="doc-toolbar-actions">
+    <button type="button" class="doc-print" data-testid="case-p1-print">Print</button>
+  </div>
+</div>
+
+<main>
+<article class="memo" data-testid="case-p1-memo">
+  <p class="memo-classification">Nitto Bazar internal</p>
+
+  <div class="memo-meta">
+    <p><span class="memo-label">To</span> Product leadership</p>
+    <p><span class="memo-label">From</span> Product (PM desk)</p>
+    <p><span class="memo-label">Date</span> 8 July 2026</p>
+    <p><span class="memo-label">Re</span> Promo code redemption</p>
+  </div>
+
+  <div class="memo-title-row">
+    <h1 class="memo-title">P1: Promo code redemption</h1>
+    <span class="memo-depth">Full</span>
+  </div>
+
+  <section class="memo-section" data-testid="case-p1-section-1">
+    <h2><span class="memo-num">1</span> Current constraint</h2>
+    <p>In June, 30,000 checkout sessions were eligible for the NEWUSER50 first-order promo<sup class="fn"><a href="#case-p1-fn1" data-testid="case-p1-cite-1">[1]</a></sup>. Of those, 1,260 orders applied it, a redemption rate of 4.2%<sup class="fn"><a href="#case-p1-fn2" data-testid="case-p1-cite-2">[2]</a></sup>. Marketing has asked for a bigger discount, on the reasoning that 50 BDT off is not attractive enough to move a buyer.</p>
+  </section>
+
+  <section class="memo-section" data-testid="case-p1-section-2">
+    <h2><span class="memo-num">2</span> What we analysed</h2>
+    <p>The promo funnel event stream, checkout_viewed through promo_applied, for every eligible June session, cross checked against orders carrying promo_code NEWUSER50 and a 50 BDT discount. We also walked the checkout screen as a buyer sees it today.</p>
+  </section>
+
+  <section class="memo-section" data-testid="case-p1-section-3">
+    <h2><span class="memo-num">3</span> Findings</h2>
+    <p>Buyers leave the promo funnel almost immediately, not at the end of it. Of 30,000 eligible sessions, 2,700 ever focus the promo field, 9%<sup class="fn"><a href="#case-p1-fn3" data-testid="case-p1-cite-3">[3]</a></sup>. Of those, 1,890 type in a code, 6.3% of the eligible base<sup class="fn"><a href="#case-p1-fn4" data-testid="case-p1-cite-4">[4]</a></sup>. 630 of those entries return an invalid code error<sup class="fn"><a href="#case-p1-fn5" data-testid="case-p1-cite-5">[5]</a></sup>, and 1,260 succeed<sup class="fn"><a href="#case-p1-fn6" data-testid="case-p1-cite-6">[6]</a></sup>. 91% of eligible buyers never touch the promo field at all<sup class="fn"><a href="#case-p1-fn7" data-testid="case-p1-cite-7">[7]</a></sup>.</p>
+  </section>
+
+  <section class="memo-section" data-testid="case-p1-section-4">
+    <h2><span class="memo-num">4</span> Root cause</h2>
+    <p>The promo field sits collapsed inside the checkout screen and requires typing a code by hand. There is no auto-suggest and nothing surfaces the promo to an eligible buyer before that field. The funnel data supports this reading: the drop happens at the very first step, field focus, not at code entry or at validation. A buyer who never opens the field never has a reason to go looking for a code.</p>
+  </section>
+
+  <section class="memo-section" data-testid="case-p1-section-5">
+    <h2><span class="memo-num">5</span> Size of the problem</h2>
+    <p>Campaign spend for NEWUSER50 was 1,200,000 BDT. Against 1,260 redemptions, that is 952 BDT per redemption<sup class="fn"><a href="#case-p1-fn8" data-testid="case-p1-cite-8">[8]</a></sup>, more than double the 450 BDT average order value it is meant to discount<sup class="fn"><a href="#case-p1-fn9" data-testid="case-p1-cite-9">[9]</a></sup>. Most of the campaign's reach today produces neither the discount cost nor the intended effect: it simply never gets seen.</p>
+  </section>
+
+  <section class="memo-section" data-testid="case-p1-section-6">
+    <h2><span class="memo-num">6</span> Options considered</h2>
+    <ul>
+      <li><strong>A bigger discount.</strong> The original ask. It attacks the wrong stage: the funnel shows the drop happens before a buyer ever sees a discount amount, at field focus. A bigger number behind an unopened field changes nothing.</li>
+      <li><strong>Auto-apply for eligible users.</strong> Detect eligibility server side and apply the 50 BDT discount automatically at checkout, no field, no code, no typing. Removes the funnel entirely for the eligible population.</li>
+      <li><strong>A visible field with a suggestion.</strong> Move the promo field out of its collapsed state and pre-fill it with the eligible code, still requiring a tap to apply. Better than today, but still asks the buyer to notice and act on something.</li>
+    </ul>
+  </section>
+
+  <section class="memo-section" data-testid="case-p1-section-7">
+    <h2><span class="memo-num">7</span> Recommendation</h2>
+    <p>Auto-apply for eligible users. It is the only option that removes the step where almost all of the loss happens, rather than making a step buyers do not reach more generous. It also does not depend on a buyer noticing a UI element, which the current data shows they mostly do not.</p>
+  </section>
+
+  <section class="memo-section" data-testid="case-p1-section-8">
+    <h2><span class="memo-num">8</span> Success metrics</h2>
+    <p>Field-touch rate, currently 9%<sup class="fn"><a href="#case-p1-fn10" data-testid="case-p1-cite-10">[10]</a></sup>, becomes moot under auto-apply and should be replaced by share of eligible orders that received the discount, target close to 100%. Redemption rate, currently 4.2%<sup class="fn"><a href="#case-p1-fn11" data-testid="case-p1-cite-11">[11]</a></sup>, should track eligible order volume directly once auto-apply ships. Cost per redemption, currently 952 BDT<sup class="fn"><a href="#case-p1-fn12" data-testid="case-p1-cite-12">[12]</a></sup>, should fall toward the flat 50 BDT discount cost as eligible buyers who do not redeem approach zero.</p>
+  </section>
+
+  <section class="memo-section" data-testid="case-p1-section-9">
+    <h2><span class="memo-num">9</span> What we are not claiming</h2>
+    <ul>
+      <li>We do not know how many of the 1,260 redemptions so far represent orders that would have happened without the discount.</li>
+      <li>We have not tested whether removing the code entry step changes how a buyer perceives the discount, as earned versus simply given.</li>
+      <li>Cost per redemption assumes today's redemption count against flat spend. Auto-apply changes that ratio, likely toward a much lower cost per redemption, and we have not modeled the new figure.</li>
+      <li>We have not tested the visible-field alternative against auto-apply. A visible field might perform close to as well at lower engineering cost, and we do not have that data.</li>
+    </ul>
+  </section>
+
+  <footer class="memo-footnotes" data-testid="case-p1-footnotes">
+    <h3>Notes</h3>
+    <ol>
+      <li id="case-p1-fn1">[1] V23: Eligible checkout_viewed, data console.</li>
+      <li id="case-p1-fn2">[2] V28 / V23: Promo orders over Eligible checkout_viewed, data console.</li>
+      <li id="case-p1-fn3">[3] V24: promo_field_focused, data console.</li>
+      <li id="case-p1-fn4">[4] V25 / V23: promo_code_entered over Eligible checkout_viewed, data console.</li>
+      <li id="case-p1-fn5">[5] V26: promo_invalid_error, data console.</li>
+      <li id="case-p1-fn6">[6] V27: promo_applied, data console.</li>
+      <li id="case-p1-fn7">[7] V24 / V23: promo_field_focused over Eligible checkout_viewed, complement, data console.</li>
+      <li id="case-p1-fn8">[8] V29: Cost per redemption, data console.</li>
+      <li id="case-p1-fn9">[9] V03: June AOV, data console.</li>
+      <li id="case-p1-fn10">[10] V24 / V23: promo_field_focused over Eligible checkout_viewed, data console.</li>
+      <li id="case-p1-fn11">[11] V28 / V23: Promo orders over Eligible checkout_viewed, data console.</li>
+      <li id="case-p1-fn12">[12] V29: Cost per redemption, data console.</li>
+    </ol>
+  </footer>
+</article>
+</main>
+
+<script src="cases.js"></script>
+</body>
+</html>

@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>P8: Support CRM request, Nitto Bazar</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="cases.css">
+</head>
+<body>
+
+<div class="doc-toolbar">
+  <a class="doc-back" href="index.html" data-testid="case-p8-back">Back to case list</a>
+  <div class="doc-toolbar-actions">
+    <button type="button" class="doc-print" data-testid="case-p8-print">Print</button>
+  </div>
+</div>
+
+<main>
+<article class="memo" data-testid="case-p8-memo">
+  <p class="memo-classification">Nitto Bazar internal</p>
+
+  <div class="memo-meta">
+    <p><span class="memo-label">To</span> Product leadership</p>
+    <p><span class="memo-label">From</span> Product (PM desk)</p>
+    <p><span class="memo-label">Date</span> 8 July 2026</p>
+    <p><span class="memo-label">Re</span> Support CRM request</p>
+  </div>
+
+  <div class="memo-title-row">
+    <h1 class="memo-title">P8: Support CRM request</h1>
+    <span class="memo-depth">Brief, one page</span>
+  </div>
+
+  <section class="memo-section" data-testid="case-p8-section-1">
+    <h2><span class="memo-num">1</span> Current constraint</h2>
+    <p>Support asks for a unified CRM, one screen with customer profile, full ticket history, order history, and delivery status. The ask is for a large build. Whether the underlying need is that large is the question this case answers.</p>
+  </section>
+
+  <section class="memo-section" data-testid="case-p8-section-2">
+    <h2><span class="memo-num">2</span> What we analysed</h2>
+    <p>June ticket category shares, average tabs opened per ticket, and average handle time.</p>
+  </section>
+
+  <section class="memo-section" data-testid="case-p8-section-3">
+    <h2><span class="memo-num">3</span> Findings</h2>
+    <p>80% of tickets fall into three categories: where is my order, 31%<sup class="fn"><a href="#case-p8-fn1" data-testid="case-p8-cite-1">[1]</a></sup>; billing dispute, 27%<sup class="fn"><a href="#case-p8-fn2" data-testid="case-p8-cite-2">[2]</a></sup>; return or refund, 22%<sup class="fn"><a href="#case-p8-fn3" data-testid="case-p8-cite-3">[3]</a></sup>. Agents open 4.2 tabs per ticket on average<sup class="fn"><a href="#case-p8-fn4" data-testid="case-p8-cite-4">[4]</a></sup>, and average handle time is 7.5 minutes<sup class="fn"><a href="#case-p8-fn5" data-testid="case-p8-cite-5">[5]</a></sup>.</p>
+  </section>
+
+  <section class="memo-section" data-testid="case-p8-section-4">
+    <h2><span class="memo-num">4</span> Root cause</h2>
+    <p>Agents open multiple tabs to answer the same handful of questions, over and over. That is a tooling gap, not an agent skill gap. Three categories cover most of the volume, and none of them need a full customer-relationship platform to resolve, they need three pieces of information in one place.</p>
+  </section>
+
+  <section class="memo-section" data-testid="case-p8-section-5">
+    <h2><span class="memo-num">5</span> Size of the problem</h2>
+    <p>22,000 tickets a month across 30 agents, at 7.5 minutes average handle time, is about 165,000 minutes of handle time a month, roughly 17.2 FTE of capacity consumed by ticket handling in aggregate<sup class="fn"><a href="#case-p8-fn6" data-testid="case-p8-cite-6">[6]</a></sup>. The requested CRM build is about 40 engineer weeks<sup class="fn"><a href="#case-p8-fn7" data-testid="case-p8-cite-7">[7]</a></sup>.</p>
+  </section>
+
+  <section class="memo-section" data-testid="case-p8-section-6">
+    <h2><span class="memo-num">6</span> Options considered</h2>
+    <p>The requested full CRM, versus a single order-lookup panel surfacing exactly the three things above: order status, billing detail, and return or refund state.</p>
+  </section>
+
+  <section class="memo-section" data-testid="case-p8-section-7">
+    <h2><span class="memo-num">7</span> Recommendation</h2>
+    <p>Build the order-lookup panel. About 5 engineer weeks against roughly 40 for the CRM<sup class="fn"><a href="#case-p8-fn8" data-testid="case-p8-cite-8">[8]</a></sup>, and it targets the 80% of ticket volume the data shows agents actually need answered.</p>
+  </section>
+
+  <section class="memo-section" data-testid="case-p8-section-8">
+    <h2><span class="memo-num">8</span> Success metrics</h2>
+    <p>Average handle time, currently 7.5 minutes<sup class="fn"><a href="#case-p8-fn9" data-testid="case-p8-cite-9">[9]</a></sup>, projected to fall to about 4.5 minutes with the panel<sup class="fn"><a href="#case-p8-fn10" data-testid="case-p8-cite-10">[10]</a></sup>. That saving across 22,000 tickets is about 66,000 minutes, 1,100 hours, roughly 6.9 FTE of freed capacity a month at 160 working hours per FTE.</p>
+  </section>
+
+  <section class="memo-section" data-testid="case-p8-section-9">
+    <h2><span class="memo-num">9</span> What we are not claiming</h2>
+    <ul>
+      <li>The 4.5-minute projected handle time is our estimate for what a single panel would save. We have not built or tested it.</li>
+      <li>The 66,000-minute saving assumes the projected reduction holds evenly across all ticket types and agents, which is unlikely. Some tickets will save more, some less.</li>
+      <li>80% of tickets fall into three categories, but the other 20% is still one in five tickets, a large share of agent time this fix does not address.</li>
+      <li>The freed capacity, about 6.9 FTE, is theoretical until we decide whether it is redeployed, used to cut cost, or absorbed into growth. The panel alone does not capture the value.</li>
+    </ul>
+  </section>
+
+  <footer class="memo-footnotes" data-testid="case-p8-footnotes">
+    <h3>Notes</h3>
+    <ol>
+      <li id="case-p8-fn1">[1] V50 / V53: WISMO tickets, WISMO share, data console.</li>
+      <li id="case-p8-fn2">[2] V51 / V49: Billing tickets, June tickets, data console.</li>
+      <li id="case-p8-fn3">[3] V52 / V49: Refund tickets, June tickets, data console.</li>
+      <li id="case-p8-fn4">[4] V55: Avg tabs opened, data console.</li>
+      <li id="case-p8-fn5">[5] V54: Avg handle time, data console.</li>
+      <li id="case-p8-fn6">[6] V56: Support FTE consumed, data console.</li>
+      <li id="case-p8-fn7">[7] internal estimate, not in the sandbox database. Engineering sizing for the CRM build.</li>
+      <li id="case-p8-fn8">[8] internal estimate, not in the sandbox database. Engineering sizing for the order-lookup panel.</li>
+      <li id="case-p8-fn9">[9] V54: Avg handle time, data console.</li>
+      <li id="case-p8-fn10">[10] internal estimate, not in the sandbox database. Projected handle time, minutes saved, and FTE capacity are modeled off the panel proposal, not measured. The 160-hour-per-FTE divisor is the standard used across the business's cost math.</li>
+    </ol>
+  </footer>
+</article>
+</main>
+
+<script src="cases.js"></script>
+</body>
+</html>

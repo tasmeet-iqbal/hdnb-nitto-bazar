@@ -1,0 +1,22 @@
+<!--
+  Ops console: Nitto Bazar back-office surface. Per build contract this is the LEAST
+  designed world: full-width dense tables, minimal chrome, internal-tool grey, 13px.
+  No phone frame (desktop, English UI). Tokens and base components come from
+  ../shared/nitto.css (owned by A2); ops.css holds page-specific rules only.
+  Client-side screen switching via ?screen= (orders | payouts | tickets) plus history
+  pushState. Honors ?nomotion=1. Structure mirrors public/buyer/index.html: a bare
+  fragment (no doctype/head/body) served as-is by express.static, since that is the
+  approved pattern for the Nitto surface family.
+-->
+<title>Nitto Ops</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../shared/nitto.css">
+<link rel="stylesheet" href="ops.css">
+
+<div id="ops-root" data-testid="ops-app">
+  <!-- Screens are injected here by ops.js -->
+</div>
+
+<script src="../shared/common.js"></script>
+<script src="../shared/login.js"></script>
+<script src="ops.js"></script>

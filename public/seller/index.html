@@ -1,0 +1,22 @@
+<!--
+  Seller portal: NittoBazar seller surface (B1). Desktop, workmanlike, table-heavy.
+  Structural patterns (topbar, cards, buttons, tables, status pills, login flow) come
+  from ../shared/nitto.css and ../shared/login.js, the same shared layer the buyer app
+  uses. seller.css holds page-specific layout only: the two-pane shell (topbar + left
+  nav + main), tables, and the stock-edit modal. Client-side screen switching via
+  ?screen= and history pushState. Honors ?nomotion=1.
+-->
+<!-- Empty inline icon suppresses the browser's default /favicon.ico request (no network,
+     keeps the demo console clean). Not an external reference. -->
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../shared/nitto.css">
+<link rel="stylesheet" href="seller.css">
+
+<div id="sc-app" data-testid="seller-app">
+  <!-- Login (if no session) or the app shell is mounted here by seller.js -->
+</div>
+
+<!-- Shared helpers (A2): window.NB plus the reusable fake-login pattern. -->
+<script src="../shared/common.js"></script>
+<script src="../shared/login.js"></script>
+<script src="seller.js"></script>

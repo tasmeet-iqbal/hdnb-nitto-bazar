@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>P7: Live GPS tracking request, Nitto Bazar</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="cases.css">
+</head>
+<body>
+
+<div class="doc-toolbar">
+  <a class="doc-back" href="index.html" data-testid="case-p7-back">Back to case list</a>
+  <div class="doc-toolbar-actions">
+    <button type="button" class="doc-print" data-testid="case-p7-print">Print</button>
+  </div>
+</div>
+
+<main>
+<article class="memo" data-testid="case-p7-memo">
+  <p class="memo-classification">Nitto Bazar internal</p>
+
+  <div class="memo-meta">
+    <p><span class="memo-label">To</span> Product leadership</p>
+    <p><span class="memo-label">From</span> Product (PM desk)</p>
+    <p><span class="memo-label">Date</span> 8 July 2026</p>
+    <p><span class="memo-label">Re</span> Live GPS tracking request</p>
+  </div>
+
+  <div class="memo-title-row">
+    <h1 class="memo-title">P7: Live GPS tracking request</h1>
+    <span class="memo-depth">Brief, one page</span>
+  </div>
+
+  <section class="memo-section" data-testid="case-p7-section-1">
+    <h2><span class="memo-num">1</span> Current constraint</h2>
+    <p>Live GPS tracking of the delivery rider is the single most requested feature in buyer interviews. The ask is real. Whether the requested solution is the right one is the question this case answers.</p>
+  </section>
+
+  <section class="memo-section" data-testid="case-p7-section-2">
+    <h2><span class="memo-num">2</span> What we analysed</h2>
+    <p>Eight buyer interview transcripts, where is my order ticket volume, and redelivery attempts tied to buyer unavailability.</p>
+  </section>
+
+  <section class="memo-section" data-testid="case-p7-section-3">
+    <h2><span class="memo-num">3</span> Findings</h2>
+    <p>Where is my order is the largest single ticket category, 31% of all tickets, 6,820 a month<sup class="fn"><a href="#case-p7-fn1" data-testid="case-p7-cite-1">[1]</a></sup>. 7,000 delivered orders a month need a second attempt because the buyer was not available, each a full 60 BDT run, 420,000 BDT a month<sup class="fn"><a href="#case-p7-fn2" data-testid="case-p7-cite-2">[2]</a></sup>. In interviews, 7 of 8 buyers, when probed past the GPS request, describe the same underlying need: not knowing when to be home.</p>
+  </section>
+
+  <section class="memo-section" data-testid="case-p7-section-4">
+    <h2><span class="memo-num">4</span> Root cause</h2>
+    <p>The stated ask is a map. The need behind it is delivery-window certainty. A live map would satisfy that need, but it is not the only way to.</p>
+  </section>
+
+  <section class="memo-section" data-testid="case-p7-section-5">
+    <h2><span class="memo-num">5</span> Size of the problem</h2>
+    <p>The requested solution, real-time location, rider app changes, map UI, ongoing battery and data cost, is roughly 30 engineer weeks plus a recurring infrastructure cost<sup class="fn"><a href="#case-p7-fn3" data-testid="case-p7-cite-3">[3]</a></sup>.</p>
+  </section>
+
+  <section class="memo-section" data-testid="case-p7-section-6">
+    <h2><span class="memo-num">6</span> Options considered</h2>
+    <p>The requested live map, versus a predicted 2-hour delivery window plus an SMS when the rider is 20 minutes away.</p>
+  </section>
+
+  <section class="memo-section" data-testid="case-p7-section-7">
+    <h2><span class="memo-num">7</span> Recommendation</h2>
+    <p>Ship the window and the SMS. About 4 engineer weeks, no recurring infrastructure<sup class="fn"><a href="#case-p7-fn4" data-testid="case-p7-cite-4">[4]</a></sup>, and it addresses the need the interviews actually surfaced.</p>
+  </section>
+
+  <section class="memo-section" data-testid="case-p7-section-8">
+    <h2><span class="memo-num">8</span> Success metrics</h2>
+    <p>WISMO ticket share, currently 31%<sup class="fn"><a href="#case-p7-fn5" data-testid="case-p7-cite-5">[5]</a></sup>. Redelivery rate tied to buyer unavailability, currently 14% of orders<sup class="fn"><a href="#case-p7-fn6" data-testid="case-p7-cite-6">[6]</a></sup>.</p>
+  </section>
+
+  <section class="memo-section" data-testid="case-p7-section-9">
+    <h2><span class="memo-num">9</span> What we are not claiming</h2>
+    <ul>
+      <li>7 of 8 is a small interview sample. It is suggestive, not statistically representative of the full buyer base.</li>
+      <li>We have not tested whether a predicted window is accurate enough in practice to reduce buyer-not-available failures. Prediction error could undercut the fix.</li>
+      <li>Redelivery cost is a hard number. How much of the WISMO ticket volume the window actually removes is our estimate, not something we can query yet.</li>
+    </ul>
+  </section>
+
+  <footer class="memo-footnotes" data-testid="case-p7-footnotes">
+    <h3>Notes</h3>
+    <ol>
+      <li id="case-p7-fn1">[1] V50 / V53: WISMO tickets, WISMO share, data console.</li>
+      <li id="case-p7-fn2">[2] V47 / V48: Failed first attempts, Redelivery cost, data console.</li>
+      <li id="case-p7-fn3">[3] internal estimate, not in the sandbox database. Engineering sizing for the live-tracking build.</li>
+      <li id="case-p7-fn4">[4] internal estimate, not in the sandbox database. Engineering sizing for the window and SMS build.</li>
+      <li id="case-p7-fn5">[5] V53: WISMO share, data console.</li>
+      <li id="case-p7-fn6">[6] V46: Redelivery share, data console.</li>
+    </ol>
+  </footer>
+</article>
+</main>
+
+<script src="cases.js"></script>
+</body>
+</html>

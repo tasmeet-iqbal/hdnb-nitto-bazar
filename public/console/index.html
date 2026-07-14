@@ -1,0 +1,109 @@
+<!--
+  console/index.html: SQL console (work order B5).
+
+  Instructor-run tool: pick a preset or type SQL, run it against the server's
+  readOnly SQLite connection, see the exact number the class is debating. Neutral
+  internal-tool styling (between ops and dashboard) using ../shared/nitto.css
+  tokens and components only. No framework, no build step, no login (not a
+  persona surface).
+
+  Deep link: ?preset=<id> preselects that preset and fills the editor (does not
+  run it). ?preset=<id>&run=1 also executes it immediately (used by the slide
+  deck for live reveals). Honors ?nomotion=1 via NB.applyNoMotion() (auto-run in
+  ../shared/common.js).
+-->
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nitto Bazar Data Console</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="../shared/nitto.css">
+  <link rel="stylesheet" href="console.css">
+</head>
+<body class="cx-body">
+
+  <header class="nb-topbar cx-topbar">
+    <svg class="nb-icon" aria-hidden="true"><use href="/shared/icons.svg#icon-database"></use></svg>
+    <h1 class="cx-title">Nitto Bazar Data Console</h1>
+    <div class="nb-topbar-spacer"></div>
+    <span class="cx-conn-note">Readonly connection</span>
+    <a class="nb-btn nb-btn-ghost" href="../index.html" data-testid="console-hub-link">
+      <svg class="nb-icon" aria-hidden="true"><use href="/shared/icons.svg#icon-arrow-left"></use></svg>
+      Hub
+    </a>
+  </header>
+
+  <main class="cx-main">
+
+    <section class="cx-pane cx-pane-editor" aria-label="Query editor">
+      <div class="nb-field">
+        <label for="console-preset-select">Preset query</label>
+        <select class="nb-input cx-preset-select" id="console-preset-select" data-testid="console-preset">
+          <option value="">Choose a preset...</option>
+        </select>
+      </div>
+
+      <div class="nb-field cx-editor-field">
+        <label for="console-editor">SQL</label>
+        <textarea
+          class="nb-input cx-editor"
+          id="console-editor"
+          data-testid="console-editor"
+          spellcheck="false"
+          autocomplete="off"
+          autocapitalize="off"
+          placeholder="SELECT * FROM orders LIMIT 10"
+        ></textarea>
+      </div>
+
+      <p class="cx-schema-hint" id="console-schema-hint" data-testid="console-schema-hint">
+        Tables: users, sellers, products, orders, order_items, payments, deliveries, delivery_agents, seller_payouts, events, support_tickets, app_reviews, campaigns, corporate_partners
+      </p>
+
+      <div class="cx-run-row">
+        <button class="nb-btn nb-btn-primary" id="console-run-btn" type="button" data-testid="console-run">
+          <svg class="nb-icon" aria-hidden="true"><use href="/shared/icons.svg#icon-chevron-right"></use></svg>
+          Run
+        </button>
+        <span class="cx-run-hint">or Ctrl+Enter</span>
+      </div>
+    </section>
+
+    <section class="cx-pane cx-pane-results" aria-label="Results">
+      <div class="cx-stat" id="console-stat" data-testid="console-stat" hidden>
+        <p class="cx-stat-caption" id="console-stat-caption"></p>
+        <p class="cx-stat-number" id="console-stat-number"></p>
+      </div>
+
+      <div class="cx-error" id="console-error" data-testid="console-error" hidden>
+        <svg class="nb-icon" aria-hidden="true"><use href="/shared/icons.svg#icon-alert-triangle"></use></svg>
+        <div>
+          <p class="cx-error-label">SQL error</p>
+          <pre class="cx-error-message" id="console-error-message"></pre>
+        </div>
+      </div>
+
+      <div class="cx-results-meta-row">
+        <p class="cx-results-meta" id="console-results-meta" data-testid="console-results-meta"></p>
+        <p class="cx-truncated-note" id="console-truncated-note" data-testid="console-truncated-note" hidden>Truncated at 200 rows.</p>
+      </div>
+
+      <p class="cx-empty-note" id="console-placeholder" data-testid="console-placeholder">Run a query to see results here.</p>
+
+      <div class="cx-table-wrap" id="console-table-wrap" hidden>
+        <table class="nb-table nb-table-dense" id="console-table" data-testid="console-table">
+          <thead><tr id="console-table-head"></tr></thead>
+          <tbody id="console-table-body"></tbody>
+        </table>
+        <p class="cx-empty-note" id="console-empty-note" hidden>No rows returned.</p>
+      </div>
+    </section>
+
+  </main>
+
+  <script src="../shared/common.js"></script>
+  <script src="console.js"></script>
+</body>
+</html>

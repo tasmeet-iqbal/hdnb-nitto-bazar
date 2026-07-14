@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>P3: Stale stock and seller cancellations, Nitto Bazar</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="cases.css">
+</head>
+<body>
+
+<div class="doc-toolbar">
+  <a class="doc-back" href="index.html" data-testid="case-p3-back">Back to case list</a>
+  <div class="doc-toolbar-actions">
+    <button type="button" class="doc-print" data-testid="case-p3-print">Print</button>
+  </div>
+</div>
+
+<main>
+<article class="memo" data-testid="case-p3-memo">
+  <p class="memo-classification">Nitto Bazar internal</p>
+
+  <div class="memo-meta">
+    <p><span class="memo-label">To</span> Product leadership</p>
+    <p><span class="memo-label">From</span> Product (PM desk)</p>
+    <p><span class="memo-label">Date</span> 8 July 2026</p>
+    <p><span class="memo-label">Re</span> Stale stock and seller cancellations</p>
+  </div>
+
+  <div class="memo-title-row">
+    <h1 class="memo-title">P3: Stale stock and seller cancellations</h1>
+    <span class="memo-depth">Full</span>
+  </div>
+
+  <section class="memo-section" data-testid="case-p3-section-1">
+    <h2><span class="memo-num">1</span> Current constraint</h2>
+    <p>Buyers order items that turn out to be unavailable, and the seller cancels the order after the fact. Cancellations sit at 6.8% of all orders, 3,400 a month<sup class="fn"><a href="#case-p3-fn1" data-testid="case-p3-cite-1">[1]</a></sup>. Tickets and reviews read this as a buyer-facing reliability problem.</p>
+  </section>
+
+  <section class="memo-section" data-testid="case-p3-section-2">
+    <h2><span class="memo-num">2</span> What we analysed</h2>
+    <p>June cancellations tagged cancelled_by seller, split by the seller's catalog size, against catalog size and days since last stock update. The April order cohort tracked forward 30 days, to compare reorder behavior after a seller cancellation to a clean baseline.</p>
+  </section>
+
+  <section class="memo-section" data-testid="case-p3-section-3">
+    <h2><span class="memo-num">3</span> Findings</h2>
+    <p>Seller-initiated cancellations are not evenly spread. Sellers with more than 100 SKUs cancel at 14.0%<sup class="fn"><a href="#case-p3-fn2" data-testid="case-p3-cite-2">[2]</a></sup>. Sellers with 20 to 100 SKUs cancel at 5.1%<sup class="fn"><a href="#case-p3-fn3" data-testid="case-p3-cite-3">[3]</a></sup>. Sellers with fewer than 20 SKUs cancel at 1.2%<sup class="fn"><a href="#case-p3-fn4" data-testid="case-p3-cite-4">[4]</a></sup>. The rate rises more than eleven times over from the smallest catalog band to the largest.</p>
+  </section>
+
+  <section class="memo-section" data-testid="case-p3-section-4">
+    <h2><span class="memo-num">4</span> Root cause</h2>
+    <p>Sellers update stock one SKU at a time through the portal, with no bulk edit. Sellers with more than 100 SKUs update 4.2 SKUs a week on average, against catalogs averaging 240 SKUs<sup class="fn"><a href="#case-p3-fn5" data-testid="case-p3-cite-5">[5]</a></sup>. At that pace a large catalog cannot stay current. Most of it goes untouched for weeks between updates, and buyers order against stock that is no longer accurate. The symptom sits with the buyer; the cause sits with the seller's tooling.</p>
+  </section>
+
+  <section class="memo-section" data-testid="case-p3-section-5">
+    <h2><span class="memo-num">5</span> Size of the problem</h2>
+    <p>Lost GMV from seller cancellations is 1,530,000 BDT a month<sup class="fn"><a href="#case-p3-fn6" data-testid="case-p3-cite-6">[6]</a></sup>, about 229,500 BDT of commission at the standard rate. The larger and less visible cost is downstream: buyers who experience a seller cancellation reorder within 30 days at 41%, against a 72% baseline for buyers with a clean order<sup class="fn"><a href="#case-p3-fn7" data-testid="case-p3-cite-7">[7]</a></sup>. That gap does not show up in a ticket count. It shows up as buyers who quietly stop coming back.</p>
+  </section>
+
+  <section class="memo-section" data-testid="case-p3-section-6">
+    <h2><span class="memo-num">6</span> Options considered</h2>
+    <ul>
+      <li><strong>Bulk edit and CSV upload.</strong> Lets a seller update many SKUs in one action instead of one at a time. Addresses the root cause directly.</li>
+      <li><strong>Auto-hide stale listings.</strong> Hide products whose stock has not been touched inside a set window, so buyers cannot order against stock nobody has confirmed recently. A safety net, not a fix for seller behavior.</li>
+      <li><strong>Penalty policy.</strong> Charge or restrict sellers whose cancel rate exceeds a threshold. Changes incentives without changing the tooling that makes updates tedious in the first place.</li>
+    </ul>
+  </section>
+
+  <section class="memo-section" data-testid="case-p3-section-7">
+    <h2><span class="memo-num">7</span> Recommendation</h2>
+    <p>Bulk tooling plus staleness auto-hide, together. Bulk tooling removes the reason big sellers stop updating stock. Auto-hide catches what still goes stale in the gap before bulk tooling changes seller behavior, and stays as a backstop after. A penalty policy on its own punishes sellers for a workflow we have not fixed, and is not recommended on its own.</p>
+  </section>
+
+  <section class="memo-section" data-testid="case-p3-section-8">
+    <h2><span class="memo-num">8</span> Success metrics</h2>
+    <p>Seller-cancel rate by catalog band, currently 14.0%<sup class="fn"><a href="#case-p3-fn8" data-testid="case-p3-cite-8">[8]</a></sup>, 5.1%<sup class="fn"><a href="#case-p3-fn9" data-testid="case-p3-cite-9">[9]</a></sup>, and 1.2%<sup class="fn"><a href="#case-p3-fn10" data-testid="case-p3-cite-10">[10]</a></sup> across the three bands. Share of listings flagged stale, no update inside the set window. 30-day reorder rate after a seller cancellation, currently 41% against a 72% baseline<sup class="fn"><a href="#case-p3-fn11" data-testid="case-p3-cite-11">[11]</a></sup>.</p>
+  </section>
+
+  <section class="memo-section" data-testid="case-p3-section-9">
+    <h2><span class="memo-num">9</span> What we are not claiming</h2>
+    <ul>
+      <li>Catalogs above 100 SKUs update less often than smaller ones. Whether that is a tooling problem or an attention problem for some sellers, this data cannot separate.</li>
+      <li>The 41% versus 72% reorder comparison is one April cohort. Whether the gap holds in other months, we have not tested.</li>
+      <li>We do not know whether buyers who do reorder after a cancellation return to the same seller or move to a different one.</li>
+      <li>Auto-hiding stale listings could suppress inventory that genuinely has not moved because there is no demand for it, not because it is out of date. We have not separated the two cases.</li>
+    </ul>
+  </section>
+
+  <footer class="memo-footnotes" data-testid="case-p3-footnotes">
+    <h3>Notes</h3>
+    <ol>
+      <li id="case-p3-fn1">[1] V08 / V09: Seller cancels June, Cancel rate, data console.</li>
+      <li id="case-p3-fn2">[2] V17: Big seller cancel rate, data console.</li>
+      <li id="case-p3-fn3">[3] V15 / V12: Cancels mid sellers over Orders mid sellers, data console.</li>
+      <li id="case-p3-fn4">[4] V18: Small seller cancel rate, data console.</li>
+      <li id="case-p3-fn5">[5] V22 / V21: Big seller SKUs updated per week, Big seller avg catalog, data console.</li>
+      <li id="case-p3-fn6">[6] V10: Cancelled GMV, data console.</li>
+      <li id="case-p3-fn7">[7] V19 / V20: Reorder after cancel (Apr cohort), Baseline reorder (Apr), data console.</li>
+      <li id="case-p3-fn8">[8] V17: Big seller cancel rate, data console.</li>
+      <li id="case-p3-fn9">[9] V15 / V12: Cancels mid sellers over Orders mid sellers, data console.</li>
+      <li id="case-p3-fn10">[10] V18: Small seller cancel rate, data console.</li>
+      <li id="case-p3-fn11">[11] V19 / V20: Reorder after cancel (Apr cohort), Baseline reorder (Apr), data console.</li>
+    </ol>
+  </footer>
+</article>
+</main>
+
+<script src="cases.js"></script>
+</body>
+</html>
