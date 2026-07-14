@@ -1,0 +1,143 @@
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+  <!--
+    Nitto Bazar icon sprite.
+    Usage: <svg class="nb-icon"><use href="/shared/icons.svg#icon-cart"></use></svg>
+    Every symbol: 24x24 viewBox, stroke-based, stroke-width 1.75, stroke uses currentColor,
+    round caps and joins, no fills. Hand-authored, lucide-like geometry.
+    The consuming CSS should set: fill:none; stroke:currentColor; stroke-width:1.75;
+    stroke-linecap:round; stroke-linejoin:round; width/height 24px.
+  -->
+  <defs>
+    <style>
+      symbol { fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
+    </style>
+  </defs>
+
+  <symbol id="icon-presentation" viewBox="0 0 24 24">
+    <path d="M3 4h18"/>
+    <path d="M4 4v9a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1V4"/>
+    <path d="M12 14v4"/>
+    <path d="M9 21l3-3 3 3"/>
+  </symbol>
+
+  <symbol id="icon-cart" viewBox="0 0 24 24">
+    <circle cx="9" cy="20" r="1.2"/>
+    <circle cx="18" cy="20" r="1.2"/>
+    <path d="M2 3h2.2l1.9 11.2a1.5 1.5 0 0 0 1.5 1.25h9.1a1.5 1.5 0 0 0 1.47-1.2l1.33-6.55H5.4"/>
+  </symbol>
+
+  <symbol id="icon-store" viewBox="0 0 24 24">
+    <path d="M4 9v10a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1V9"/>
+    <path d="M3.5 9l1.4-4.4A1 1 0 0 1 5.85 4h12.3a1 1 0 0 1 .95.6L20.5 9a2.5 2.5 0 0 1-4.25 2 2.5 2.5 0 0 1-4.25 0 2.5 2.5 0 0 1-4.25 0A2.5 2.5 0 0 1 3.5 9Z"/>
+    <path d="M9.5 20v-5h5v5"/>
+  </symbol>
+
+  <symbol id="icon-headset" viewBox="0 0 24 24">
+    <path d="M4 13v-1a8 8 0 0 1 16 0v1"/>
+    <path d="M4 14a2 2 0 0 1 2-2h1v6H6a2 2 0 0 1-2-2Z"/>
+    <path d="M20 14a2 2 0 0 0-2-2h-1v6h1a2 2 0 0 0 2-2Z"/>
+    <path d="M20 18v.5a3 3 0 0 1-3 3h-3"/>
+  </symbol>
+
+  <symbol id="icon-bike" viewBox="0 0 24 24">
+    <circle cx="5.5" cy="17.5" r="3.2"/>
+    <circle cx="18.5" cy="17.5" r="3.2"/>
+    <path d="M8.5 17.5h6l-3.5-8H8"/>
+    <path d="M14 9.5h3l1.5 8"/>
+    <path d="M13.5 6.5h2.2"/>
+  </symbol>
+
+  <symbol id="icon-chart" viewBox="0 0 24 24">
+    <path d="M4 4v15a1 1 0 0 0 1 1h15"/>
+    <path d="M8 15v-3"/>
+    <path d="M12 15V8"/>
+    <path d="M16 15v-5"/>
+  </symbol>
+
+  <symbol id="icon-file-text" viewBox="0 0 24 24">
+    <path d="M6 3h8l5 5v12a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1Z"/>
+    <path d="M14 3v5h5"/>
+    <path d="M8.5 13h7"/>
+    <path d="M8.5 16.5h7"/>
+    <path d="M8.5 9.5h3"/>
+  </symbol>
+
+  <symbol id="icon-folder" viewBox="0 0 24 24">
+    <path d="M4 6a1 1 0 0 1 1-1h4l2 2.5h8a1 1 0 0 1 1 1V18a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1Z"/>
+  </symbol>
+
+  <symbol id="icon-database" viewBox="0 0 24 24">
+    <ellipse cx="12" cy="5.5" rx="7" ry="2.8"/>
+    <path d="M5 5.5v6c0 1.55 3.13 2.8 7 2.8s7-1.25 7-2.8v-6"/>
+    <path d="M5 11.5v6c0 1.55 3.13 2.8 7 2.8s7-1.25 7-2.8v-6"/>
+  </symbol>
+
+  <symbol id="icon-search" viewBox="0 0 24 24">
+    <circle cx="10.5" cy="10.5" r="6.5"/>
+    <path d="M15.5 15.5 21 21"/>
+  </symbol>
+
+  <symbol id="icon-chevron-right" viewBox="0 0 24 24">
+    <path d="M9 5l7 7-7 7"/>
+  </symbol>
+
+  <symbol id="icon-chevron-left" viewBox="0 0 24 24">
+    <path d="M15 5l-7 7 7 7"/>
+  </symbol>
+
+  <symbol id="icon-check" viewBox="0 0 24 24">
+    <path d="M5 12.5l4.5 4.5L19 6.5"/>
+  </symbol>
+
+  <symbol id="icon-x" viewBox="0 0 24 24">
+    <path d="M6 6l12 12"/>
+    <path d="M18 6 6 18"/>
+  </symbol>
+
+  <symbol id="icon-package" viewBox="0 0 24 24">
+    <path d="M12 3 4 7v10l8 4 8-4V7Z"/>
+    <path d="M4 7l8 4 8-4"/>
+    <path d="M12 21v-10"/>
+    <path d="M8 5l8 4"/>
+  </symbol>
+
+  <symbol id="icon-truck" viewBox="0 0 24 24">
+    <path d="M3 5h11v10H3Z"/>
+    <path d="M14 8h4l3 3v4h-7Z"/>
+    <circle cx="7.5" cy="17.5" r="1.8"/>
+    <circle cx="17.5" cy="17.5" r="1.8"/>
+  </symbol>
+
+  <symbol id="icon-clock" viewBox="0 0 24 24">
+    <circle cx="12" cy="12" r="8"/>
+    <path d="M12 7.5V12l3 2"/>
+  </symbol>
+
+  <symbol id="icon-alert-triangle" viewBox="0 0 24 24">
+    <path d="M12 4 2.5 20h19Z"/>
+    <path d="M12 10v4"/>
+    <path d="M12 17.2v.05"/>
+  </symbol>
+
+  <symbol id="icon-printer" viewBox="0 0 24 24">
+    <path d="M7 9V4h10v5"/>
+    <path d="M7 18H5a1 1 0 0 1-1-1v-6a1 1 0 0 1 1-1h14a1 1 0 0 1 1 1v6a1 1 0 0 1-1 1h-2"/>
+    <path d="M7 14h10v6H7Z"/>
+  </symbol>
+
+  <symbol id="icon-refresh" viewBox="0 0 24 24">
+    <path d="M20 8a8 8 0 0 0-14.3-2.5M4 4v4h4"/>
+    <path d="M4 16a8 8 0 0 0 14.3 2.5M20 20v-4h-4"/>
+  </symbol>
+
+  <symbol id="icon-log-in" viewBox="0 0 24 24">
+    <path d="M14 4h4a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1h-4"/>
+    <path d="M4 12h11"/>
+    <path d="M11 8l4 4-4 4"/>
+  </symbol>
+
+  <symbol id="icon-arrow-left" viewBox="0 0 24 24">
+    <path d="M20 12H4"/>
+    <path d="M10 6 4 12l6 6"/>
+  </symbol>
+</svg>

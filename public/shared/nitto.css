@@ -1,0 +1,391 @@
+/* ============================================================================
+   nitto.css: the Nitto Bazar design system (buyer, seller, ops, rider, dashboard)
+   Tokens are the build contract's Nitto world, verbatim. One neutral card only.
+   Color is reserved for meaning: status pills, primary action, active nav, links.
+
+   Component layer (each documented at its block):
+     .nb-topbar        app header with wordmark
+     .nb-card          the ONE neutral card (1px hair border, white, 10px radius)
+     .nb-btn           base button; .nb-btn-primary teal, .nb-btn-ghost bordered
+     .nb-pill[data-status]  five order-status colors (placed/accepted/transit/
+                            delivered/cancelled)
+     .nb-table          list table; .nb-table-dense tighter row rhythm
+     .nb-input          text input; .nb-field  label + input group
+     .nb-phone          390x844 device frame (bezel, shadow, scales down, scrolls)
+     .nb-money          tabular numerals for aligned currency columns
+     .nb-icon           24px sprite icon slot (fill none, stroke currentColor)
+
+   Wordmark snippet (reusable, no image logo). Inter 700 teal text + basket mark:
+     <span class="nb-wordmark">
+       <svg class="nb-wordmark-mark" viewBox="0 0 24 24" aria-hidden="true">
+         <path d="M4 8h16l-1.6 9.2a1.6 1.6 0 0 1-1.58 1.3H7.18a1.6 1.6 0 0 1-1.58-1.3Z"/>
+         <path d="M8.5 8 10 4.2M15.5 8 14 4.2M9.5 11.5v3M14.5 11.5v3"/>
+       </svg>
+       <span class="nb-wordmark-text">NittoBazar</span>
+     </span>
+   The .nb-wordmark-mark path uses stroke:currentColor set by .nb-wordmark (teal).
+   ============================================================================ */
+
+/* ---- Fonts (vendored woff2, offline). Paths relative to this css file. ---- */
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("fonts/inter-400.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("fonts/inter-500.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("fonts/inter-600.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("fonts/inter-700.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Noto Sans Bengali";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("fonts/noto-bengali-400.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Noto Sans Bengali";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("fonts/noto-bengali-600.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Noto Sans Bengali";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("fonts/noto-bengali-700.woff2") format("woff2");
+}
+
+/* ---- Tokens (build contract, verbatim) ---- */
+:root {
+  --nb-primary: #0E7A6E;        /* deep teal: primary actions, active nav, links */
+  --nb-primary-dark: #0A5F56;
+  --nb-ink: #1A1D23;
+  --nb-grey: #5F6570;
+  --nb-grey-light: #9AA0AA;
+  --nb-hair: #E4E6EA;
+  --nb-bg: #F7F8F9;
+  --nb-white: #FFFFFF;
+  --nb-radius: 10px;
+  --nb-radius-sm: 6px;
+  /* status pills: the ONLY other colors allowed */
+  --nb-status-placed: #B45309;
+  --nb-status-accepted: #0E7A6E;
+  --nb-status-transit: #1D4ED8;
+  --nb-status-delivered: #15803D;
+  --nb-status-cancelled: #B91C1C;
+
+  /* internal spacing scale, not new colors */
+  --nb-font: "Inter", "Noto Sans Bengali", "Nirmala UI", system-ui, sans-serif;
+  --nb-font-bn: "Noto Sans Bengali", "Nirmala UI", sans-serif;
+  --nb-shadow-card: 0 1px 2px rgba(26, 29, 35, .04);
+  --nb-shadow-pop: 0 8px 28px rgba(26, 29, 35, .12);
+  --nb-t: 160ms;
+}
+
+/* ---- Reset / base ---- */
+*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body {
+  font-family: var(--nb-font);
+  color: var(--nb-ink);
+  background: var(--nb-bg);
+  font-size: 14px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+a { color: var(--nb-primary); text-decoration: none; }
+a:hover { text-decoration: underline; }
+.nb-bn { font-family: var(--nb-font-bn); }
+
+/* nomotion: root class zeroes every animation and transition */
+.nomotion *, .nomotion *::before, .nomotion *::after {
+  animation-duration: 0s !important;
+  animation-delay: 0s !important;
+  transition-duration: 0s !important;
+  transition-delay: 0s !important;
+}
+
+/* ---- Icon slot ---- */
+.nb-icon {
+  width: 24px;
+  height: 24px;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.nb-icon-sm { width: 18px; height: 18px; }
+.nb-icon-lg { width: 32px; height: 32px; }
+
+/* ---- Wordmark ---- */
+.nb-wordmark {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--nb-primary);
+  line-height: 1;
+}
+.nb-wordmark-mark {
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.nb-wordmark-text {
+  font-weight: 700;
+  font-size: 17px;
+  letter-spacing: -.01em;
+  color: var(--nb-primary);
+}
+
+/* ---- Topbar: app header with wordmark ---- */
+.nb-topbar {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  height: 56px;
+  padding: 0 20px;
+  background: var(--nb-white);
+  border-bottom: 1px solid var(--nb-hair);
+}
+.nb-topbar-spacer { flex: 1 1 auto; }
+.nb-topbar .nb-topbar-nav {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.nb-topbar-nav a {
+  color: var(--nb-grey);
+  padding: 6px 10px;
+  border-radius: var(--nb-radius-sm);
+  font-weight: 500;
+  text-decoration: none;
+}
+.nb-topbar-nav a:hover { color: var(--nb-ink); background: var(--nb-bg); }
+.nb-topbar-nav a.is-active { color: var(--nb-primary); background: rgba(14, 122, 110, .08); }
+
+/* ---- Card: the ONE neutral card ---- */
+.nb-card {
+  background: var(--nb-white);
+  border: 1px solid var(--nb-hair);
+  border-radius: var(--nb-radius);
+  box-shadow: var(--nb-shadow-card);
+}
+.nb-card-pad { padding: 16px; }
+
+/* ---- Buttons ---- */
+.nb-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 40px;
+  padding: 0 16px;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1;
+  color: var(--nb-ink);
+  background: var(--nb-white);
+  border: 1px solid var(--nb-hair);
+  border-radius: var(--nb-radius-sm);
+  cursor: pointer;
+  transition: background var(--nb-t) ease, border-color var(--nb-t) ease, color var(--nb-t) ease;
+}
+.nb-btn:hover { border-color: var(--nb-grey-light); }
+.nb-btn:focus-visible { outline: 2px solid var(--nb-primary); outline-offset: 2px; }
+.nb-btn:disabled { opacity: .5; cursor: not-allowed; }
+.nb-btn .nb-icon { width: 18px; height: 18px; }
+
+.nb-btn-primary {
+  color: var(--nb-white);
+  background: var(--nb-primary);
+  border-color: var(--nb-primary);
+}
+.nb-btn-primary:hover { background: var(--nb-primary-dark); border-color: var(--nb-primary-dark); }
+
+.nb-btn-ghost {
+  color: var(--nb-grey);
+  background: transparent;
+  border-color: transparent;
+}
+.nb-btn-ghost:hover { color: var(--nb-ink); background: var(--nb-bg); border-color: transparent; }
+
+.nb-btn-block { width: 100%; }
+.nb-btn-lg { height: 52px; padding: 0 20px; font-size: 16px; }
+
+/* ---- Status pills: five colors, the only pill palette ---- */
+.nb-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 22px;
+  padding: 0 9px;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  white-space: nowrap;
+}
+.nb-pill::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: currentColor;
+}
+.nb-pill[data-status="placed"]     { color: var(--nb-status-placed);    background: rgba(180, 83, 9, .09);  border-color: rgba(180, 83, 9, .18); }
+.nb-pill[data-status="accepted"]   { color: var(--nb-status-accepted);  background: rgba(14, 122, 110, .09); border-color: rgba(14, 122, 110, .18); }
+.nb-pill[data-status="transit"]    { color: var(--nb-status-transit);   background: rgba(29, 78, 216, .09); border-color: rgba(29, 78, 216, .18); }
+.nb-pill[data-status="delivered"]  { color: var(--nb-status-delivered); background: rgba(21, 128, 61, .09); border-color: rgba(21, 128, 61, .18); }
+.nb-pill[data-status="cancelled"]  { color: var(--nb-status-cancelled); background: rgba(185, 28, 28, .09); border-color: rgba(185, 28, 28, .18); }
+
+/* ---- Table ---- */
+.nb-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+.nb-table th {
+  text-align: left;
+  font-weight: 600;
+  color: var(--nb-grey);
+  font-size: 12px;
+  letter-spacing: .02em;
+  text-transform: uppercase;
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--nb-hair);
+  white-space: nowrap;
+}
+.nb-table td {
+  padding: 12px;
+  border-bottom: 1px solid var(--nb-hair);
+  vertical-align: middle;
+}
+.nb-table tbody tr:hover { background: var(--nb-bg); }
+.nb-table tbody tr:last-child td { border-bottom: none; }
+.nb-table-dense th { padding: 7px 10px; }
+.nb-table-dense td { padding: 7px 10px; font-size: 13px; }
+
+/* ---- Inputs and fields ---- */
+.nb-input {
+  width: 100%;
+  height: 40px;
+  padding: 0 12px;
+  font-family: inherit;
+  font-size: 14px;
+  color: var(--nb-ink);
+  background: var(--nb-white);
+  border: 1px solid var(--nb-hair);
+  border-radius: var(--nb-radius-sm);
+  transition: border-color var(--nb-t) ease, box-shadow var(--nb-t) ease;
+}
+.nb-input::placeholder { color: var(--nb-grey-light); }
+.nb-input:focus {
+  outline: none;
+  border-color: var(--nb-primary);
+  box-shadow: 0 0 0 3px rgba(14, 122, 110, .12);
+}
+textarea.nb-input { height: auto; padding: 10px 12px; resize: vertical; }
+
+.nb-field { display: flex; flex-direction: column; gap: 6px; }
+.nb-field > label {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--nb-ink);
+}
+.nb-field .nb-field-hint { font-size: 12px; color: var(--nb-grey); }
+
+/* ---- Money: tabular numerals for aligned columns ---- */
+.nb-money {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1;
+  white-space: nowrap;
+}
+td.nb-money, th.nb-money { text-align: right; }
+
+/* ---- Phone frame: 390x844, scales down on short viewports, content scrolls ---- */
+.nb-phone-stage {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: var(--nb-bg);
+}
+.nb-phone {
+  position: relative;
+  width: 390px;
+  height: 844px;
+  flex: none;
+  background: var(--nb-white);
+  border: 10px solid #12151B;
+  border-radius: 44px;
+  box-shadow: var(--nb-shadow-pop);
+  overflow: hidden;
+  transform-origin: center center;
+}
+/* Scale the frame down when the window is shorter than the device. Pages may
+   override --nb-phone-scale via a small resize handler; a static fallback
+   covers common laptop heights so nothing clips before script runs. */
+@media (max-height: 900px) { .nb-phone { transform: scale(.92); } }
+@media (max-height: 820px) { .nb-phone { transform: scale(.86); } }
+@media (max-height: 760px) { .nb-phone { transform: scale(.80); } }
+@media (max-height: 700px) { .nb-phone { transform: scale(.74); } }
+.nb-phone-notch {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 150px;
+  height: 26px;
+  background: #12151B;
+  border-bottom-left-radius: 14px;
+  border-bottom-right-radius: 14px;
+  z-index: 5;
+}
+.nb-phone-screen {
+  position: absolute;
+  inset: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* ---- Small utilities used across surfaces ---- */
+.nb-muted { color: var(--nb-grey); }
+.nb-hair { border-bottom: 1px solid var(--nb-hair); }
+.nb-stack { display: flex; flex-direction: column; }
+.nb-row { display: flex; align-items: center; }
+.nb-gap-8 { gap: 8px; }
+.nb-gap-12 { gap: 12px; }
+.nb-gap-16 { gap: 16px; }

@@ -1,0 +1,16 @@
+{
+  "name": "nitto-bazar-sandbox",
+  "version": "1.0.0",
+  "description": "Nitto Bazar teaching sandbox: data engine and server (work order A1).",
+  "private": true,
+  "type": "commonjs",
+  "scripts": {
+    "seed": "node --no-warnings=ExperimentalWarning seed/seed.js",
+    "verify": "node --no-warnings=ExperimentalWarning seed/verify.js",
+    "start": "node --no-warnings=ExperimentalWarning server/server.js",
+    "test": "node --no-warnings=ExperimentalWarning -e \"console.log('no tests yet (owned by C1)')\""
+  },
+  "dependencies": {
+    "express": "^4.22.2"
+  }
+}

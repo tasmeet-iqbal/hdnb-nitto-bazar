@@ -1,0 +1,27 @@
+<!--
+  Buyer app: NittoBazar customer surface (the premium reference surface).
+  Renders inside the shared .nb-phone frame. Tokens and base components come from
+  ../shared/nitto.css (owned by A2). buyer.css holds page-specific refinements only.
+  Client-side screen switching via ?screen= and history pushState. Honors ?nomotion=1.
+-->
+<!-- Empty inline icon suppresses the browser's default /favicon.ico request (no network,
+     keeps the demo console clean). Not an external reference. -->
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../shared/nitto.css">
+<link rel="stylesheet" href="buyer.css">
+
+<main class="bx-stage" id="bx-stage">
+  <!-- bx-fit reserves the scaled footprint so the fixed 390x844 frame never overflows
+       short projector viewports (1366x768). Scale factor is a CSS var set by media query. -->
+  <div class="bx-fit">
+    <div class="nb-phone" id="bx-phone">
+      <div class="bx-app" id="bx-app" data-testid="buyer-app">
+        <!-- Screens are injected here by buyer.js -->
+      </div>
+    </div>
+  </div>
+</main>
+
+<!-- Shared helpers (A2). buyer.js degrades gracefully if a helper is absent. -->
+<script src="../shared/common.js"></script>
+<script src="buyer.js"></script>
