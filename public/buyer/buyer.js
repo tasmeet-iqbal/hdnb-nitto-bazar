@@ -752,11 +752,21 @@
     root.appendChild(body);
 
     if (!state.cart.length) {
-      body.appendChild(el('div', { class: 'bx-empty' }, [
-        icon('cart', 44),
-        el('p', { class: 'bx-bn', text: 'আপনার কার্ট খালি' }),
-        el('button', { class: 'bx-btn bx-btn-ghost', onClick: function () { navigate('home'); } }, el('span', { class: 'bx-bn', text: 'কেনাকাটা করুন' }))
-      ]));
+      // Deep-linked checkout (slides open ?screen=checkout as the P1 prop): an empty
+      // cart here would kill the teaching moment, so carry one featured item and
+      // re-render as a real checkout instead of a dead end.
+      body.appendChild(el('div', { class: 'bx-loading', text: 'Loading...' }));
+      api('/api/products/1').then(function (p) {
+        addToCart(p.product || p, 1);
+        navigate('checkout', null, true);
+      }).catch(function () {
+        body.innerHTML = '';
+        body.appendChild(el('div', { class: 'bx-empty' }, [
+          icon('cart', 44),
+          el('p', { class: 'bx-bn', text: 'আপনার কার্ট খালি' }),
+          el('button', { class: 'bx-btn bx-btn-ghost', onClick: function () { navigate('home'); } }, el('span', { class: 'bx-bn', text: 'কেনাকাটা করুন' }))
+        ]));
+      });
       return root;
     }
 
