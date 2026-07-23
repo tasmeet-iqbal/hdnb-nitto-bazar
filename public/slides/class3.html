@@ -16,7 +16,7 @@
   beat. At most one blue annotation per slide.
 
   Interactivity: a small step engine (class="step") for the diagram slides
-  where the staged reveal is the teaching moment (4, 5, 7, 13, 14, 20, 28, 32, 34), the
+  where the staged reveal is the teaching moment (4, 5, 7, 13, 14, 20, 28, 30, 31, 32), the
   reuse of the reveal stagger elsewhere, and glossary tooltips (button.term plus
   .tip card). nomotion, print, and reduced motion all force every step visible.
 
@@ -420,15 +420,6 @@
   padding: 7px 14px;
   background: var(--white);
 }
-.pill {
-  background: var(--paper);
-  border: 1px solid var(--border);
-  border-radius: 999px;
-  padding: 4px 14px;
-  font-size: 15px;
-  color: var(--grey);
-  font-weight: 600;
-}
 .dev-foot { font-size: 18px; color: var(--grey); font-weight: 600; margin-top: 16px; }
 
 /* ===== compare two panel ===== */
@@ -441,6 +432,7 @@
   background: var(--white);
   display: flex;
   flex-direction: column;
+  justify-content: center;
 }
 .panel h3 { margin: 0 0 8px; font-size: 30px; font-weight: 700; color: var(--ink); }
 .panel .p-tag {
@@ -501,6 +493,7 @@
   padding: 36px 40px;
   display: flex;
   flex-direction: column;
+  justify-content: center;
 }
 .tk-tile .panel-icon { margin-bottom: 18px; }
 .tk-name { margin: 0 0 10px; font-size: 30px; font-weight: 700; color: var(--ink); }
@@ -648,36 +641,6 @@
 .wf-val { font-size: 26px; font-weight: 700; color: var(--ink); font-variant-numeric: tabular-nums; width: 150px; text-align: right; }
 .wf-row.net .wf-fill { background: var(--blue); }
 .wf-row.net .wf-name, .wf-row.net .wf-val { color: var(--blue); font-weight: 800; }
-
-/* ===== timeline ===== */
-.tl-state {
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  padding: 24px 30px;
-  margin-bottom: 24px;
-  background: var(--white);
-}
-.tl-state .when {
-  font-size: 16px;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  color: var(--grey);
-  font-weight: 700;
-}
-.tl-state .who { font-size: 26px; font-weight: 700; color: var(--ink); margin-top: 6px; }
-.tl-bar-track {
-  height: 30px;
-  background: var(--paper);
-  border: 1px solid var(--border);
-  border-radius: 6px;
-  margin-top: 16px;
-  overflow: hidden;
-}
-.tl-bar { height: 100%; background: #E7EAF0; border-radius: 5px; width: var(--w); }
-.tl-days { font-size: 20px; font-weight: 700; color: var(--ink); margin-top: 10px; }
-.tl-state.now { border-color: var(--blue); }
-.tl-state.now .tl-bar { background: var(--blue); }
-.tl-state.now .tl-days { color: var(--blue); }
 
 /* ===== ecosystem (slide 5): evidence pairing ===== */
 .nb-eco { height: 100%; display: flex; align-items: center; gap: 80px; }
@@ -1078,6 +1041,334 @@ html.nomotion *, html.nomotion *::before, html.nomotion *::after {
 .fd-card { border: 1px solid var(--border); border-radius: 14px; background: var(--white); padding: 40px 46px; display: flex; flex-direction: column; justify-content: center; }
 .fd-lead { margin: 0 0 14px; font-size: 32px; font-weight: 700; color: var(--ink); line-height: 1.25; }
 .fd-sub { margin: 0; font-size: 26px; font-weight: 500; color: var(--grey); line-height: 1.4; }
+
+/* ===== case A: free delivery (slide 30), prefix ca- ===== */
+/* ===== case A: free delivery (P2), one-slide compaction ===== */
+        .ca-grid {
+          display: grid;
+          grid-template-columns: 1fr 1fr;
+          gap: 64px;
+          align-items: start;
+          max-width: 1600px;
+        }
+        .ca-lead {
+          font-size: 27px;
+          line-height: 1.5;
+          font-weight: 600;
+          color: var(--ink);
+          margin: 0 0 22px;
+        }
+        .ca-sub {
+          font-size: 24px;
+          line-height: 1.5;
+          color: var(--grey);
+          font-weight: 500;
+          margin: 0 0 26px;
+        }
+        .ca-claim {
+          font-size: 26px;
+          line-height: 1.4;
+          font-weight: 700;
+          color: var(--ink);
+          margin: 0;
+        }
+        .ca-rhead {
+          font-weight: 800;
+          letter-spacing: 0.08em;
+          text-transform: uppercase;
+          color: var(--grey);
+          font-size: 19px;
+          margin: 0 0 22px;
+        }
+        /* compact bars (reuse base .cbar-* classes, tighten sizing) */
+        .ca-bars .cbar-row { margin-bottom: 22px; }
+        .ca-bars .cbar-name { font-size: 20px; }
+        .ca-bars .cbar-val { font-size: 30px; }
+        .ca-bars .cbar-track { height: 18px; }
+        .ca-money {
+          margin-top: 30px;
+          border-top: 1px solid var(--border);
+          padding-top: 22px;
+        }
+        .ca-money-row {
+          display: flex;
+          align-items: baseline;
+          justify-content: space-between;
+          gap: 22px;
+          margin-bottom: 16px;
+        }
+        .ca-money-lab { font-size: 20px; line-height: 1.35; color: var(--ink); font-weight: 600; }
+        .ca-money-val {
+          font-size: 30px;
+          font-weight: 800;
+          color: var(--ink);
+          font-variant-numeric: tabular-nums;
+          white-space: nowrap;
+        }
+        .ca-verdict {
+          display: flex;
+          align-items: center;
+          gap: 18px;
+          margin-top: 30px;
+        }
+        .ca-verdict-line { font-size: 26px; font-weight: 800; color: var(--blue); }
+
+/* ===== case B: corporate deal (slide 31), prefix cb- ===== */
+/* CORPORATE DEAL (P6) compaction, slot prefix cb- */
+      .cb-grid { display: flex; align-items: flex-start; gap: 72px; }
+      .cb-story { flex: none; width: 640px; }
+      .cb-numbers { flex: 1 1 auto; }
+      .cb-quote { padding: 28px 34px; font-size: 26px; line-height: 1.5; max-width: none; }
+      .cb-quote .cite { margin-top: 16px; }
+      .cb-facts { margin-top: 30px; gap: 22px; }
+      .cb-facts .fv { font-size: 54px; }
+      .cb-facts .fl { font-size: 22px; margin-top: 6px; }
+      .cb-lead { font-size: 26px; line-height: 1.45; color: var(--ink); font-weight: 600; margin: 0 0 26px; max-width: 760px; }
+      .cb-wf { gap: 20px; max-width: 900px; }
+      .cb-wf .wf-row { grid-template-columns: 1fr 260px; }
+      .cb-wf .wf-name { font-size: 22px; }
+      .cb-wf .wf-val { font-size: 24px; width: 130px; }
+      .cb-verdict {
+        margin: 26px 0 0;
+        font-size: 34px;
+        font-weight: 800;
+        color: var(--blue);
+        line-height: 1.2;
+      }
+
+/* ===== case C: slow settlement + manual work (slide 32), prefix cc- ===== */
+/* Case P5, slow settlement, with the manual-work concept folded in.
+           All classes prefixed cc- so the fragment cannot collide with deck
+           styles. Reuses deck tokens (--blue, --ink, --grey, --border, --hair,
+           --paper, --white, --radius) and the deck .step reveal engine. Only
+           new layout helpers live here; number and timeline blocks reuse deck
+           conventions verbatim. */
+        .cc-wrap {
+          display: flex;
+          flex-direction: column;
+          gap: 26px;
+          height: 100%;
+        }
+        /* top region: story on the left, numbers on the right */
+        .cc-top {
+          display: flex;
+          gap: 70px;
+          flex: 1 1 auto;
+          min-height: 0;
+        }
+        .cc-story {
+          flex: none;
+          width: 620px;
+          display: flex;
+          flex-direction: column;
+          gap: 22px;
+        }
+        .cc-story p { font-size: 28px; line-height: 1.42; color: var(--ink); margin: 0; }
+        .cc-story .cc-vignette { font-size: 22px; color: var(--grey); font-weight: 600; }
+        .cc-nums {
+          flex: 1 1 auto;
+          display: flex;
+          flex-direction: column;
+          gap: 20px;
+        }
+        /* compact timeline row, tighter than the deck .tl-state */
+        .cc-tl {
+          border: 1px solid var(--border);
+          border-radius: 12px;
+          padding: 14px 24px;
+          background: var(--white);
+        }
+        .cc-tl.now { border-color: var(--border); }
+        .cc-tl .cc-when {
+          font-size: 15px;
+          text-transform: uppercase;
+          letter-spacing: 0.08em;
+          color: var(--grey);
+          font-weight: 700;
+        }
+        .cc-tl .cc-who { font-size: 22px; font-weight: 700; color: var(--ink); margin-top: 4px; }
+        .cc-track {
+          height: 20px;
+          background: var(--paper);
+          border: 1px solid var(--border);
+          border-radius: 6px;
+          margin-top: 10px;
+          overflow: hidden;
+        }
+        .cc-bar { height: 100%; background: #E7EAF0; border-radius: 5px; width: var(--w); }
+        .cc-tl.now .cc-bar { background: var(--blue); }
+        .cc-days { font-size: 18px; font-weight: 700; color: var(--ink); margin-top: 8px; }
+        .cc-tl.now .cc-days { color: var(--blue); }
+        /* churn pair, two compact figures side by side */
+        .cc-churn {
+          display: flex;
+          gap: 22px;
+          margin-top: 2px;
+        }
+        .cc-fig {
+          flex: 1 1 0;
+          border: 1px solid var(--border);
+          border-radius: 12px;
+          padding: 14px 22px;
+          background: var(--white);
+        }
+        .cc-fig.hi { border-color: var(--border); }
+        .cc-fig .cc-num { font-size: 56px; font-weight: 800; line-height: 1; color: var(--ink); font-variant-numeric: tabular-nums; }
+        .cc-fig.hi .cc-num { color: var(--ink); }
+        .cc-fig .cc-cap { font-size: 18px; font-weight: 600; color: var(--grey); margin-top: 8px; line-height: 1.3; }
+        /* the single blue verdict, lands last */
+        .cc-verdict {
+          border: 1px solid var(--blue);
+          border-radius: var(--radius);
+          padding: 20px 30px;
+          background: var(--paper);
+        }
+        .cc-verdict p { margin: 0; }
+        .cc-verdict .cc-line { font-size: 28px; font-weight: 700; line-height: 1.35; color: var(--blue); }
+        .cc-verdict .cc-src { font-size: 17px; color: var(--grey); margin-top: 10px; }
+        .cc-verdict .cc-src .tag { font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; margin-right: 8px; }
+
+/* ===== Merged layout-fix fragments (A, B, C, D) ===== */
+
+/* --- Fixer A (la-) : shared .panel/.tk-tile centering applied to base rules above --- */
+/* Comparison sequence upgrade (slides 9, 21, 27): hug-content cards, centered pair, hairline arrow in the gutter. */
+.la-seq { height: auto; align-items: stretch; justify-content: center; gap: 0; }
+.la-seq .panel { flex: 0 1 440px; max-width: 440px; }
+.la-conn {
+  flex: none;
+  width: 110px;
+  align-self: stretch;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--hair);
+}
+.la-conn svg { width: 46px; height: 46px; display: block; }
+
+/* Three-box flow (slide 15): stretch the row to fill body height and enlarge the cards. */
+.la-flow { align-items: stretch; gap: 24px; }
+.la-flow .flow-node { padding: 52px 44px; min-height: 0; }
+.la-flow .flow-icon { width: 52px; height: 52px; margin-bottom: 24px; }
+.la-flow .fn-k { font-size: 18px; margin-bottom: 16px; }
+.la-flow .fn-t { font-size: 30px; }
+.la-flow .flow-arrow svg { width: 52px; height: 52px; }
+
+/* Vertically center a body content block (slides 9, 21, 22, 24, 27, 29). */
+.la-center { display: flex; flex-direction: column; justify-content: center; }
+
+/* --- Fixer B (lb-) : diagram family --- */
+/* --- slide 10: order card branches into the two checks --- */
+.lb10-flow { display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100%; }
+.lb10-card { width: 100%; max-width: 1200px; }
+.lb10-drop { width: 0; height: 26px; border-left: 1px solid var(--hair); }
+.lb10-lead { text-align: center; max-width: 1200px; margin: 0; }
+.lb10-branch { width: 100%; max-width: 1200px; }
+.lb10-bconn { position: relative; height: 34px; }
+.lb10-bconn .lb10-hline { position: absolute; top: 0; left: 280px; width: 640px; border-top: 1px solid var(--hair); }
+.lb10-bconn .lb10-vdrop { position: absolute; top: 0; height: 34px; border-left: 1px solid var(--hair); }
+.lb10-bconn .lb10-vdrop.l { left: 280px; }
+.lb10-bconn .lb10-vdrop.r { left: 920px; }
+.lb10-boxes { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; }
+.lb10-box { border: 1px solid var(--border); border-radius: 12px; background: var(--white); padding: 26px 34px; font-size: 25px; line-height: 1.4; color: var(--ink); font-weight: 600; display: flex; align-items: center; min-height: 116px; }
+
+/* --- slide 11: two tier surface over mechanism, return arrow --- */
+.lb11-stack { display: flex; flex-direction: column; height: 100%; justify-content: center; }
+.lb11-box { border: 1px solid var(--border); border-radius: 14px; background: var(--white); overflow: hidden; }
+.lb11-tier { display: flex; align-items: center; gap: 32px; padding: 34px 46px; }
+.lb11-lab { flex: none; width: 150px; font-size: 15px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--grey); }
+.lb11-txt { margin: 0; font-size: 27px; line-height: 1.4; color: var(--ink); font-weight: 600; }
+.lb11-water { border-top: 1px solid var(--hair); }
+.lb11-return { display: flex; align-items: center; gap: 32px; margin-top: 34px; padding: 0 46px; }
+.lb11-arrow { flex: none; color: var(--hair); display: flex; }
+.lb11-cap { margin: 0; font-size: 27px; line-height: 1.4; color: var(--ink); font-weight: 600; max-width: 1360px; }
+
+/* --- slide 12: number block plus 3x5 grid, one filled --- */
+.lb12-row { display: flex; align-items: center; gap: 90px; height: 100%; }
+.lb12-num { flex: 1 1 auto; }
+.lb12-viz { flex: none; }
+.lb12-grid { display: grid; grid-template-columns: repeat(5, 64px); grid-template-rows: repeat(3, 64px); gap: 20px; }
+.lb12-sq { border: 1px solid var(--hair); border-radius: 8px; }
+.lb12-sq.on { background: var(--blue); border-color: var(--blue); }
+
+/* --- slide 25: number block plus 3 equal squares, one filled (one in three) --- */
+.lb25-row { display: flex; align-items: center; gap: 110px; height: 100%; }
+.lb25-num { flex: 1 1 auto; }
+.lb25-viz { flex: none; }
+.lb25-grid { display: flex; gap: 20px; }
+.lb25-sq { width: 96px; height: 96px; border: 1px solid var(--border); border-radius: 8px; }
+.lb25-sq.on { background: var(--blue); border-color: var(--blue); }
+
+/* --- slide 33: five numbered full width rows --- */
+.lb33-list { display: flex; flex-direction: column; height: 100%; }
+.lb33-row { flex: 1 1 0; display: flex; align-items: center; gap: 44px; border-top: 1px solid var(--border); }
+.lb33-row:last-child { border-bottom: 1px solid var(--border); }
+.lb33-n { flex: none; width: 90px; font-size: 34px; font-weight: 700; color: var(--grey); font-variant-numeric: tabular-nums; letter-spacing: 0.02em; }
+.lb33-t { margin: 0; font-size: 30px; line-height: 1.35; color: var(--ink); font-weight: 600; }
+
+/* --- Fixer C (lc-) : compound selectors beat the shared base classes regardless of source order. Geometry only. --- */
+/* slide 3: center the two-column block, enlarge the four question cards */
+.fa-grid.lc-fa-grid { height: 100%; align-items: center; }
+.fa-qgrid.lc-fa-qgrid { gap: 24px; margin-bottom: 40px; }
+.fa-q.lc-fa-q { padding: 30px 26px; }
+.fa-lead.lc-fa-lead { margin-bottom: 30px; }
+
+/* slide 7: right column fills the phone-card height, tops aligned */
+.nb-eco-right.lc-nb-eco-right { height: 528px; justify-content: flex-start; gap: 30px; }
+.nb-stk-grid.lc-nb-stk-grid { flex: 1 1 auto; grid-template-rows: 1fr 1fr; gap: 30px; }
+.nb-stk.lc-nb-stk { padding: 30px 28px; align-items: center; }
+
+/* slide 8: full-width rows, label left at 120, value right at 1800 */
+table.lc-tbl { width: 100%; max-width: none; }
+table.lc-tbl th { width: 100%; }
+table.lc-tbl td { text-align: right; white-space: nowrap; }
+table.lc-tbl th, table.lc-tbl td { padding: 27px 28px; }
+
+/* slide 17: raise and enlarge the fishbone, center spine and takeaway */
+.fb-spine.lc-fb-spine { top: 280px; }
+.fb-head.lc-fb-head { top: 280px; }
+.fb-rib.lc-fb-rib { width: 380px; height: 210px; }
+.lc-fb-rib svg { width: 380px; height: 210px; }
+.lc-fb-rib .fb-lab { width: 340px; }
+.fb-a.lc-fb-a { left: 90px; top: 70px; }
+.fb-b.lc-fb-b { left: 620px; top: 70px; }
+.fb-c.lc-fb-c { left: 90px; top: 280px; }
+.fb-d.lc-fb-d { left: 620px; top: 280px; }
+.fb-final.lc-fb-final { top: 502px; left: 0; right: 260px; }
+
+/* slide 19: center the block, add space between the two card rows */
+.change-wrap.lc-change-wrap { justify-content: center; gap: 46px; }
+.chg-col.lc-chg-col { gap: 44px; }
+
+/* slide 26: center the two-column block across the full body height */
+.pair.lc-pair { height: 100%; align-items: center; }
+
+/* slide 32: keep all four buttons in the header zone, clear the body */
+.s-links.lc-slinks-tight { gap: 10px; }
+.lc-slinks-tight .s-link { padding: 12px 22px; font-size: 18px; }
+.cc-nums.lc-cc-nums { margin-top: 12px; }
+
+/* --- Fixer D (ld-) : polish family --- */
+/* Slides 1 and 34: subtle hairline anchor rule above the cover title block */
+.ld-rule { width: 72px; height: 1px; background: var(--hair); border: 0; margin: 0; flex: none; }
+
+/* Slides 2, 20, 28: lower the ghost numeral into the title's vertical band (same offset on all three) */
+.act-number.ld-act { top: 384px; }
+
+/* Slide 5: even, tighter rhythm for the before / after / bridge note lines */
+.fc-notes.ld-fc-notes { gap: 18px; }
+.fc-notes.ld-fc-notes > p { margin-top: 0; margin-bottom: 0; }
+/* Slide 5: spread pipe, loop and notes down the frame so the closing line meets the footer rule */
+#slide-5 .fc-diagram { justify-content: space-between; }
+
+/* Slide 13: run the 5 Whys chain edge to edge across the body, like the other list slides */
+.whys.ld-whys { width: auto; margin-left: 0; margin-right: 0; }
+
+/* Slide 30: stretch the left column to the right column's height, then spread its three lines evenly down the frame */
+.ca-col-left.ld-ca-left { display: flex; flex-direction: column; align-self: stretch; justify-content: space-between; }
+.ca-col-left.ld-ca-left > p { margin: 0; }
+
+/* Slide 31: distribute the shorter right column's rows so both columns end together */
+.cb-numbers.ld-cb-numbers .cb-wf { gap: 62px; }
 </style>
 </head>
 <body>
@@ -1185,8 +1476,9 @@ html.nomotion *, html.nomotion *::before, html.nomotion *::after {
   <div class="deck-stage" id="deckStage">
 
     <!-- 1 -->
-    <section class="slide s-title" id="slide-1" data-testid="slide-1">
+<section class="slide s-title" id="slide-1" data-testid="slide-1">
       <div class="content">
+        <div class="ld-rule" aria-hidden="true"></div>
         <p class="t-kicker reveal">HDNB PM Bootcamp &middot; Class 3</p>
         <h1 class="reveal">Problem identification</h1>
         <p class="t-sub reveal">Finding the friction worth solving, then sizing it in taka before anyone writes code.</p>
@@ -1194,16 +1486,16 @@ html.nomotion *, html.nomotion *::before, html.nomotion *::after {
     </section>
 
     <!-- 2 -->
-    <section class="slide s-section" id="slide-2" data-testid="slide-2">
+<section class="slide s-section" id="slide-2" data-testid="slide-2">
       <div class="content">
-        <p class="act-number reveal">01</p>
+        <p class="act-number ld-act reveal">01</p>
         <p class="s-kicker reveal">Part 1</p>
         <h1 class="reveal">Foundations of problem discovery</h1>
       </div>
     </section>
 
     <!-- 3 -->
-    <section class="slide s-content" id="slide-3" data-testid="slide-3">
+<section class="slide s-content" id="slide-3" data-testid="slide-3">
       <div class="chrome">
         <div class="chrome-head">
           <div>
@@ -1214,23 +1506,23 @@ html.nomotion *, html.nomotion *::before, html.nomotion *::after {
         </div>
       </div>
       <div class="body">
-        <div class="fa-grid">
+        <div class="fa-grid lc-fa-grid">
           <div class="fa-col-left">
-            <p class="fa-lead reveal">A problem statement answers four questions:</p>
-            <div class="fa-qgrid">
-              <div class="fa-q reveal">
+            <p class="fa-lead lc-fa-lead reveal">A problem statement answers four questions:</p>
+            <div class="fa-qgrid lc-fa-qgrid">
+              <div class="fa-q lc-fa-q reveal">
                 <span class="fa-q-icon"><svg class="s-icon" aria-hidden="true"><use href="#icon-help"></use></svg></span>
                 <span class="fa-q-text">Who has the problem?</span>
               </div>
-              <div class="fa-q reveal">
+              <div class="fa-q lc-fa-q reveal">
                 <span class="fa-q-icon"><svg class="s-icon" aria-hidden="true"><use href="#icon-alert-triangle"></use></svg></span>
                 <span class="fa-q-text">What happens to them?</span>
               </div>
-              <div class="fa-q reveal">
+              <div class="fa-q lc-fa-q reveal">
                 <span class="fa-q-icon"><svg class="s-icon" aria-hidden="true"><use href="#icon-clock"></use></svg></span>
                 <span class="fa-q-text">When does it happen?</span>
               </div>
-              <div class="fa-q reveal">
+              <div class="fa-q lc-fa-q reveal">
                 <span class="fa-q-icon"><svg class="s-icon" aria-hidden="true"><use href="#icon-chart"></use></svg></span>
                 <span class="fa-q-text">What does it cost the business?</span>
               </div>
@@ -1296,7 +1588,7 @@ html.nomotion *, html.nomotion *::before, html.nomotion *::after {
     </section>
 
     <!-- 5 -->
-    <section class="slide s-diagram" id="slide-5" data-testid="slide-5">
+<section class="slide s-diagram" id="slide-5" data-testid="slide-5">
       <div class="chrome">
         <div class="chrome-head">
           <div>
@@ -1367,7 +1659,7 @@ html.nomotion *, html.nomotion *::before, html.nomotion *::after {
             </svg>
             <span class="fc-loop-tag"><svg class="s-icon" aria-hidden="true"><use href="#icon-refresh"></use></svg>Measure feeds the next cycle</span>
           </div>
-          <div class="fc-notes">
+          <div class="fc-notes ld-fc-notes">
             <p class="fc-note reveal"><b>Before:</b> company goals, user research, complaints, and numbers that changed.</p>
             <p class="fc-note reveal"><b>After:</b> choose which problems to solve first, design the solution, write the spec, build it, launch it, measure it.</p>
             <p class="fc-bridge annot">The problem statement is the bridge between noticing something is wrong and doing something about it.</p>
@@ -1418,7 +1710,7 @@ html.nomotion *, html.nomotion *::before, html.nomotion *::after {
     </section>
 
     <!-- 7 -->
-    <section class="slide s-diagram" id="slide-7" data-testid="slide-7">
+<section class="slide s-diagram" id="slide-7" data-testid="slide-7">
       <div class="chrome">
         <div class="chrome-head">
           <div>
@@ -1470,21 +1762,21 @@ html.nomotion *, html.nomotion *::before, html.nomotion *::after {
               </div>
             </div>
           </div>
-          <div class="nb-eco-right">
-            <div class="nb-stk-grid">
-              <div class="nb-stk step">
+          <div class="nb-eco-right lc-nb-eco-right">
+            <div class="nb-stk-grid lc-nb-stk-grid">
+              <div class="nb-stk lc-nb-stk step">
                 <svg class="s-icon" aria-hidden="true"><use href="#icon-cart"></use></svg>
                 <div><div class="nb-stk-name">Buyers</div><div class="nb-stk-cap">Place orders, expect delivery</div></div>
               </div>
-              <div class="nb-stk step">
+              <div class="nb-stk lc-nb-stk step">
                 <svg class="s-icon" aria-hidden="true"><use href="#icon-store"></use></svg>
                 <div><div class="nb-stk-name">Sellers</div><div class="nb-stk-cap">List stock, fulfil orders</div></div>
               </div>
-              <div class="nb-stk step">
+              <div class="nb-stk lc-nb-stk step">
                 <svg class="s-icon" aria-hidden="true"><use href="#icon-bike"></use></svg>
                 <div><div class="nb-stk-name">Riders</div><div class="nb-stk-cap">Deliver orders to the buyer</div></div>
               </div>
-              <div class="nb-stk step">
+              <div class="nb-stk lc-nb-stk step">
                 <svg class="s-icon" aria-hidden="true"><use href="#icon-headset"></use></svg>
                 <div><div class="nb-stk-name">Ops and finance</div><div class="nb-stk-cap">Onboard, settle, support</div></div>
               </div>
@@ -1500,7 +1792,7 @@ html.nomotion *, html.nomotion *::before, html.nomotion *::after {
     </section>
 
     <!-- 8 -->
-    <section class="slide s-table" id="slide-8" data-testid="slide-8">
+<section class="slide s-table" id="slide-8" data-testid="slide-8">
       <div class="chrome">
         <div class="chrome-head">
           <div>
@@ -1521,7 +1813,7 @@ html.nomotion *, html.nomotion *::before, html.nomotion *::after {
         </div>
       </div>
       <div class="body">
-        <table class="tbl">
+        <table class="tbl lc-tbl">
           <tr class="reveal"><th>Orders per month</th><td><span class="key annot">50,000</span></td></tr>
           <tr class="reveal"><th><span class="term-wrap"><button class="term" type="button">AOV</button><span class="tip up">Average order value. Total sales divided by the number of orders.</span></span>, average order value</th><td>450 BDT</td></tr>
           <tr class="reveal"><th>Payment split, <span class="term-wrap"><button class="term" type="button">COD</button><span class="tip up">Cash on delivery. The buyer pays the rider in cash when the order arrives.</span></span> and prepaid</th><td>70% and 30%</td></tr>
@@ -1537,7 +1829,7 @@ html.nomotion *, html.nomotion *::before, html.nomotion *::after {
     </section>
 
     <!-- 9 -->
-    <section class="slide s-diagram" id="slide-9" data-testid="slide-9">
+<section class="slide s-diagram" id="slide-9" data-testid="slide-9">
       <div class="chrome">
         <div class="chrome-head">
           <div>
@@ -1547,8 +1839,8 @@ html.nomotion *, html.nomotion *::before, html.nomotion *::after {
           </div>
         </div>
       </div>
-      <div class="body">
-        <div class="compare">
+      <div class="body la-center">
+        <div class="compare la-seq">
           <div class="panel blue reveal">
             <svg class="s-icon panel-icon" aria-hidden="true"><use href="#icon-search"></use></svg>
             <p class="p-tag">Define this first</p>
@@ -1558,6 +1850,9 @@ html.nomotion *, html.nomotion *::before, html.nomotion *::after {
               <li>Who feels it, and how often</li>
               <li>What it costs the business</li>
             </ul>
+          </div>
+          <div class="la-conn reveal" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
           </div>
           <div class="panel reveal">
             <svg class="s-icon panel-icon" aria-hidden="true"><use href="#icon-wrench"></use></svg>
@@ -1578,7 +1873,7 @@ html.nomotion *, html.nomotion *::before, html.nomotion *::after {
     </section>
 
     <!-- 10 -->
-    <section class="slide s-artifact" id="slide-10" data-testid="slide-10">
+<section class="slide s-artifact" id="slide-10" data-testid="slide-10">
       <div class="chrome">
         <div class="chrome-head">
           <div>
@@ -1588,11 +1883,14 @@ html.nomotion *, html.nomotion *::before, html.nomotion *::after {
         </div>
       </div>
       <div class="body">
-        <blockquote class="quote reveal">
-          Build a gamified loyalty points system by next quarter so we can match the competitor.
-          <span class="cite">Leadership, Monday standup</span>
-        </blockquote>
-        <p class="pm-q annot">The PM checks two things first: whether 30 day retention is falling (fewer buyers come back), or whether purchase frequency is falling (they buy less often). Name the behavior before you build the reward.</p>
+        <div class="lb10-flow">
+          <blockquote class="quote reveal lb10-card">
+            Build a gamified loyalty points system by next quarter so we can match the competitor.
+            <span class="cite">Leadership, Monday standup</span>
+          </blockquote>
+          <div class="lb10-drop reveal" aria-hidden="true"></div>
+          <p class="pm-q annot lb10-lead">The PM checks two things first: whether 30 day retention is falling (fewer buyers come back), or whether purchase frequency is falling (they buy less often). Name the behavior before you build the reward.</p>
+        </div>
       </div>
       <footer class="slide-footer">
         <div class="foot-left"><img src="assets/hdnb-logo.png" alt="HDNB"><span>PM Bootcamp &middot; Class 3</span></div>
@@ -1601,7 +1899,7 @@ html.nomotion *, html.nomotion *::before, html.nomotion *::after {
     </section>
 
     <!-- 11 -->
-    <section class="slide s-content" id="slide-11" data-testid="slide-11">
+<section class="slide s-content" id="slide-11" data-testid="slide-11">
       <div class="chrome">
         <div class="chrome-head">
           <div>
@@ -1611,10 +1909,22 @@ html.nomotion *, html.nomotion *::before, html.nomotion *::after {
         </div>
       </div>
       <div class="body">
-        <div class="lines">
-          <p class="reveal">A symptom is what you can see on the surface. Orders cancelled, conversion dropping.</p>
-          <p class="reveal">A root cause is the mechanism underneath that keeps producing the symptom.</p>
-          <p class="reveal">Patch a symptom and it returns, because the mechanism underneath is still running. <span class="key annot">The fix has to remove that mechanism.</span></p>
+        <div class="lb11-stack">
+          <div class="lb11-box reveal">
+            <div class="lb11-tier">
+              <p class="lb11-txt">A symptom is what you can see on the surface. Orders cancelled, conversion dropping.</p>
+            </div>
+            <div class="lb11-water"></div>
+            <div class="lb11-tier">
+              <p class="lb11-txt">A root cause is the mechanism underneath that keeps producing the symptom.</p>
+            </div>
+          </div>
+          <div class="lb11-return reveal">
+            <span class="lb11-arrow" aria-hidden="true">
+              <svg viewBox="0 0 60 72" width="46" height="56" fill="none"><path d="M18 8 L18 46 A12 12 0 0 0 42 46 L42 8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M35 15 L42 8 L49 15" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+            <p class="lb11-cap">Patch a symptom and it returns, because the mechanism underneath is still running. <span class="key annot">The fix has to remove that mechanism.</span></p>
+          </div>
         </div>
       </div>
       <footer class="slide-footer">
@@ -1624,7 +1934,7 @@ html.nomotion *, html.nomotion *::before, html.nomotion *::after {
     </section>
 
     <!-- 12 -->
-    <section class="slide s-stat" id="slide-12" data-testid="slide-12">
+<section class="slide s-stat" id="slide-12" data-testid="slide-12">
       <div class="chrome">
         <div class="chrome-head">
           <div>
@@ -1640,9 +1950,32 @@ html.nomotion *, html.nomotion *::before, html.nomotion *::after {
         </div>
       </div>
       <div class="body">
-        <p class="stat-num reveal">3,400</p>
-        <p class="stat-label reveal">seller cancelled orders in June, 6.8 percent of everything placed. That is about <span class="key annot">229,500 BDT</span> in commission gone in one month.</p>
-        <p class="stat-source reveal"><span class="tag">Source</span>Nitto Bazar console, preset V08</p>
+        <div class="lb12-row">
+          <div class="lb12-num">
+            <p class="stat-num reveal">3,400</p>
+            <p class="stat-label reveal">seller cancelled orders in June, 6.8 percent of everything placed. That is about <span class="key annot">229,500 BDT</span> in commission gone in one month.</p>
+            <p class="stat-source reveal"><span class="tag">Source</span>Nitto Bazar console, preset V08</p>
+          </div>
+          <div class="lb12-viz reveal" aria-hidden="true">
+            <div class="lb12-grid">
+              <div class="lb12-sq on"></div>
+              <div class="lb12-sq"></div>
+              <div class="lb12-sq"></div>
+              <div class="lb12-sq"></div>
+              <div class="lb12-sq"></div>
+              <div class="lb12-sq"></div>
+              <div class="lb12-sq"></div>
+              <div class="lb12-sq"></div>
+              <div class="lb12-sq"></div>
+              <div class="lb12-sq"></div>
+              <div class="lb12-sq"></div>
+              <div class="lb12-sq"></div>
+              <div class="lb12-sq"></div>
+              <div class="lb12-sq"></div>
+              <div class="lb12-sq"></div>
+            </div>
+          </div>
+        </div>
       </div>
       <footer class="slide-footer">
         <div class="foot-left"><img src="assets/hdnb-logo.png" alt="HDNB"><span>PM Bootcamp &middot; Class 3</span></div>
@@ -1651,7 +1984,7 @@ html.nomotion *, html.nomotion *::before, html.nomotion *::after {
     </section>
 
     <!-- 13 -->
-    <section class="slide s-diagram" id="slide-13" data-testid="slide-13">
+<section class="slide s-diagram" id="slide-13" data-testid="slide-13">
       <div class="chrome">
         <div class="chrome-head">
           <div>
@@ -1668,7 +2001,7 @@ html.nomotion *, html.nomotion *::before, html.nomotion *::after {
         </div>
       </div>
       <div class="body">
-        <div class="whys">
+        <div class="whys ld-whys">
           <div class="why step">
             <div class="why-card"><span class="why-lab">Symptom</span><p class="why-t">Sellers cancel 6.8 percent of orders.</p></div>
           </div>
@@ -1749,7 +2082,7 @@ html.nomotion *, html.nomotion *::before, html.nomotion *::after {
     </section>
 
     <!-- 15 -->
-    <section class="slide s-diagram" id="slide-15" data-testid="slide-15">
+<section class="slide s-diagram" id="slide-15" data-testid="slide-15">
       <div class="chrome">
         <div class="chrome-head">
           <div>
@@ -1765,7 +2098,7 @@ html.nomotion *, html.nomotion *::before, html.nomotion *::after {
         </div>
       </div>
       <div class="body">
-        <div class="flow">
+        <div class="flow la-flow">
           <div class="flow-node reveal">
             <svg class="s-icon flow-icon" aria-hidden="true"><use href="#icon-alert-triangle"></use></svg>
             <div class="fn-k">Symptom</div>
@@ -1792,7 +2125,7 @@ html.nomotion *, html.nomotion *::before, html.nomotion *::after {
     </section>
 
     <!-- 16 -->
-    <section class="slide s-diagram" id="slide-16" data-testid="slide-16">
+<section class="slide s-diagram" id="slide-16" data-testid="slide-16">
       <div class="chrome">
         <div class="chrome-head">
           <div>
@@ -1833,7 +2166,7 @@ html.nomotion *, html.nomotion *::before, html.nomotion *::after {
     </section>
 
     <!-- 17 -->
-    <section class="slide s-diagram" id="slide-17" data-testid="slide-17">
+<section class="slide s-diagram" id="slide-17" data-testid="slide-17">
       <div class="chrome">
         <div class="chrome-head">
           <div>
@@ -1851,28 +2184,28 @@ html.nomotion *, html.nomotion *::before, html.nomotion *::after {
       </div>
       <div class="body">
         <div class="fishbone">
-          <div class="fb-spine"></div>
-          <div class="fb-head">
+          <div class="fb-spine lc-fb-spine"></div>
+          <div class="fb-head lc-fb-head">
             <div class="fh-lab">AOV</div>
             <div class="fh-num">450 vs 500</div>
           </div>
-          <div class="fb-rib top fb-a step">
-            <svg viewBox="0 0 340 160" aria-hidden="true"><path class="fb-line" d="M340 160 L60 20"/></svg>
+          <div class="fb-rib lc-fb-rib top fb-a lc-fb-a step">
+            <svg viewBox="0 0 380 210" aria-hidden="true"><path class="fb-line" d="M380 210 L60 20"/></svg>
             <div class="fb-lab"><p class="fb-cat">Buyer habits</p><ul class="fb-cand"><li>Small everyday baskets</li><li>COD in cash caps spending</li></ul></div>
           </div>
-          <div class="fb-rib top fb-b step">
-            <svg viewBox="0 0 340 160" aria-hidden="true"><path class="fb-line" d="M340 160 L60 20"/></svg>
+          <div class="fb-rib lc-fb-rib top fb-b lc-fb-b step">
+            <svg viewBox="0 0 380 210" aria-hidden="true"><path class="fb-line" d="M380 210 L60 20"/></svg>
             <div class="fb-lab"><p class="fb-cat">Platform</p><ul class="fb-cand"><li>Nothing suggests extra items at checkout</li><li>No reminder to add more to reach a total</li></ul></div>
           </div>
-          <div class="fb-rib bottom fb-c step">
-            <svg viewBox="0 0 340 160" aria-hidden="true"><path class="fb-line" d="M340 0 L60 140"/></svg>
+          <div class="fb-rib lc-fb-rib bottom fb-c lc-fb-c step">
+            <svg viewBox="0 0 380 210" aria-hidden="true"><path class="fb-line" d="M380 0 L60 200"/></svg>
             <div class="fb-lab"><p class="fb-cat">Catalog</p><ul class="fb-cand"><li>Many low price items</li><li>Few bundles</li></ul></div>
           </div>
-          <div class="fb-rib bottom fb-d step">
-            <svg viewBox="0 0 340 160" aria-hidden="true"><path class="fb-line" d="M340 0 L60 140"/></svg>
+          <div class="fb-rib lc-fb-rib bottom fb-d lc-fb-d step">
+            <svg viewBox="0 0 380 210" aria-hidden="true"><path class="fb-line" d="M380 0 L60 200"/></svg>
             <div class="fb-lab"><p class="fb-cat">Sellers</p><ul class="fb-cand"><li>Single item listings dominate</li><li>Few multi buy offers</li></ul></div>
           </div>
-          <div class="fb-final step"><div class="fb-final-card">This lists the possible causes. The order value data on the next slide shows the real one.</div></div>
+          <div class="fb-final lc-fb-final step"><div class="fb-final-card">This lists the possible causes. The order value data on the next slide shows the real one.</div></div>
         </div>
       </div>
       <footer class="slide-footer">
@@ -1930,7 +2263,7 @@ html.nomotion *, html.nomotion *::before, html.nomotion *::after {
     </section>
 
     <!-- 19 -->
-    <section class="slide s-diagram" id="slide-19" data-testid="slide-19">
+<section class="slide s-diagram" id="slide-19" data-testid="slide-19">
       <div class="chrome">
         <div class="chrome-head">
           <div>
@@ -1951,14 +2284,14 @@ html.nomotion *, html.nomotion *::before, html.nomotion *::after {
         </div>
       </div>
       <div class="body">
-        <div class="change-wrap">
+        <div class="change-wrap lc-change-wrap">
           <div class="change">
-            <div class="chg-col">
+            <div class="chg-col lc-chg-col">
               <div class="chg-h">What changed</div>
               <div class="chg-card step"><p class="chg-t">Order volume grew about 18 percent every month</p><p class="chg-s">Six months of steady month over month growth.</p></div>
               <div class="chg-card step"><p class="chg-t">The active delivery fleet reached 1,200 agents</p><p class="chg-s">The team grew to keep up with demand.</p></div>
             </div>
-            <div class="chg-col">
+            <div class="chg-col lc-chg-col">
               <div class="chg-h">What did not change</div>
               <div class="chg-card step"><p class="chg-t">Onboarding is still a paper form at a field office</p><p class="chg-s">A case observation from the ops team.</p></div>
               <div class="chg-card step"><p class="chg-t">All 450 new agents in June came through that one office</p><p class="chg-s">Cost near 733 BDT per agent, an ops estimate, not a queried figure.</p></div>
@@ -1974,16 +2307,16 @@ html.nomotion *, html.nomotion *::before, html.nomotion *::after {
     </section>
 
     <!-- 20 -->
-    <section class="slide s-section" id="slide-20" data-testid="slide-20">
+<section class="slide s-section" id="slide-20" data-testid="slide-20">
       <div class="content">
-        <p class="act-number reveal">02</p>
+        <p class="act-number ld-act reveal">02</p>
         <p class="s-kicker reveal">Part 2</p>
         <h1 class="reveal">Finding problems: signals and data</h1>
       </div>
     </section>
 
     <!-- 21 -->
-    <section class="slide s-diagram" id="slide-21" data-testid="slide-21">
+<section class="slide s-diagram" id="slide-21" data-testid="slide-21">
       <div class="chrome">
         <div class="chrome-head">
           <div>
@@ -1993,8 +2326,8 @@ html.nomotion *, html.nomotion *::before, html.nomotion *::after {
           </div>
         </div>
       </div>
-      <div class="body">
-        <div class="compare">
+      <div class="body la-center">
+        <div class="compare la-seq">
           <div class="panel reveal">
             <svg class="s-icon panel-icon" aria-hidden="true"><use href="#icon-chart"></use></svg>
             <p class="p-tag">Where and how big</p>
@@ -2004,6 +2337,9 @@ html.nomotion *, html.nomotion *::before, html.nomotion *::after {
               <li>Shows where users drop off</li>
               <li>Measures how big the friction is</li>
             </ul>
+          </div>
+          <div class="la-conn reveal" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
           </div>
           <div class="panel blue reveal">
             <svg class="s-icon panel-icon" aria-hidden="true"><use href="#icon-message"></use></svg>
@@ -2024,7 +2360,7 @@ html.nomotion *, html.nomotion *::before, html.nomotion *::after {
     </section>
 
     <!-- 22 -->
-    <section class="slide s-artifact" id="slide-22" data-testid="slide-22">
+<section class="slide s-artifact" id="slide-22" data-testid="slide-22">
       <div class="chrome">
         <div class="chrome-head">
           <div>
@@ -2039,7 +2375,7 @@ html.nomotion *, html.nomotion *::before, html.nomotion *::after {
           </div>
         </div>
       </div>
-      <div class="body">
+      <div class="body la-center">
         <blockquote class="quote reveal">
           We spent 1,200,000 BDT on the NEWUSER50 code and only 4 percent redeemed it. The discount must be too small. Let us raise it.
           <span class="cite">Marketing, campaign review</span>
@@ -2126,7 +2462,7 @@ html.nomotion *, html.nomotion *::before, html.nomotion *::after {
     </section>
 
     <!-- 24 -->
-    <section class="slide s-content" id="slide-24" data-testid="slide-24">
+<section class="slide s-content" id="slide-24" data-testid="slide-24">
       <div class="chrome">
         <div class="chrome-head">
           <div>
@@ -2141,7 +2477,7 @@ html.nomotion *, html.nomotion *::before, html.nomotion *::after {
           </div>
         </div>
       </div>
-      <div class="body">
+      <div class="body la-center">
         <div class="lines">
           <p class="reveal"><span class="key annot">91 percent</span> of buyers never open the promo field. It sits lower down the screen and needs typing by hand.</p>
           <p class="reveal">The discount itself was fine. Buyers just could not find where to enter it.</p>
@@ -2155,7 +2491,7 @@ html.nomotion *, html.nomotion *::before, html.nomotion *::after {
     </section>
 
     <!-- 25 -->
-    <section class="slide s-stat" id="slide-25" data-testid="slide-25">
+<section class="slide s-stat" id="slide-25" data-testid="slide-25">
       <div class="chrome">
         <div class="chrome-head">
           <div>
@@ -2175,9 +2511,20 @@ html.nomotion *, html.nomotion *::before, html.nomotion *::after {
         </div>
       </div>
       <div class="body">
-        <p class="stat-num reveal">31%</p>
-        <p class="stat-label reveal">of June support tickets ask to watch the rider on a <span class="key annot">live GPS map</span>. Building that needs real time location work across the fleet.</p>
-        <p class="stat-source reveal"><span class="tag">Source</span>Nitto Bazar console, preset V53</p>
+        <div class="lb25-row">
+          <div class="lb25-num">
+            <p class="stat-num reveal">31%</p>
+            <p class="stat-label reveal">of June support tickets ask to watch the rider on a <span class="key annot">live GPS map</span>. Building that needs real time location work across the fleet.</p>
+            <p class="stat-source reveal"><span class="tag">Source</span>Nitto Bazar console, preset V53</p>
+          </div>
+          <div class="lb25-viz reveal" aria-hidden="true">
+            <div class="lb25-grid">
+              <div class="lb25-sq on"></div>
+              <div class="lb25-sq"></div>
+              <div class="lb25-sq"></div>
+            </div>
+          </div>
+        </div>
       </div>
       <footer class="slide-footer">
         <div class="foot-left"><img src="assets/hdnb-logo.png" alt="HDNB"><span>PM Bootcamp &middot; Class 3</span></div>
@@ -2186,7 +2533,7 @@ html.nomotion *, html.nomotion *::before, html.nomotion *::after {
     </section>
 
     <!-- 26 -->
-    <section class="slide s-artifact" id="slide-26" data-testid="slide-26">
+<section class="slide s-artifact" id="slide-26" data-testid="slide-26">
       <div class="chrome">
         <div class="chrome-head">
           <div>
@@ -2202,7 +2549,7 @@ html.nomotion *, html.nomotion *::before, html.nomotion *::after {
         </div>
       </div>
       <div class="body">
-        <div class="pair">
+        <div class="pair lc-pair">
           <div class="pair-left">
             <div class="qcards">
               <div class="qcard">I don't know when to be home myself, so I can't even give her a proper time.<span class="qi">Buyer interview 3</span></div>
@@ -2222,7 +2569,7 @@ html.nomotion *, html.nomotion *::before, html.nomotion *::after {
     </section>
 
     <!-- 27 -->
-    <section class="slide s-diagram" id="slide-27" data-testid="slide-27">
+<section class="slide s-diagram" id="slide-27" data-testid="slide-27">
       <div class="chrome">
         <div class="chrome-head">
           <div>
@@ -2238,8 +2585,8 @@ html.nomotion *, html.nomotion *::before, html.nomotion *::after {
           </div>
         </div>
       </div>
-      <div class="body">
-        <div class="compare">
+      <div class="body la-center">
+        <div class="compare la-seq">
           <div class="panel reveal">
             <svg class="s-icon panel-icon" aria-hidden="true"><use href="#icon-map-pin"></use></svg>
             <p class="p-tag">The stated solution</p>
@@ -2249,6 +2596,9 @@ html.nomotion *, html.nomotion *::before, html.nomotion *::after {
               <li>New infrastructure and upkeep</li>
               <li>Months of engineering</li>
             </ul>
+          </div>
+          <div class="la-conn reveal" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
           </div>
           <div class="panel blue reveal">
             <svg class="s-icon panel-icon" aria-hidden="true"><use href="#icon-message"></use></svg>
@@ -2269,16 +2619,16 @@ html.nomotion *, html.nomotion *::before, html.nomotion *::after {
     </section>
 
     <!-- 28 -->
-    <section class="slide s-section" id="slide-28" data-testid="slide-28">
+<section class="slide s-section" id="slide-28" data-testid="slide-28">
       <div class="content">
-        <p class="act-number reveal">03</p>
+        <p class="act-number ld-act reveal">03</p>
         <p class="s-kicker reveal">Part 3</p>
         <h1 class="reveal">Sizing problems and evaluating solutions</h1>
       </div>
     </section>
 
     <!-- 29 -->
-    <section class="slide s-content" id="slide-29" data-testid="slide-29">
+<section class="slide s-content" id="slide-29" data-testid="slide-29">
       <div class="chrome">
         <div class="chrome-head">
           <div>
@@ -2287,7 +2637,7 @@ html.nomotion *, html.nomotion *::before, html.nomotion *::after {
           </div>
         </div>
       </div>
-      <div class="body">
+      <div class="body la-center">
         <div class="lines">
           <p class="reveal">Put a number on the problem so you can measure it in taka.</p>
           <p class="reveal">Cost a solution as if it fully succeeds. Count the money you give away, and the revenue you would have earned anyway.</p>
@@ -2300,27 +2650,65 @@ html.nomotion *, html.nomotion *::before, html.nomotion *::after {
       </footer>
     </section>
 
-    <!-- 30 -->
-    <section class="slide s-content" id="slide-30" data-testid="slide-30">
+    <!-- 30: case A, free delivery -->
+<section class="slide s-content" id="slide-30" data-testid="slide-30">
       <div class="chrome">
         <div class="chrome-head">
           <div>
             <p class="kicker reveal">A sizing case</p>
             <h1 class="title reveal">Push AOV from 450 to 500 with free delivery</h1>
+            <p class="subtitle reveal">Order value in June. Free delivery above 500 pays for orders that already happen.</p>
           </div>
           <div class="s-links">
             <a class="s-link" target="_blank" rel="noopener" href="../cases/case-p2.html" data-testid="sandbox-link-30-case">
               Read the full case
               <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
             </a>
+            <a class="s-link ghost" target="_blank" rel="noopener" href="../console/index.html?preset=V07&run=1" data-testid="sandbox-link-30-console">
+              Verify 19,000 in SQL
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
           </div>
         </div>
       </div>
       <div class="body">
-        <div class="lines">
-          <p class="reveal">The proposal: offer free delivery on every order above 500 BDT, to pull <span class="term-wrap"><button class="term" type="button" data-tip-pos="up">AOV</button><span class="tip up">Average order value. Total sales divided by the number of orders.</span></span> up from 450 to 500.</p>
-          <p class="reveal">It sounds cheap and obvious.</p>
-          <p class="reveal">So size it before you ship it. <span class="key annot">Check how many buyers already order above 500 BDT.</span></p>
+        <div class="ca-grid">
+          <div class="ca-col-left ld-ca-left">
+            <p class="ca-lead reveal">The proposal: offer free delivery on every order above 500 BDT, to pull AOV up from 450 to 500.</p>
+            <p class="ca-sub reveal">It sounds cheap and obvious. So size it before you ship it. <span class="key annot">Check how many buyers already order above 500 BDT.</span></p>
+            <p class="ca-claim reveal">38 percent of orders are already above 500 BDT.</p>
+          </div>
+          <div class="ca-col-right">
+            <p class="ca-rhead reveal">Order value bands, June</p>
+            <div class="ca-bars step">
+              <div class="cbar-row">
+                <div class="cbar-head"><span class="cbar-name">Under 400 BDT</span><span class="cbar-val">15,000</span></div>
+                <div class="cbar-track"><div class="cbar-fill" style="--w:75%;"></div></div>
+              </div>
+              <div class="cbar-row">
+                <div class="cbar-head"><span class="cbar-name">400 to 499 BDT</span><span class="cbar-val">16,000</span></div>
+                <div class="cbar-track"><div class="cbar-fill" style="--w:80%;"></div></div>
+              </div>
+              <div class="cbar-row hot">
+                <div class="cbar-head"><span class="cbar-name">500 BDT and above, already free-delivery eligible</span><span class="cbar-val">19,000</span></div>
+                <div class="cbar-track"><div class="cbar-fill" style="--w:95%;"></div></div>
+              </div>
+              <div class="ca-money">
+                <div class="ca-money-row">
+                  <span class="ca-money-lab">Giveaway on 19,000 orders already above 500, at 60 BDT each</span>
+                  <span class="ca-money-val">1,140,000 BDT</span>
+                </div>
+                <div class="ca-money-row">
+                  <span class="ca-money-lab">Extra commission from genuinely new orders</span>
+                  <span class="ca-money-val">27,000 BDT</span>
+                </div>
+              </div>
+            </div>
+            <div class="ca-verdict step">
+              <span class="verdict-no">Rejected</span>
+              <span class="ca-verdict-line">It does not pay for itself.</span>
+            </div>
+          </div>
         </div>
       </div>
       <footer class="slide-footer">
@@ -2329,36 +2717,67 @@ html.nomotion *, html.nomotion *::before, html.nomotion *::after {
       </footer>
     </section>
 
-    <!-- 31 -->
-    <section class="slide s-diagram" id="slide-31" data-testid="slide-31">
+    <!-- 31: case B, corporate deal -->
+<section class="slide s-diagram" id="slide-31" data-testid="slide-31">
       <div class="chrome">
         <div class="chrome-head">
           <div>
-            <p class="kicker reveal">The danger of averages</p>
-            <h1 class="title reveal">38 percent of orders are already above 500 BDT</h1>
-            <p class="subtitle reveal">Order value in June. Free delivery above 500 pays for orders that already happen.</p>
+            <p class="kicker reveal">Validating a claim</p>
+            <h1 class="title reveal">A corporate deal that promises 24,000 orders</h1>
           </div>
           <div class="s-links">
-            <a class="s-link ghost" target="_blank" rel="noopener" href="../console/index.html?preset=V07&run=1" data-testid="sandbox-link-31-console">
-              Verify 19,000 in SQL
+            <a class="s-link" target="_blank" rel="noopener" href="../cases/case-p6.html" data-testid="sandbox-link-31-case">
+              Read the full case
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+            <a class="s-link ghost" target="_blank" rel="noopener" href="../docs/proposal-corporate-partnership.html" data-testid="sandbox-link-31-doc">
+              Read the proposal
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+            <a class="s-link ghost" target="_blank" rel="noopener" href="../console/index.html?preset=V32&run=1" data-testid="sandbox-link-31-console">
+              Verify 31.0 in SQL
               <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
             </a>
           </div>
         </div>
       </div>
       <div class="body">
-        <div class="cbar-row step">
-          <div class="cbar-head"><span class="cbar-name">Under 400 BDT</span><span class="cbar-val">15,000</span></div>
-          <div class="cbar-track"><div class="cbar-fill" style="--w:75%;"></div></div>
+        <div class="cb-grid">
+          <!-- LEFT: the story -->
+          <div class="cb-story step">
+            <blockquote class="quote cb-quote">
+              Give the partner a flat 15 percent discount and we open 25,000 new employees. We project 24,000 extra orders a month.
+              <span class="cite">Marketing, partnership proposal</span>
+            </blockquote>
+            <div class="facts cb-facts">
+              <div class="fact"><div class="fv">25,000</div><div class="fl">employees in the postcode</div></div>
+              <div class="fact promise"><div class="fv">+24,000</div><div class="fl">orders per month, as promised</div></div>
+            </div>
+          </div>
+          <!-- RIGHT: the numbers -->
+          <div class="cb-numbers step ld-cb-numbers">
+            <p class="cb-lead">31% of the 25,000 employees already order today. About 9,200 orders a month already exist.</p>
+            <div class="wf cb-wf">
+              <div class="wf-row">
+                <div class="wf-name">Commission on genuinely new orders</div>
+                <div class="wf-line"><div class="wf-track"><div class="wf-fill" style="--w:56%;"></div></div><div class="wf-val">+349,313</div></div>
+              </div>
+              <div class="wf-row">
+                <div class="wf-name">Discount paid on those new orders</div>
+                <div class="wf-line"><div class="wf-track"><div class="wf-fill" style="--w:56%;"></div></div><div class="wf-val">-351,900</div></div>
+              </div>
+              <div class="wf-row">
+                <div class="wf-name">Discount on 9,200 orders that already existed</div>
+                <div class="wf-line"><div class="wf-track"><div class="wf-fill" style="--w:100%;"></div></div><div class="wf-val">-625,600</div></div>
+              </div>
+              <div class="wf-row net">
+                <div class="wf-name">Net per month</div>
+                <div class="wf-line"><div class="wf-track"><div class="wf-fill" style="--w:100%;"></div></div><div class="wf-val">-628,000</div></div>
+              </div>
+            </div>
+          </div>
         </div>
-        <div class="cbar-row step">
-          <div class="cbar-head"><span class="cbar-name">400 to 499 BDT</span><span class="cbar-val">16,000</span></div>
-          <div class="cbar-track"><div class="cbar-fill" style="--w:80%;"></div></div>
-        </div>
-        <div class="cbar-row step hot">
-          <div class="cbar-head"><span class="cbar-name">500 BDT and above, already free-delivery eligible</span><span class="cbar-val">19,000</span></div>
-          <div class="cbar-track"><div class="cbar-fill" style="--w:95%;"></div></div>
-        </div>
+        <p class="cb-verdict step">The deal loses money every month.</p>
       </div>
       <footer class="slide-footer">
         <div class="foot-left"><img src="assets/hdnb-logo.png" alt="HDNB"><span>PM Bootcamp &middot; Class 3</span></div>
@@ -2366,23 +2785,77 @@ html.nomotion *, html.nomotion *::before, html.nomotion *::after {
       </footer>
     </section>
 
-    <!-- 32 -->
-    <section class="slide s-table" id="slide-32" data-testid="slide-32">
+    <!-- 32: case C, slow settlement -->
+<section class="slide s-diagram" id="slide-32" data-testid="slide-32">
       <div class="chrome">
         <div class="chrome-head">
           <div>
-            <p class="kicker reveal">The money math</p>
-            <h1 class="title reveal">Adding up the free delivery proposal</h1>
-            <p class="subtitle reveal">Cost it at the moment it succeeds. It does not pay for itself.</p>
+            <p class="kicker reveal">Manual work that builds up</p>
+            <h1 class="title reveal">Manual work breaks as the company grows</h1>
+            <p class="subtitle reveal">Manual settlement worked with 1,100 sellers. It cannot keep up with 3,000.</p>
+          </div>
+          <div class="s-links lc-slinks-tight">
+            <a class="s-link" target="_blank" rel="noopener" href="../cases/case-p5.html" data-testid="sandbox-link-32-case">
+              Read the full case
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+            <a class="s-link ghost" target="_blank" rel="noopener" href="../seller/index.html?screen=payouts" data-testid="sandbox-link-32-seller">
+              Open seller payouts
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+            <a class="s-link ghost" target="_blank" rel="noopener" href="../console/index.html?preset=V36&run=1" data-testid="sandbox-link-32-console-a">
+              Verify 5.2 in SQL
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+            <a class="s-link ghost" target="_blank" rel="noopener" href="../console/index.html?preset=V40&run=1" data-testid="sandbox-link-32-console-b">
+              Verify 11.0 in SQL
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
           </div>
         </div>
       </div>
       <div class="body">
-        <table class="tbl">
-          <tr class="reveal"><th>Giveaway on 19,000 orders already above 500, at 60 BDT each</th><td>1,140,000 BDT</td></tr>
-          <tr class="reveal"><th>Extra commission from genuinely new orders</th><td>27,000 BDT</td></tr>
-          <tr class="reveal"><th>Verdict</th><td class="annot"><span class="verdict-no">Rejected</span></td></tr>
-        </table>
+        <div class="cc-wrap">
+          <div class="cc-top">
+            <!-- story: the concept from slide 36, then the situation from slide 37 -->
+            <div class="cc-story step">
+              <p>A process done by hand works when volume is small. It fails when volume is large.</p>
+              <p>That internal slowdown reaches users too, even though it happens inside the company.</p>
+              <p>Sellers tripled. The finance team stayed at four.</p>
+              <p class="cc-vignette">2,900 more waiting. Still four people.</p>
+            </div>
+            <!-- numbers: the timeline comparison, then the churn pair -->
+            <div class="cc-nums lc-cc-nums">
+              <div class="cc-tl step">
+                <div class="cc-when">Six months ago</div>
+                <div class="cc-who">1,100 sellers, 4 finance staff</div>
+                <div class="cc-track"><div class="cc-bar" style="--w:52%;"></div></div>
+                <div class="cc-days">3.1 days to settle</div>
+              </div>
+              <div class="cc-tl now step">
+                <div class="cc-when">Today</div>
+                <div class="cc-who">3,000 sellers, same 4 staff</div>
+                <div class="cc-track"><div class="cc-bar" style="--w:87%;"></div></div>
+                <div class="cc-days">5.2 days to settle</div>
+              </div>
+              <div class="cc-churn step">
+                <div class="cc-fig hi">
+                  <div class="cc-num">11.0%</div>
+                  <div class="cc-cap">monthly churn, sellers paid after four days</div>
+                </div>
+                <div class="cc-fig">
+                  <div class="cc-num">3.0%</div>
+                  <div class="cc-cap">baseline churn</div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <!-- verdict: the loss and the automation point, the single blue element, lands last -->
+          <div class="cc-verdict step">
+            <p class="cc-line">Slow settlement loses 1,140,000 BDT of GMV a month. And 90 percent of these settlements are routine, so they can be automated.</p>
+            <p class="cc-src"><span class="tag">Source</span>Nitto Bazar console, presets V36, V40, V42</p>
+          </div>
+        </div>
       </div>
       <footer class="slide-footer">
         <div class="foot-left"><img src="assets/hdnb-logo.png" alt="HDNB"><span>PM Bootcamp &middot; Class 3</span></div>
@@ -2391,38 +2864,31 @@ html.nomotion *, html.nomotion *::before, html.nomotion *::after {
     </section>
 
     <!-- 33 -->
-    <section class="slide s-artifact" id="slide-33" data-testid="slide-33">
+<section class="slide s-content" id="slide-33" data-testid="slide-33">
       <div class="chrome">
         <div class="chrome-head">
           <div>
-            <p class="kicker reveal">Validating a claim</p>
-            <h1 class="title reveal">A corporate deal that promises 24,000 orders</h1>
-          </div>
-          <div class="s-links">
-            <a class="s-link" target="_blank" rel="noopener" href="../cases/case-p6.html" data-testid="sandbox-link-33-case">
-              Read the full case
-              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            </a>
-            <a class="s-link ghost" target="_blank" rel="noopener" href="../docs/proposal-corporate-partnership.html" data-testid="sandbox-link-33-doc">
-              Read the proposal
-              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            </a>
+            <p class="kicker reveal">Takeaways</p>
+            <h1 class="title reveal">Five things to take away from tonight</h1>
           </div>
         </div>
       </div>
       <div class="body">
-        <div class="pair">
-          <div class="pair-left">
-            <blockquote class="quote reveal">
-              Give the partner a flat 15 percent discount and we open 25,000 new employees. We project 24,000 extra orders a month.
-              <span class="cite">Marketing, partnership proposal</span>
-            </blockquote>
+        <div class="lb33-list">
+          <div class="lb33-row reveal">
+            <p class="lb33-t">Define the problem space before the solution space.</p>
           </div>
-          <div class="pair-right">
-            <div class="facts">
-              <div class="fact reveal"><div class="fv">25,000</div><div class="fl">employees in the postcode</div></div>
-              <div class="fact promise reveal"><div class="fv annot">+24,000</div><div class="fl">orders per month, as promised</div></div>
-            </div>
+          <div class="lb33-row reveal">
+            <p class="lb33-t">Trace a symptom across the ecosystem to find its cause.</p>
+          </div>
+          <div class="lb33-row reveal">
+            <p class="lb33-t">Pair the quantitative drop off with the qualitative why.</p>
+          </div>
+          <div class="lb33-row reveal">
+            <p class="lb33-t">Cost a solution at the moment it succeeds, counting cannibalization.</p>
+          </div>
+          <div class="lb33-row reveal">
+            <p class="lb33-t">Treat slow manual processes as a critical failure.</p>
           </div>
         </div>
       </div>
@@ -2433,261 +2899,18 @@ html.nomotion *, html.nomotion *::before, html.nomotion *::after {
     </section>
 
     <!-- 34 -->
-    <section class="slide s-split" id="slide-34" data-testid="slide-34">
-      <div class="chrome">
-        <div class="chrome-head">
-          <div>
-            <p class="kicker reveal">Break down the claim</p>
-            <h1 class="title reveal">A third of that postcode already buys here</h1>
-          </div>
-          <div class="s-links">
-            <a class="s-link ghost" target="_blank" rel="noopener" href="../console/index.html?preset=V32&run=1" data-testid="sandbox-link-34-console">
-              Verify 31.0 in SQL
-              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            </a>
-          </div>
-        </div>
-      </div>
-      <div class="body">
-        <div class="pair">
-          <div class="pair-left">
-            <p class="stat-num blue annot">31%</p>
-          </div>
-          <div class="pair-right">
-            <div class="lines">
-              <p class="reveal">of the 25,000 employees already order on Nitto Bazar today.</p>
-              <p class="reveal">That is about 9,200 orders a month that already exist.</p>
-              <p class="reveal">A flat discount pays 15 percent on every one of those, for nothing new.</p>
-            </div>
-          </div>
-        </div>
-      </div>
-      <footer class="slide-footer">
-        <div class="foot-left"><img src="assets/hdnb-logo.png" alt="HDNB"><span>PM Bootcamp &middot; Class 3</span></div>
-        <span class="pageno">34</span>
-      </footer>
-    </section>
-
-    <!-- 35 -->
-    <section class="slide s-diagram" id="slide-35" data-testid="slide-35">
-      <div class="chrome">
-        <div class="chrome-head">
-          <div>
-            <p class="kicker reveal">The real math</p>
-            <h1 class="title reveal">The deal loses money every month</h1>
-            <p class="subtitle reveal">Cost it at full success, and count the <span class="term-wrap"><button class="term" type="button" data-tip-pos="down">cannibalization</button><span class="tip down">Cannibalization. Discount paid on orders that would have happened anyway, earning nothing new.</span></span>.</p>
-          </div>
-        </div>
-      </div>
-      <div class="body">
-        <div class="wf">
-          <div class="wf-row step">
-            <div class="wf-name">Commission on genuinely new orders</div>
-            <div class="wf-line"><div class="wf-track"><div class="wf-fill" style="--w:56%;"></div></div><div class="wf-val">+349,313</div></div>
-          </div>
-          <div class="wf-row step">
-            <div class="wf-name">Discount paid on those new orders</div>
-            <div class="wf-line"><div class="wf-track"><div class="wf-fill" style="--w:56%;"></div></div><div class="wf-val">-351,900</div></div>
-          </div>
-          <div class="wf-row step">
-            <div class="wf-name">Discount on 9,200 orders that already existed</div>
-            <div class="wf-line"><div class="wf-track"><div class="wf-fill" style="--w:100%;"></div></div><div class="wf-val">-625,600</div></div>
-          </div>
-          <div class="wf-row net step">
-            <div class="wf-name">Net per month</div>
-            <div class="wf-line"><div class="wf-track"><div class="wf-fill" style="--w:100%;"></div></div><div class="wf-val">-628,000</div></div>
-          </div>
-        </div>
-      </div>
-      <footer class="slide-footer">
-        <div class="foot-left"><img src="assets/hdnb-logo.png" alt="HDNB"><span>PM Bootcamp &middot; Class 3</span></div>
-        <span class="pageno">35</span>
-      </footer>
-    </section>
-
-    <!-- 36 -->
-    <section class="slide s-content" id="slide-36" data-testid="slide-36">
-      <div class="chrome">
-        <div class="chrome-head">
-          <div>
-            <p class="kicker reveal">Manual work that builds up</p>
-            <h1 class="title reveal">Manual work breaks as the company grows</h1>
-          </div>
-        </div>
-      </div>
-      <div class="body">
-        <div class="lines">
-          <p class="reveal">A process done by hand works when volume is small. It fails when volume is large.</p>
-          <p class="reveal">That internal slowdown reaches users too, even though it happens inside the company.</p>
-          <p class="reveal">It limits growth. Every month it also raises <span class="term-wrap"><button class="term" type="button" data-tip-pos="up">churn</button><span class="tip up">Churn. The rate at which sellers or buyers stop using the platform over a period.</span></span>.</p>
-        </div>
-      </div>
-      <footer class="slide-footer">
-        <div class="foot-left"><img src="assets/hdnb-logo.png" alt="HDNB"><span>PM Bootcamp &middot; Class 3</span></div>
-        <span class="pageno">36</span>
-      </footer>
-    </section>
-
-    <!-- 37 -->
-    <section class="slide s-diagram" id="slide-37" data-testid="slide-37">
-      <div class="chrome">
-        <div class="chrome-head">
-          <div>
-            <p class="kicker reveal">Manual work that builds up</p>
-            <h1 class="title reveal">Sellers tripled. The finance team stayed at four.</h1>
-            <p class="subtitle reveal">Manual settlement worked with 1,100 sellers. It cannot keep up with 3,000.</p>
-          </div>
-          <div class="s-links">
-            <a class="s-link" target="_blank" rel="noopener" href="../cases/case-p5.html" data-testid="sandbox-link-37-case">
-              Read the full case
-              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            </a>
-            <a class="s-link ghost" target="_blank" rel="noopener" href="../console/index.html?preset=V36&run=1" data-testid="sandbox-link-37-console">
-              Verify 5.2 in SQL
-              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            </a>
-          </div>
-        </div>
-      </div>
-      <div class="body">
-        <div class="pair">
-          <div class="pair-left">
-            <div class="device">
-              <div class="dev-title">Payout queue</div>
-              <div class="dev-sub">Finance, matching payments by hand</div>
-              <div class="dev-sect">Waiting to settle</div>
-              <div class="dev-row"><span class="dr-name">Seller 1042</span><span class="pill">Pending</span></div>
-              <div class="dev-row"><span class="dr-name">Seller 1043</span><span class="pill">Pending</span></div>
-              <div class="dev-row"><span class="dr-name">Seller 1044</span><span class="pill">Pending</span></div>
-              <div class="dev-foot">2,900 more waiting. Still four people.</div>
-            </div>
-          </div>
-          <div class="pair-right">
-            <div class="tl-state step">
-              <div class="when">Six months ago</div>
-              <div class="who">1,100 sellers, 4 finance staff</div>
-              <div class="tl-bar-track"><div class="tl-bar" style="--w:52%;"></div></div>
-              <div class="tl-days">3.1 days to settle</div>
-            </div>
-            <div class="tl-state now step">
-              <div class="when">Today</div>
-              <div class="who">3,000 sellers, same 4 staff</div>
-              <div class="tl-bar-track"><div class="tl-bar" style="--w:87%;"></div></div>
-              <div class="tl-days">5.2 days to settle</div>
-            </div>
-          </div>
-        </div>
-      </div>
-      <footer class="slide-footer">
-        <div class="foot-left"><img src="assets/hdnb-logo.png" alt="HDNB"><span>PM Bootcamp &middot; Class 3</span></div>
-        <span class="pageno">37</span>
-      </footer>
-    </section>
-
-    <!-- 38 -->
-    <section class="slide s-split" id="slide-38" data-testid="slide-38">
-      <div class="chrome">
-        <div class="chrome-head">
-          <div>
-            <p class="kicker reveal">Churn evidence</p>
-            <h1 class="title reveal">Slow payouts cause sellers to leave</h1>
-          </div>
-          <div class="s-links">
-            <a class="s-link" target="_blank" rel="noopener" href="../seller/index.html?screen=payouts" data-testid="sandbox-link-38-seller">
-              Open seller payouts
-              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            </a>
-            <a class="s-link ghost" target="_blank" rel="noopener" href="../console/index.html?preset=V40&run=1" data-testid="sandbox-link-38-console">
-              Verify 11.0 in SQL
-              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            </a>
-          </div>
-        </div>
-      </div>
-      <div class="body">
-        <div class="pair">
-          <div class="pair-left">
-            <p class="stat-num blue annot">11.0%</p>
-          </div>
-          <div class="pair-right">
-            <div class="lines">
-              <p class="reveal">monthly <span class="term-wrap"><button class="term" type="button" data-tip-pos="up">churn</button><span class="tip up">Churn. The rate at which sellers stop using the platform over a period.</span></span> for sellers who wait more than four days to be paid.</p>
-              <p class="reveal">The baseline <span class="term-wrap"><button class="term" type="button" data-tip-pos="up">cohort</button><span class="tip up">Cohort. A group tracked together, here sellers grouped by how long their payout took.</span></span> churns at just 3.0 percent.</p>
-              <p class="reveal">Late payouts cause these sellers to leave.</p>
-            </div>
-          </div>
-        </div>
-      </div>
-      <footer class="slide-footer">
-        <div class="foot-left"><img src="assets/hdnb-logo.png" alt="HDNB"><span>PM Bootcamp &middot; Class 3</span></div>
-        <span class="pageno">38</span>
-      </footer>
-    </section>
-
-    <!-- 39 -->
-    <section class="slide s-stat" id="slide-39" data-testid="slide-39">
-      <div class="chrome">
-        <div class="chrome-head">
-          <div>
-            <p class="kicker reveal">The monthly loss</p>
-            <h1 class="title reveal">Slow settlement loses 1,140,000 BDT of GMV a month</h1>
-          </div>
-          <div class="s-links">
-            <a class="s-link ghost" target="_blank" rel="noopener" href="../console/index.html?preset=V42&run=1" data-testid="sandbox-link-39-console">
-              Verify 90.0 in SQL
-              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            </a>
-          </div>
-        </div>
-      </div>
-      <div class="body">
-        <p class="stat-num reveal">1,140,000 BDT</p>
-        <p class="stat-label reveal">in <span class="term-wrap"><button class="term" type="button" data-tip-pos="up">GMV</button><span class="tip up">Gross merchandise value. The total value of orders sold through the platform.</span></span> lost to churn each month from slow settlement. And <span class="key annot">90 percent</span> of these settlements are routine, so they can be automated.</p>
-        <p class="stat-source reveal"><span class="tag">Source</span>Nitto Bazar console, preset V42</p>
-      </div>
-      <footer class="slide-footer">
-        <div class="foot-left"><img src="assets/hdnb-logo.png" alt="HDNB"><span>PM Bootcamp &middot; Class 3</span></div>
-        <span class="pageno">39</span>
-      </footer>
-    </section>
-
-    <!-- 40 -->
-    <section class="slide s-content" id="slide-40" data-testid="slide-40">
-      <div class="chrome">
-        <div class="chrome-head">
-          <div>
-            <p class="kicker reveal">Takeaways</p>
-            <h1 class="title reveal">Five things to take away from tonight</h1>
-          </div>
-        </div>
-      </div>
-      <div class="body">
-        <ul class="bullets">
-          <li class="reveal">Define the problem space before the solution space.</li>
-          <li class="reveal">Trace a symptom across the ecosystem to find its cause.</li>
-          <li class="reveal">Pair the quantitative drop off with the qualitative why.</li>
-          <li class="reveal">Cost a solution at the moment it succeeds, counting cannibalization.</li>
-          <li class="reveal">Treat slow manual processes as a critical failure.</li>
-        </ul>
-      </div>
-      <footer class="slide-footer">
-        <div class="foot-left"><img src="assets/hdnb-logo.png" alt="HDNB"><span>PM Bootcamp &middot; Class 3</span></div>
-        <span class="pageno">40</span>
-      </footer>
-    </section>
-
-    <!-- 41 -->
-    <section class="slide s-title" id="slide-41" data-testid="slide-41">
+<section class="slide s-title" id="slide-34" data-testid="slide-34">
       <div class="content">
+        <div class="ld-rule" aria-hidden="true"></div>
         <p class="t-kicker reveal">Class 3</p>
         <h1 class="reveal">Now go find the expensive problem</h1>
         <p class="t-sub reveal">Open the sandbox, read the cases, and size one problem in taka before next class.</p>
         <div class="close-links reveal">
-          <a class="s-link" target="_blank" rel="noopener" href="../cases/index.html" data-testid="sandbox-link-41-cases">
+          <a class="s-link" target="_blank" rel="noopener" href="../cases/index.html" data-testid="sandbox-link-34-cases">
             Browse the cases
             <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
           </a>
-          <a class="s-link ghost" target="_blank" rel="noopener" href="../console/index.html" data-testid="sandbox-link-41-console">
+          <a class="s-link ghost" target="_blank" rel="noopener" href="../console/index.html" data-testid="sandbox-link-34-console">
             Open the SQL console
             <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
           </a>
@@ -2702,7 +2925,7 @@ html.nomotion *, html.nomotion *::before, html.nomotion *::after {
   <button id="ctrlPrev" type="button" aria-label="Previous slide" data-testid="deck-prev">
     <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M15 6l-6 6 6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
   </button>
-  <span class="counter" id="deckCounter" data-testid="deck-counter">1 / 41</span>
+  <span class="counter" id="deckCounter" data-testid="deck-counter">1 / 34</span>
   <button id="ctrlNext" type="button" aria-label="Next slide" data-testid="deck-next">
     <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
   </button>
