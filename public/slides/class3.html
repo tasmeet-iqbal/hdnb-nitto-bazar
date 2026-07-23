@@ -16,7 +16,7 @@
   beat. At most one blue annotation per slide.
 
   Interactivity: a small step engine (class="step") for the diagram slides
-  where the staged reveal is the teaching moment (5, 11, 12, 18, 26, 30, 32), the
+  where the staged reveal is the teaching moment (4, 5, 7, 13, 14, 20, 28, 32, 34), the
   reuse of the reveal stagger elsewhere, and glossary tooltips (button.term plus
   .tip card). nomotion, print, and reduced motion all force every step visible.
 
@@ -1025,6 +1025,59 @@ html.nomotion *, html.nomotion *::before, html.nomotion *::after {
   .vc-ring { stroke-dashoffset: 0 !important; }
   .vc-ring-label { opacity: 1 !important; }
 }
+/* ===== integrated fragment styles, slides 3 to 6 ===== */
+/* slide 3: what is a problem statement */
+.fa-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: start; max-width: 1520px; }
+.fa-lead { font-size: 26px; font-weight: 600; color: var(--ink); margin: 0 0 22px; }
+.fa-qgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin: 0 0 30px; }
+.fa-q { display: flex; align-items: center; gap: 16px; background: var(--white); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px 22px; }
+.fa-q-icon { flex: none; display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; }
+.fa-q-icon svg { width: 30px; height: 30px; color: var(--grey); }
+.fa-q-text { font-size: 24px; font-weight: 600; line-height: 1.3; color: var(--ink); }
+.fa-rule { display: flex; align-items: center; gap: 14px; font-size: 30px; font-weight: 800; color: var(--blue); line-height: 1.25; }
+.fa-rule svg { width: 30px; height: 30px; flex: none; color: var(--blue); }
+.fa-tmpl-lab { font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: var(--grey); font-size: 20px; margin: 0 0 16px; }
+.fa-tmpl { background: var(--white); border: 1px solid var(--border); border-radius: var(--radius); padding: 28px 30px; font-size: 28px; line-height: 1.6; color: var(--ink); font-weight: 600; }
+.fa-slot { background: var(--paper); border: 1px solid var(--border); border-radius: 6px; padding: 2px 12px; font-weight: 700; color: var(--ink); white-space: nowrap; }
+.fa-ex { margin-top: 26px; }
+.fa-ex-lab { font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: var(--grey); font-size: 20px; margin: 0 0 12px; }
+.fa-ex-text { font-size: 24px; line-height: 1.5; color: var(--grey); font-weight: 500; margin: 0; }
+
+/* slide 4: examples of problem statements (renamed fb- to fex- to avoid the fishbone fb- namespace) */
+.fex-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; align-items: stretch; }
+.fex-card { border: 1px solid var(--border); border-radius: 12px; background: var(--white); padding: 36px 34px; display: flex; flex-direction: column; }
+.fex-icon { width: 46px; height: 46px; color: var(--ink); margin-bottom: 22px; }
+.fex-cat { font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: var(--blue); font-size: 20px; margin: 0 0 16px; }
+.fex-text { font-size: 25px; line-height: 1.45; color: var(--ink); margin: 0; }
+.fex-note { margin: 44px 0 0; font-size: 28px; font-weight: 600; line-height: 1.4; color: var(--ink); max-width: 1520px; }
+.fex-note b { color: var(--blue); font-weight: 800; }
+
+/* slide 5: the product cycle diagram */
+.fc-diagram { display: flex; flex-direction: column; gap: 30px; height: 100%; }
+.fc-pipe { display: flex; flex-wrap: wrap; align-items: stretch; justify-content: center; gap: 6px; }
+.fc-group { display: flex; align-items: stretch; gap: 6px; }
+.fc-node { flex: 0 1 150px; min-width: 122px; display: flex; flex-direction: column; align-items: center; justify-content: flex-start; text-align: center; gap: 12px; padding: 18px 12px 16px; background: var(--white); border: 1px solid var(--border); border-radius: var(--radius); }
+.fc-ic { display: inline-flex; align-items: center; justify-content: center; width: 52px; height: 52px; border-radius: 50%; background: var(--paper); color: var(--grey); flex: none; }
+.fc-ic .s-icon { width: 28px; height: 28px; }
+.fc-lb { font-size: 17px; font-weight: 600; line-height: 1.24; color: var(--ink); }
+.fc-node-hi { border-color: var(--blue); box-shadow: 0 0 0 1px var(--blue); }
+.fc-node-hi .fc-ic { background: var(--blue); color: var(--white); }
+.fc-node-hi .fc-lb { color: var(--blue); font-weight: 700; }
+.fc-arrow { align-self: center; width: 22px; height: 22px; color: var(--hair); flex: none; }
+.fc-loop { position: relative; width: 100%; height: 66px; }
+.fc-loop svg.fc-curve { display: block; width: 100%; height: 66px; }
+.fc-loop-tag { position: absolute; left: 50%; top: 30px; transform: translate(-50%, -50%); display: inline-flex; align-items: center; gap: 10px; background: var(--white); padding: 4px 16px; color: var(--grey); font-size: 18px; font-weight: 600; }
+.fc-loop-tag .s-icon { width: 20px; height: 20px; color: var(--grey); }
+.fc-notes { display: flex; flex-direction: column; gap: 14px; max-width: 1500px; }
+.fc-note { font-size: 25px; line-height: 1.4; color: var(--grey); }
+.fc-note b { color: var(--ink); font-weight: 700; }
+.fc-bridge { font-size: 26px; line-height: 1.4; font-weight: 600; color: var(--blue); margin-top: 2px; }
+
+/* slide 6: why a PM must be good at finding and choosing problems */
+.fd-grid { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; gap: 32px; height: 100%; }
+.fd-card { border: 1px solid var(--border); border-radius: 14px; background: var(--white); padding: 40px 46px; display: flex; flex-direction: column; justify-content: center; }
+.fd-lead { margin: 0 0 14px; font-size: 32px; font-weight: 700; color: var(--ink); line-height: 1.25; }
+.fd-sub { margin: 0; font-size: 26px; font-weight: 500; color: var(--grey); line-height: 1.4; }
 </style>
 </head>
 <body>
@@ -1101,6 +1154,31 @@ html.nomotion *, html.nomotion *::before, html.nomotion *::after {
     <path d="M20 8a8 8 0 0 0-14.3-2.5M4 4v4h4"/>
     <path d="M4 16a8 8 0 0 0 14.3 2.5M20 20v-4h-4"/>
   </symbol>
+  <symbol id="icon-clock" viewBox="0 0 24 24">
+    <circle cx="12" cy="12" r="9"/>
+    <path d="M12 7.5V12l3.2 1.9"/>
+  </symbol>
+  <symbol id="icon-x" viewBox="0 0 24 24">
+    <path d="M6 6l12 12M18 6L6 18"/>
+  </symbol>
+  <symbol id="icon-check" viewBox="0 0 24 24">
+    <path d="M5 12.5l4.5 4.5L19 7"/>
+  </symbol>
+  <symbol id="icon-file-text" viewBox="0 0 24 24">
+    <path d="M6 3h8l4 4v13a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1Z"/>
+    <path d="M14 3v4h4"/>
+    <path d="M8 13h8M8 17h6"/>
+  </symbol>
+  <symbol id="icon-package" viewBox="0 0 24 24">
+    <path d="M12 2.5 3.5 7v10L12 21.5 20.5 17V7Z"/>
+    <path d="M3.7 7.2 12 12l8.3-4.8M12 12v9.5"/>
+  </symbol>
+  <symbol id="icon-truck" viewBox="0 0 24 24">
+    <path d="M3 5.5h11v11H3Z"/>
+    <path d="M14 9h3.5l3 3v4.5H14Z"/>
+    <circle cx="7" cy="18" r="1.6"/>
+    <circle cx="17.5" cy="18" r="1.6"/>
+  </symbol>
 </svg>
 
 <div class="deck-viewport" id="deckViewport">
@@ -1130,15 +1208,48 @@ html.nomotion *, html.nomotion *::before, html.nomotion *::after {
         <div class="chrome-head">
           <div>
             <p class="kicker reveal">Foundations</p>
-            <h1 class="title reveal">A product exists to make one behavior easy</h1>
+            <h1 class="title reveal">What is a problem statement</h1>
+            <p class="subtitle reveal">A short written paragraph that describes a problem, written before anyone designs a solution.</p>
           </div>
         </div>
       </div>
       <div class="body">
-        <div class="lines">
-          <p class="reveal">People come to an online marketplace to do one thing: buy an item and receive it.</p>
-          <p class="reveal">A problem is any friction that blocks or slows that behavior.</p>
-          <p class="reveal">So the work starts by naming the behavior, then watching for <span class="key annot">where it breaks</span>.</p>
+        <div class="fa-grid">
+          <div class="fa-col-left">
+            <p class="fa-lead reveal">A problem statement answers four questions:</p>
+            <div class="fa-qgrid">
+              <div class="fa-q reveal">
+                <span class="fa-q-icon"><svg class="s-icon" aria-hidden="true"><use href="#icon-help"></use></svg></span>
+                <span class="fa-q-text">Who has the problem?</span>
+              </div>
+              <div class="fa-q reveal">
+                <span class="fa-q-icon"><svg class="s-icon" aria-hidden="true"><use href="#icon-alert-triangle"></use></svg></span>
+                <span class="fa-q-text">What happens to them?</span>
+              </div>
+              <div class="fa-q reveal">
+                <span class="fa-q-icon"><svg class="s-icon" aria-hidden="true"><use href="#icon-clock"></use></svg></span>
+                <span class="fa-q-text">When does it happen?</span>
+              </div>
+              <div class="fa-q reveal">
+                <span class="fa-q-icon"><svg class="s-icon" aria-hidden="true"><use href="#icon-chart"></use></svg></span>
+                <span class="fa-q-text">What does it cost the business?</span>
+              </div>
+            </div>
+            <div class="fa-rule reveal">
+              <svg class="s-icon" aria-hidden="true"><use href="#icon-x"></use></svg>
+              <span>It never contains a solution.</span>
+            </div>
+          </div>
+          <div class="fa-col-right">
+            <p class="fa-tmpl-lab reveal">Write it as one sentence</p>
+            <div class="fa-tmpl reveal">
+              <span class="fa-slot">user group</span> faces <span class="fa-slot">problem</span> when <span class="fa-slot">situation</span>, which causes <span class="fa-slot">impact</span>.
+            </div>
+            <div class="fa-ex reveal">
+              <p class="fa-ex-lab">Example</p>
+              <p class="fa-ex-text">New customers on an ecommerce app face payment failures when they pay with mobile banking at checkout, which causes them to abandon their order.</p>
+            </div>
+          </div>
         </div>
       </div>
       <footer class="slide-footer">
@@ -1153,16 +1264,30 @@ html.nomotion *, html.nomotion *::before, html.nomotion *::after {
         <div class="chrome-head">
           <div>
             <p class="kicker reveal">Foundations</p>
-            <h1 class="title reveal">Three rules for reading problems</h1>
+            <h1 class="title reveal">Examples of problem statements</h1>
+            <p class="subtitle reveal">Three examples from apps you use every day.</p>
           </div>
         </div>
       </div>
       <div class="body">
-        <ul class="bullets">
-          <li class="reveal">Behavior over opinion. Interviews tell you what a buyer says they will do. The order log shows what they actually do.</li>
-          <li class="reveal">Whole ecosystem. A change that helps the buyer often adds friction for a seller or the ops team.</li>
-          <li class="reveal">Internal friction counts. Treat a slow manual back office process as a product problem and size it like one.</li>
-        </ul>
+        <div class="fex-grid">
+          <div class="fex-card step">
+            <svg class="fex-icon" aria-hidden="true"><use href="#icon-bike"></use></svg>
+            <p class="fex-cat">Ride sharing</p>
+            <p class="fex-text">Office goers face long driver wait times when booking a ride between 5 pm and 8 pm in Dhaka, which causes many of them to cancel and take a CNG instead.</p>
+          </div>
+          <div class="fex-card step">
+            <svg class="fex-icon" aria-hidden="true"><use href="#icon-map-pin"></use></svg>
+            <p class="fex-cat">Food delivery</p>
+            <p class="fex-text">Office workers ordering lunch receive their food after the lunch break ends on many orders placed between 12 and 1 pm, which causes them to stop ordering lunch from the app.</p>
+          </div>
+          <div class="fex-card step">
+            <svg class="fex-icon" aria-hidden="true"><use href="#icon-cart"></use></svg>
+            <p class="fex-cat">Ecommerce</p>
+            <p class="fex-text">Sellers with large catalogs cannot update the stock of many products at once, which causes buyers to order items that are already sold out.</p>
+          </div>
+        </div>
+        <p class="fex-note step">Every example names the user, the problem, the situation, and the impact. <b>None of them names a solution.</b></p>
       </div>
       <footer class="slide-footer">
         <div class="foot-left"><img src="assets/hdnb-logo.png" alt="HDNB"><span>PM Bootcamp &middot; Class 3</span></div>
@@ -1175,12 +1300,134 @@ html.nomotion *, html.nomotion *::before, html.nomotion *::after {
       <div class="chrome">
         <div class="chrome-head">
           <div>
+            <p class="kicker reveal">The product cycle</p>
+            <h1 class="title reveal">Where the problem statement fits in a product's life</h1>
+            <p class="subtitle reveal">Problem work comes before solution work.</p>
+          </div>
+        </div>
+      </div>
+      <div class="body">
+        <div class="fc-diagram">
+          <div class="fc-pipe">
+            <div class="fc-group step">
+              <div class="fc-node">
+                <span class="fc-ic"><svg class="s-icon" aria-hidden="true"><use href="#icon-map-pin"></use></svg></span>
+                <span class="fc-lb">Company goals</span>
+              </div>
+              <svg class="fc-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <div class="fc-node">
+                <span class="fc-ic"><svg class="s-icon" aria-hidden="true"><use href="#icon-search"></use></svg></span>
+                <span class="fc-lb">Research and signals</span>
+              </div>
+              <svg class="fc-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <div class="fc-node">
+                <span class="fc-ic"><svg class="s-icon" aria-hidden="true"><use href="#icon-alert-triangle"></use></svg></span>
+                <span class="fc-lb">Identify the problem</span>
+              </div>
+            </div>
+            <div class="fc-group step">
+              <svg class="fc-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <div class="fc-node fc-node-hi">
+                <span class="fc-ic"><svg class="s-icon" aria-hidden="true"><use href="#icon-file-text"></use></svg></span>
+                <span class="fc-lb">Write the problem statement</span>
+              </div>
+            </div>
+            <div class="fc-group step">
+              <svg class="fc-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <div class="fc-node">
+                <span class="fc-ic"><svg class="s-icon" aria-hidden="true"><use href="#icon-check"></use></svg></span>
+                <span class="fc-lb">Prioritize</span>
+              </div>
+              <svg class="fc-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <div class="fc-node">
+                <span class="fc-ic"><svg class="s-icon" aria-hidden="true"><use href="#icon-wrench"></use></svg></span>
+                <span class="fc-lb">Design the solution</span>
+              </div>
+              <svg class="fc-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <div class="fc-node">
+                <span class="fc-ic"><svg class="s-icon" aria-hidden="true"><use href="#icon-package"></use></svg></span>
+                <span class="fc-lb">Build</span>
+              </div>
+              <svg class="fc-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <div class="fc-node">
+                <span class="fc-ic"><svg class="s-icon" aria-hidden="true"><use href="#icon-truck"></use></svg></span>
+                <span class="fc-lb">Launch</span>
+              </div>
+              <svg class="fc-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <div class="fc-node">
+                <span class="fc-ic"><svg class="s-icon" aria-hidden="true"><use href="#icon-chart"></use></svg></span>
+                <span class="fc-lb">Measure</span>
+              </div>
+            </div>
+          </div>
+          <div class="fc-loop step">
+            <svg class="fc-curve" viewBox="0 0 1680 66" preserveAspectRatio="none" aria-hidden="true">
+              <path d="M1620 6 C1620 46, 1620 54, 1560 54 L120 54 C60 54, 60 46, 60 14" fill="none" stroke="var(--hair)" stroke-width="2"/>
+              <path d="M52 22 L60 8 L68 22" fill="none" stroke="var(--hair)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <span class="fc-loop-tag"><svg class="s-icon" aria-hidden="true"><use href="#icon-refresh"></use></svg>Measure feeds the next cycle</span>
+          </div>
+          <div class="fc-notes">
+            <p class="fc-note reveal"><b>Before:</b> company goals, user research, complaints, and numbers that changed.</p>
+            <p class="fc-note reveal"><b>After:</b> choose which problems to solve first, design the solution, write the spec, build it, launch it, measure it.</p>
+            <p class="fc-bridge annot">The problem statement is the bridge between noticing something is wrong and doing something about it.</p>
+          </div>
+        </div>
+      </div>
+      <footer class="slide-footer">
+        <div class="foot-left"><img src="assets/hdnb-logo.png" alt="HDNB"><span>PM Bootcamp &middot; Class 3</span></div>
+        <span class="pageno">05</span>
+      </footer>
+    </section>
+
+    <!-- 6 -->
+    <section class="slide s-content" id="slide-6" data-testid="slide-6">
+      <div class="chrome">
+        <div class="chrome-head">
+          <div>
+            <p class="kicker reveal">Foundations</p>
+            <h1 class="title reveal">Why a PM must be good at finding and choosing problems</h1>
+            <p class="subtitle reveal">Because building the wrong thing is easy, and it is expensive.</p>
+          </div>
+        </div>
+      </div>
+      <div class="body">
+        <div class="fd-grid">
+          <div class="fd-card reveal">
+            <p class="fd-lead">Engineering time is the most expensive thing a PM spends.</p>
+            <p class="fd-sub">Solving the wrong problem wastes it completely.</p>
+          </div>
+          <div class="fd-card reveal">
+            <p class="fd-lead">More requests arrive than any team can build.</p>
+            <p class="fd-sub">Someone has to choose. That someone is the PM.</p>
+          </div>
+          <div class="fd-card reveal">
+            <p class="fd-lead">Everyone else brings solutions.</p>
+            <p class="fd-sub">The PM is the one person responsible for checking the problem first.</p>
+          </div>
+          <div class="fd-card reveal">
+            <p class="fd-lead">A clear problem statement puts the whole team on the same page.</p>
+            <p class="fd-sub">It does this before money is spent.</p>
+          </div>
+        </div>
+      </div>
+      <footer class="slide-footer">
+        <div class="foot-left"><img src="assets/hdnb-logo.png" alt="HDNB"><span>PM Bootcamp &middot; Class 3</span></div>
+        <span class="pageno">06</span>
+      </footer>
+    </section>
+
+    <!-- 7 -->
+    <section class="slide s-diagram" id="slide-7" data-testid="slide-7">
+      <div class="chrome">
+        <div class="chrome-head">
+          <div>
             <p class="kicker reveal">The ecosystem</p>
             <h1 class="title reveal">Nitto Bazar: one market, four sides</h1>
             <p class="subtitle reveal">A Bangladeshi online marketplace for everyday goods. Buyers order, sellers list stock, riders deliver, paid by cash on delivery or prepaid.</p>
           </div>
           <div class="s-links">
-            <a class="s-link" target="_blank" rel="noopener" href="../buyer/index.html?screen=home" data-testid="sandbox-link-5-buyer">
+            <a class="s-link" target="_blank" rel="noopener" href="../buyer/index.html?screen=home" data-testid="sandbox-link-7-buyer">
               Open the marketplace
               <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
             </a>
@@ -1248,12 +1495,12 @@ html.nomotion *, html.nomotion *::before, html.nomotion *::after {
       </div>
       <footer class="slide-footer">
         <div class="foot-left"><img src="assets/hdnb-logo.png" alt="HDNB"><span>PM Bootcamp &middot; Class 3</span></div>
-        <span class="pageno">05</span>
+        <span class="pageno">07</span>
       </footer>
     </section>
 
-    <!-- 6 -->
-    <section class="slide s-table" id="slide-6" data-testid="slide-6">
+    <!-- 8 -->
+    <section class="slide s-table" id="slide-8" data-testid="slide-8">
       <div class="chrome">
         <div class="chrome-head">
           <div>
@@ -1262,11 +1509,11 @@ html.nomotion *, html.nomotion *::before, html.nomotion *::after {
             <p class="subtitle reveal">One month of Nitto Bazar. Every case tonight uses these numbers.</p>
           </div>
           <div class="s-links">
-            <a class="s-link" target="_blank" rel="noopener" href="../dashboard/index.html" data-testid="sandbox-link-6-dashboard">
+            <a class="s-link" target="_blank" rel="noopener" href="../dashboard/index.html" data-testid="sandbox-link-8-dashboard">
               Open the dashboard
               <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
             </a>
-            <a class="s-link ghost" target="_blank" rel="noopener" href="../console/index.html?preset=V01&run=1" data-testid="sandbox-link-6-console">
+            <a class="s-link ghost" target="_blank" rel="noopener" href="../console/index.html?preset=V01&run=1" data-testid="sandbox-link-8-console">
               Verify 50,000 in SQL
               <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
             </a>
@@ -1285,12 +1532,12 @@ html.nomotion *, html.nomotion *::before, html.nomotion *::after {
       </div>
       <footer class="slide-footer">
         <div class="foot-left"><img src="assets/hdnb-logo.png" alt="HDNB"><span>PM Bootcamp &middot; Class 3</span></div>
-        <span class="pageno">06</span>
+        <span class="pageno">08</span>
       </footer>
     </section>
 
-    <!-- 7 -->
-    <section class="slide s-diagram" id="slide-7" data-testid="slide-7">
+    <!-- 9 -->
+    <section class="slide s-diagram" id="slide-9" data-testid="slide-9">
       <div class="chrome">
         <div class="chrome-head">
           <div>
@@ -1326,12 +1573,12 @@ html.nomotion *, html.nomotion *::before, html.nomotion *::after {
       </div>
       <footer class="slide-footer">
         <div class="foot-left"><img src="assets/hdnb-logo.png" alt="HDNB"><span>PM Bootcamp &middot; Class 3</span></div>
-        <span class="pageno">07</span>
+        <span class="pageno">09</span>
       </footer>
     </section>
 
-    <!-- 8 -->
-    <section class="slide s-artifact" id="slide-8" data-testid="slide-8">
+    <!-- 10 -->
+    <section class="slide s-artifact" id="slide-10" data-testid="slide-10">
       <div class="chrome">
         <div class="chrome-head">
           <div>
@@ -1349,12 +1596,12 @@ html.nomotion *, html.nomotion *::before, html.nomotion *::after {
       </div>
       <footer class="slide-footer">
         <div class="foot-left"><img src="assets/hdnb-logo.png" alt="HDNB"><span>PM Bootcamp &middot; Class 3</span></div>
-        <span class="pageno">08</span>
+        <span class="pageno">10</span>
       </footer>
     </section>
 
-    <!-- 9 -->
-    <section class="slide s-content" id="slide-9" data-testid="slide-9">
+    <!-- 11 -->
+    <section class="slide s-content" id="slide-11" data-testid="slide-11">
       <div class="chrome">
         <div class="chrome-head">
           <div>
@@ -1372,12 +1619,12 @@ html.nomotion *, html.nomotion *::before, html.nomotion *::after {
       </div>
       <footer class="slide-footer">
         <div class="foot-left"><img src="assets/hdnb-logo.png" alt="HDNB"><span>PM Bootcamp &middot; Class 3</span></div>
-        <span class="pageno">09</span>
+        <span class="pageno">11</span>
       </footer>
     </section>
 
-    <!-- 10 -->
-    <section class="slide s-stat" id="slide-10" data-testid="slide-10">
+    <!-- 12 -->
+    <section class="slide s-stat" id="slide-12" data-testid="slide-12">
       <div class="chrome">
         <div class="chrome-head">
           <div>
@@ -1385,7 +1632,7 @@ html.nomotion *, html.nomotion *::before, html.nomotion *::after {
             <h1 class="title reveal">Sellers cancel one order in fifteen</h1>
           </div>
           <div class="s-links">
-            <a class="s-link ghost" target="_blank" rel="noopener" href="../console/index.html?preset=V08&run=1" data-testid="sandbox-link-10-console">
+            <a class="s-link ghost" target="_blank" rel="noopener" href="../console/index.html?preset=V08&run=1" data-testid="sandbox-link-12-console">
               Verify 3,400 in SQL
               <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
             </a>
@@ -1399,12 +1646,12 @@ html.nomotion *, html.nomotion *::before, html.nomotion *::after {
       </div>
       <footer class="slide-footer">
         <div class="foot-left"><img src="assets/hdnb-logo.png" alt="HDNB"><span>PM Bootcamp &middot; Class 3</span></div>
-        <span class="pageno">10</span>
+        <span class="pageno">12</span>
       </footer>
     </section>
 
-    <!-- 11 -->
-    <section class="slide s-diagram" id="slide-11" data-testid="slide-11">
+    <!-- 13 -->
+    <section class="slide s-diagram" id="slide-13" data-testid="slide-13">
       <div class="chrome">
         <div class="chrome-head">
           <div>
@@ -1413,7 +1660,7 @@ html.nomotion *, html.nomotion *::before, html.nomotion *::after {
             <p class="subtitle reveal">Start from the symptom on the last slide and keep asking why.</p>
           </div>
           <div class="s-links">
-            <a class="s-link" target="_blank" rel="noopener" href="../cases/case-p3.html" data-testid="sandbox-link-11-case-p3">
+            <a class="s-link" target="_blank" rel="noopener" href="../cases/case-p3.html" data-testid="sandbox-link-13-case-p3">
               Read the full case
               <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
             </a>
@@ -1444,12 +1691,12 @@ html.nomotion *, html.nomotion *::before, html.nomotion *::after {
       </div>
       <footer class="slide-footer">
         <div class="foot-left"><img src="assets/hdnb-logo.png" alt="HDNB"><span>PM Bootcamp &middot; Class 3</span></div>
-        <span class="pageno">11</span>
+        <span class="pageno">13</span>
       </footer>
     </section>
 
-    <!-- 12 -->
-    <section class="slide s-diagram" id="slide-12" data-testid="slide-12">
+    <!-- 14 -->
+    <section class="slide s-diagram" id="slide-14" data-testid="slide-14">
       <div class="chrome">
         <div class="chrome-head">
           <div>
@@ -1458,11 +1705,11 @@ html.nomotion *, html.nomotion *::before, html.nomotion *::after {
             <p class="subtitle reveal">The platform and buyers are the same. Only the catalog size changes.</p>
           </div>
           <div class="s-links">
-            <a class="s-link" target="_blank" rel="noopener" href="../seller/index.html?screen=products" data-testid="sandbox-link-12-seller">
+            <a class="s-link" target="_blank" rel="noopener" href="../seller/index.html?screen=products" data-testid="sandbox-link-14-seller">
               Open the seller portal
               <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
             </a>
-            <a class="s-link ghost" target="_blank" rel="noopener" href="../console/index.html?preset=V17&run=1" data-testid="sandbox-link-12-console">
+            <a class="s-link ghost" target="_blank" rel="noopener" href="../console/index.html?preset=V17&run=1" data-testid="sandbox-link-14-console">
               Verify 14.0 in SQL
               <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
             </a>
@@ -1497,12 +1744,12 @@ html.nomotion *, html.nomotion *::before, html.nomotion *::after {
       </div>
       <footer class="slide-footer">
         <div class="foot-left"><img src="assets/hdnb-logo.png" alt="HDNB"><span>PM Bootcamp &middot; Class 3</span></div>
-        <span class="pageno">12</span>
+        <span class="pageno">14</span>
       </footer>
     </section>
 
-    <!-- 13 -->
-    <section class="slide s-diagram" id="slide-13" data-testid="slide-13">
+    <!-- 15 -->
+    <section class="slide s-diagram" id="slide-15" data-testid="slide-15">
       <div class="chrome">
         <div class="chrome-head">
           <div>
@@ -1510,7 +1757,7 @@ html.nomotion *, html.nomotion *::before, html.nomotion *::after {
             <h1 class="title reveal">Symptom to cause to fix</h1>
           </div>
           <div class="s-links">
-            <a class="s-link" target="_blank" rel="noopener" href="../cases/case-p3.html" data-testid="sandbox-link-13-case">
+            <a class="s-link" target="_blank" rel="noopener" href="../cases/case-p3.html" data-testid="sandbox-link-15-case">
               Read the full case
               <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
             </a>
@@ -1540,12 +1787,12 @@ html.nomotion *, html.nomotion *::before, html.nomotion *::after {
       </div>
       <footer class="slide-footer">
         <div class="foot-left"><img src="assets/hdnb-logo.png" alt="HDNB"><span>PM Bootcamp &middot; Class 3</span></div>
-        <span class="pageno">13</span>
+        <span class="pageno">15</span>
       </footer>
     </section>
 
-    <!-- 14 -->
-    <section class="slide s-diagram" id="slide-14" data-testid="slide-14">
+    <!-- 16 -->
+    <section class="slide s-diagram" id="slide-16" data-testid="slide-16">
       <div class="chrome">
         <div class="chrome-head">
           <div>
@@ -1581,12 +1828,12 @@ html.nomotion *, html.nomotion *::before, html.nomotion *::after {
       </div>
       <footer class="slide-footer">
         <div class="foot-left"><img src="assets/hdnb-logo.png" alt="HDNB"><span>PM Bootcamp &middot; Class 3</span></div>
-        <span class="pageno">14</span>
+        <span class="pageno">16</span>
       </footer>
     </section>
 
-    <!-- 15 -->
-    <section class="slide s-diagram" id="slide-15" data-testid="slide-15">
+    <!-- 17 -->
+    <section class="slide s-diagram" id="slide-17" data-testid="slide-17">
       <div class="chrome">
         <div class="chrome-head">
           <div>
@@ -1595,7 +1842,7 @@ html.nomotion *, html.nomotion *::before, html.nomotion *::after {
             <p class="subtitle reveal">AOV has stayed at 450 BDT, below the 500 target. Nobody agrees why.</p>
           </div>
           <div class="s-links">
-            <a class="s-link" target="_blank" rel="noopener" href="../cases/case-p2.html" data-testid="sandbox-link-15-case-p2">
+            <a class="s-link" target="_blank" rel="noopener" href="../cases/case-p2.html" data-testid="sandbox-link-17-case-p2">
               Read the full case
               <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
             </a>
@@ -1630,12 +1877,12 @@ html.nomotion *, html.nomotion *::before, html.nomotion *::after {
       </div>
       <footer class="slide-footer">
         <div class="foot-left"><img src="assets/hdnb-logo.png" alt="HDNB"><span>PM Bootcamp &middot; Class 3</span></div>
-        <span class="pageno">15</span>
+        <span class="pageno">17</span>
       </footer>
     </section>
 
-    <!-- 16 -->
-    <section class="slide s-diagram" id="slide-16" data-testid="slide-16">
+    <!-- 18 -->
+    <section class="slide s-diagram" id="slide-18" data-testid="slide-18">
       <div class="chrome">
         <div class="chrome-head">
           <div>
@@ -1644,11 +1891,11 @@ html.nomotion *, html.nomotion *::before, html.nomotion *::after {
             <p class="subtitle reveal">The support desk gets 22,000 tickets a month. Group them into categories first.</p>
           </div>
           <div class="s-links">
-            <a class="s-link" target="_blank" rel="noopener" href="../ops/index.html?screen=tickets" data-testid="sandbox-link-16-ops-tickets">
+            <a class="s-link" target="_blank" rel="noopener" href="../ops/index.html?screen=tickets" data-testid="sandbox-link-18-ops-tickets">
               Open support tickets
               <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
             </a>
-            <a class="s-link ghost" target="_blank" rel="noopener" href="../console/index.html?preset=V53&run=1" data-testid="sandbox-link-16-v53">
+            <a class="s-link ghost" target="_blank" rel="noopener" href="../console/index.html?preset=V53&run=1" data-testid="sandbox-link-18-v53">
               Verify 31.0 in SQL
               <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
             </a>
@@ -1678,12 +1925,12 @@ html.nomotion *, html.nomotion *::before, html.nomotion *::after {
       </div>
       <footer class="slide-footer">
         <div class="foot-left"><img src="assets/hdnb-logo.png" alt="HDNB"><span>PM Bootcamp &middot; Class 3</span></div>
-        <span class="pageno">16</span>
+        <span class="pageno">18</span>
       </footer>
     </section>
 
-    <!-- 17 -->
-    <section class="slide s-diagram" id="slide-17" data-testid="slide-17">
+    <!-- 19 -->
+    <section class="slide s-diagram" id="slide-19" data-testid="slide-19">
       <div class="chrome">
         <div class="chrome-head">
           <div>
@@ -1692,11 +1939,11 @@ html.nomotion *, html.nomotion *::before, html.nomotion *::after {
             <p class="subtitle reveal">Onboarding kept up when order volume was small. Then order volume grew fast.</p>
           </div>
           <div class="s-links">
-            <a class="s-link" target="_blank" rel="noopener" href="../rider/index.html?screen=onboarding" data-testid="sandbox-link-17-rider-onboarding">
+            <a class="s-link" target="_blank" rel="noopener" href="../rider/index.html?screen=onboarding" data-testid="sandbox-link-19-rider-onboarding">
               Open rider onboarding
               <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
             </a>
-            <a class="s-link ghost" target="_blank" rel="noopener" href="../console/index.html?preset=V44&run=1" data-testid="sandbox-link-17-v44">
+            <a class="s-link ghost" target="_blank" rel="noopener" href="../console/index.html?preset=V44&run=1" data-testid="sandbox-link-19-v44">
               Verify 450 in SQL
               <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
             </a>
@@ -1722,12 +1969,12 @@ html.nomotion *, html.nomotion *::before, html.nomotion *::after {
       </div>
       <footer class="slide-footer">
         <div class="foot-left"><img src="assets/hdnb-logo.png" alt="HDNB"><span>PM Bootcamp &middot; Class 3</span></div>
-        <span class="pageno">17</span>
+        <span class="pageno">19</span>
       </footer>
     </section>
 
-    <!-- 18 -->
-    <section class="slide s-section" id="slide-18" data-testid="slide-18">
+    <!-- 20 -->
+    <section class="slide s-section" id="slide-20" data-testid="slide-20">
       <div class="content">
         <p class="act-number reveal">02</p>
         <p class="s-kicker reveal">Part 2</p>
@@ -1735,8 +1982,8 @@ html.nomotion *, html.nomotion *::before, html.nomotion *::after {
       </div>
     </section>
 
-    <!-- 19 -->
-    <section class="slide s-diagram" id="slide-19" data-testid="slide-19">
+    <!-- 21 -->
+    <section class="slide s-diagram" id="slide-21" data-testid="slide-21">
       <div class="chrome">
         <div class="chrome-head">
           <div>
@@ -1772,12 +2019,12 @@ html.nomotion *, html.nomotion *::before, html.nomotion *::after {
       </div>
       <footer class="slide-footer">
         <div class="foot-left"><img src="assets/hdnb-logo.png" alt="HDNB"><span>PM Bootcamp &middot; Class 3</span></div>
-        <span class="pageno">19</span>
+        <span class="pageno">21</span>
       </footer>
     </section>
 
-    <!-- 20 -->
-    <section class="slide s-artifact" id="slide-20" data-testid="slide-20">
+    <!-- 22 -->
+    <section class="slide s-artifact" id="slide-22" data-testid="slide-22">
       <div class="chrome">
         <div class="chrome-head">
           <div>
@@ -1785,7 +2032,7 @@ html.nomotion *, html.nomotion *::before, html.nomotion *::after {
             <h1 class="title reveal">Marketing blames the discount</h1>
           </div>
           <div class="s-links">
-            <a class="s-link" target="_blank" rel="noopener" href="../cases/case-p1.html" data-testid="sandbox-link-20-case">
+            <a class="s-link" target="_blank" rel="noopener" href="../cases/case-p1.html" data-testid="sandbox-link-22-case">
               Read the full case
               <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
             </a>
@@ -1801,12 +2048,12 @@ html.nomotion *, html.nomotion *::before, html.nomotion *::after {
       </div>
       <footer class="slide-footer">
         <div class="foot-left"><img src="assets/hdnb-logo.png" alt="HDNB"><span>PM Bootcamp &middot; Class 3</span></div>
-        <span class="pageno">20</span>
+        <span class="pageno">22</span>
       </footer>
     </section>
 
     <!-- 19 (Variant C funnel) -->
-    <section class="slide s-diagram vC" id="slide-21" data-testid="slide-21">
+    <section class="slide s-diagram vC" id="slide-23" data-testid="slide-23">
       <div class="chrome">
         <div class="chrome-head">
           <div>
@@ -1815,11 +2062,11 @@ html.nomotion *, html.nomotion *::before, html.nomotion *::after {
             <p class="subtitle reveal">30,000 eligible checkouts in June. 4.2 percent applied the code.</p>
           </div>
           <div class="s-links">
-            <a class="s-link" target="_blank" rel="noopener" href="../buyer/index.html?screen=checkout" data-testid="sandbox-link-21-checkout">
+            <a class="s-link" target="_blank" rel="noopener" href="../buyer/index.html?screen=checkout" data-testid="sandbox-link-23-checkout">
               Open checkout
               <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
             </a>
-            <a class="s-link ghost" target="_blank" rel="noopener" href="../console/index.html?preset=V24&run=1" data-testid="sandbox-link-21-console">
+            <a class="s-link ghost" target="_blank" rel="noopener" href="../console/index.html?preset=V24&run=1" data-testid="sandbox-link-23-console">
               Verify 2,700 in SQL
               <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
             </a>
@@ -1874,12 +2121,12 @@ html.nomotion *, html.nomotion *::before, html.nomotion *::after {
       </div>
       <footer class="slide-footer">
         <div class="foot-left"><img src="assets/hdnb-logo.png" alt="HDNB"><span>PM Bootcamp &middot; Class 3</span></div>
-        <span class="pageno">21</span>
+        <span class="pageno">23</span>
       </footer>
     </section>
 
-    <!-- 22 -->
-    <section class="slide s-content" id="slide-22" data-testid="slide-22">
+    <!-- 24 -->
+    <section class="slide s-content" id="slide-24" data-testid="slide-24">
       <div class="chrome">
         <div class="chrome-head">
           <div>
@@ -1887,7 +2134,7 @@ html.nomotion *, html.nomotion *::before, html.nomotion *::after {
             <h1 class="title reveal">The promo field is too hard to find</h1>
           </div>
           <div class="s-links">
-            <a class="s-link ghost" target="_blank" rel="noopener" href="../console/index.html?preset=V29&run=1" data-testid="sandbox-link-22-console">
+            <a class="s-link ghost" target="_blank" rel="noopener" href="../console/index.html?preset=V29&run=1" data-testid="sandbox-link-24-console">
               Verify 952 in SQL
               <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
             </a>
@@ -1903,12 +2150,12 @@ html.nomotion *, html.nomotion *::before, html.nomotion *::after {
       </div>
       <footer class="slide-footer">
         <div class="foot-left"><img src="assets/hdnb-logo.png" alt="HDNB"><span>PM Bootcamp &middot; Class 3</span></div>
-        <span class="pageno">22</span>
+        <span class="pageno">24</span>
       </footer>
     </section>
 
-    <!-- 23 -->
-    <section class="slide s-stat" id="slide-23" data-testid="slide-23">
+    <!-- 25 -->
+    <section class="slide s-stat" id="slide-25" data-testid="slide-25">
       <div class="chrome">
         <div class="chrome-head">
           <div>
@@ -1916,11 +2163,11 @@ html.nomotion *, html.nomotion *::before, html.nomotion *::after {
             <h1 class="title reveal">One in three tickets asks for a live map</h1>
           </div>
           <div class="s-links">
-            <a class="s-link" target="_blank" rel="noopener" href="../cases/case-p7.html" data-testid="sandbox-link-23-case">
+            <a class="s-link" target="_blank" rel="noopener" href="../cases/case-p7.html" data-testid="sandbox-link-25-case">
               Read the full case
               <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
             </a>
-            <a class="s-link ghost" target="_blank" rel="noopener" href="../console/index.html?preset=V53&run=1" data-testid="sandbox-link-23-console">
+            <a class="s-link ghost" target="_blank" rel="noopener" href="../console/index.html?preset=V53&run=1" data-testid="sandbox-link-25-console">
               Verify 31.0 in SQL
               <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
             </a>
@@ -1934,12 +2181,12 @@ html.nomotion *, html.nomotion *::before, html.nomotion *::after {
       </div>
       <footer class="slide-footer">
         <div class="foot-left"><img src="assets/hdnb-logo.png" alt="HDNB"><span>PM Bootcamp &middot; Class 3</span></div>
-        <span class="pageno">23</span>
+        <span class="pageno">25</span>
       </footer>
     </section>
 
-    <!-- 24 -->
-    <section class="slide s-artifact" id="slide-24" data-testid="slide-24">
+    <!-- 26 -->
+    <section class="slide s-artifact" id="slide-26" data-testid="slide-26">
       <div class="chrome">
         <div class="chrome-head">
           <div>
@@ -1947,7 +2194,7 @@ html.nomotion *, html.nomotion *::before, html.nomotion *::after {
             <h1 class="title reveal">The real need is a reliable arrival time</h1>
           </div>
           <div class="s-links">
-            <a class="s-link" target="_blank" rel="noopener" href="../docs/interviews-gps-tracking.html" data-testid="sandbox-link-24-doc">
+            <a class="s-link" target="_blank" rel="noopener" href="../docs/interviews-gps-tracking.html" data-testid="sandbox-link-26-doc">
               Read the interviews
               <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
             </a>
@@ -1970,12 +2217,12 @@ html.nomotion *, html.nomotion *::before, html.nomotion *::after {
       </div>
       <footer class="slide-footer">
         <div class="foot-left"><img src="assets/hdnb-logo.png" alt="HDNB"><span>PM Bootcamp &middot; Class 3</span></div>
-        <span class="pageno">24</span>
+        <span class="pageno">26</span>
       </footer>
     </section>
 
-    <!-- 25 -->
-    <section class="slide s-diagram" id="slide-25" data-testid="slide-25">
+    <!-- 27 -->
+    <section class="slide s-diagram" id="slide-27" data-testid="slide-27">
       <div class="chrome">
         <div class="chrome-head">
           <div>
@@ -1984,7 +2231,7 @@ html.nomotion *, html.nomotion *::before, html.nomotion *::after {
             <p class="subtitle reveal">It meets the same need with time certainty and costs far less.</p>
           </div>
           <div class="s-links">
-            <a class="s-link" target="_blank" rel="noopener" href="../buyer/index.html?screen=orders" data-testid="sandbox-link-25-orders">
+            <a class="s-link" target="_blank" rel="noopener" href="../buyer/index.html?screen=orders" data-testid="sandbox-link-27-orders">
               Open buyer orders
               <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
             </a>
@@ -2017,12 +2264,12 @@ html.nomotion *, html.nomotion *::before, html.nomotion *::after {
       </div>
       <footer class="slide-footer">
         <div class="foot-left"><img src="assets/hdnb-logo.png" alt="HDNB"><span>PM Bootcamp &middot; Class 3</span></div>
-        <span class="pageno">25</span>
+        <span class="pageno">27</span>
       </footer>
     </section>
 
-    <!-- 26 -->
-    <section class="slide s-section" id="slide-26" data-testid="slide-26">
+    <!-- 28 -->
+    <section class="slide s-section" id="slide-28" data-testid="slide-28">
       <div class="content">
         <p class="act-number reveal">03</p>
         <p class="s-kicker reveal">Part 3</p>
@@ -2030,8 +2277,8 @@ html.nomotion *, html.nomotion *::before, html.nomotion *::after {
       </div>
     </section>
 
-    <!-- 27 -->
-    <section class="slide s-content" id="slide-27" data-testid="slide-27">
+    <!-- 29 -->
+    <section class="slide s-content" id="slide-29" data-testid="slide-29">
       <div class="chrome">
         <div class="chrome-head">
           <div>
@@ -2049,12 +2296,12 @@ html.nomotion *, html.nomotion *::before, html.nomotion *::after {
       </div>
       <footer class="slide-footer">
         <div class="foot-left"><img src="assets/hdnb-logo.png" alt="HDNB"><span>PM Bootcamp &middot; Class 3</span></div>
-        <span class="pageno">27</span>
+        <span class="pageno">29</span>
       </footer>
     </section>
 
-    <!-- 28 -->
-    <section class="slide s-content" id="slide-28" data-testid="slide-28">
+    <!-- 30 -->
+    <section class="slide s-content" id="slide-30" data-testid="slide-30">
       <div class="chrome">
         <div class="chrome-head">
           <div>
@@ -2062,7 +2309,7 @@ html.nomotion *, html.nomotion *::before, html.nomotion *::after {
             <h1 class="title reveal">Push AOV from 450 to 500 with free delivery</h1>
           </div>
           <div class="s-links">
-            <a class="s-link" target="_blank" rel="noopener" href="../cases/case-p2.html" data-testid="sandbox-link-28-case">
+            <a class="s-link" target="_blank" rel="noopener" href="../cases/case-p2.html" data-testid="sandbox-link-30-case">
               Read the full case
               <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
             </a>
@@ -2078,12 +2325,12 @@ html.nomotion *, html.nomotion *::before, html.nomotion *::after {
       </div>
       <footer class="slide-footer">
         <div class="foot-left"><img src="assets/hdnb-logo.png" alt="HDNB"><span>PM Bootcamp &middot; Class 3</span></div>
-        <span class="pageno">28</span>
+        <span class="pageno">30</span>
       </footer>
     </section>
 
-    <!-- 29 -->
-    <section class="slide s-diagram" id="slide-29" data-testid="slide-29">
+    <!-- 31 -->
+    <section class="slide s-diagram" id="slide-31" data-testid="slide-31">
       <div class="chrome">
         <div class="chrome-head">
           <div>
@@ -2092,7 +2339,7 @@ html.nomotion *, html.nomotion *::before, html.nomotion *::after {
             <p class="subtitle reveal">Order value in June. Free delivery above 500 pays for orders that already happen.</p>
           </div>
           <div class="s-links">
-            <a class="s-link ghost" target="_blank" rel="noopener" href="../console/index.html?preset=V07&run=1" data-testid="sandbox-link-29-console">
+            <a class="s-link ghost" target="_blank" rel="noopener" href="../console/index.html?preset=V07&run=1" data-testid="sandbox-link-31-console">
               Verify 19,000 in SQL
               <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
             </a>
@@ -2115,12 +2362,12 @@ html.nomotion *, html.nomotion *::before, html.nomotion *::after {
       </div>
       <footer class="slide-footer">
         <div class="foot-left"><img src="assets/hdnb-logo.png" alt="HDNB"><span>PM Bootcamp &middot; Class 3</span></div>
-        <span class="pageno">29</span>
+        <span class="pageno">31</span>
       </footer>
     </section>
 
-    <!-- 30 -->
-    <section class="slide s-table" id="slide-30" data-testid="slide-30">
+    <!-- 32 -->
+    <section class="slide s-table" id="slide-32" data-testid="slide-32">
       <div class="chrome">
         <div class="chrome-head">
           <div>
@@ -2139,12 +2386,12 @@ html.nomotion *, html.nomotion *::before, html.nomotion *::after {
       </div>
       <footer class="slide-footer">
         <div class="foot-left"><img src="assets/hdnb-logo.png" alt="HDNB"><span>PM Bootcamp &middot; Class 3</span></div>
-        <span class="pageno">30</span>
+        <span class="pageno">32</span>
       </footer>
     </section>
 
-    <!-- 31 -->
-    <section class="slide s-artifact" id="slide-31" data-testid="slide-31">
+    <!-- 33 -->
+    <section class="slide s-artifact" id="slide-33" data-testid="slide-33">
       <div class="chrome">
         <div class="chrome-head">
           <div>
@@ -2152,11 +2399,11 @@ html.nomotion *, html.nomotion *::before, html.nomotion *::after {
             <h1 class="title reveal">A corporate deal that promises 24,000 orders</h1>
           </div>
           <div class="s-links">
-            <a class="s-link" target="_blank" rel="noopener" href="../cases/case-p6.html" data-testid="sandbox-link-31-case">
+            <a class="s-link" target="_blank" rel="noopener" href="../cases/case-p6.html" data-testid="sandbox-link-33-case">
               Read the full case
               <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
             </a>
-            <a class="s-link ghost" target="_blank" rel="noopener" href="../docs/proposal-corporate-partnership.html" data-testid="sandbox-link-31-doc">
+            <a class="s-link ghost" target="_blank" rel="noopener" href="../docs/proposal-corporate-partnership.html" data-testid="sandbox-link-33-doc">
               Read the proposal
               <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
             </a>
@@ -2181,12 +2428,12 @@ html.nomotion *, html.nomotion *::before, html.nomotion *::after {
       </div>
       <footer class="slide-footer">
         <div class="foot-left"><img src="assets/hdnb-logo.png" alt="HDNB"><span>PM Bootcamp &middot; Class 3</span></div>
-        <span class="pageno">31</span>
+        <span class="pageno">33</span>
       </footer>
     </section>
 
-    <!-- 32 -->
-    <section class="slide s-split" id="slide-32" data-testid="slide-32">
+    <!-- 34 -->
+    <section class="slide s-split" id="slide-34" data-testid="slide-34">
       <div class="chrome">
         <div class="chrome-head">
           <div>
@@ -2194,7 +2441,7 @@ html.nomotion *, html.nomotion *::before, html.nomotion *::after {
             <h1 class="title reveal">A third of that postcode already buys here</h1>
           </div>
           <div class="s-links">
-            <a class="s-link ghost" target="_blank" rel="noopener" href="../console/index.html?preset=V32&run=1" data-testid="sandbox-link-32-console">
+            <a class="s-link ghost" target="_blank" rel="noopener" href="../console/index.html?preset=V32&run=1" data-testid="sandbox-link-34-console">
               Verify 31.0 in SQL
               <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
             </a>
@@ -2217,12 +2464,12 @@ html.nomotion *, html.nomotion *::before, html.nomotion *::after {
       </div>
       <footer class="slide-footer">
         <div class="foot-left"><img src="assets/hdnb-logo.png" alt="HDNB"><span>PM Bootcamp &middot; Class 3</span></div>
-        <span class="pageno">32</span>
+        <span class="pageno">34</span>
       </footer>
     </section>
 
-    <!-- 33 -->
-    <section class="slide s-diagram" id="slide-33" data-testid="slide-33">
+    <!-- 35 -->
+    <section class="slide s-diagram" id="slide-35" data-testid="slide-35">
       <div class="chrome">
         <div class="chrome-head">
           <div>
@@ -2254,12 +2501,12 @@ html.nomotion *, html.nomotion *::before, html.nomotion *::after {
       </div>
       <footer class="slide-footer">
         <div class="foot-left"><img src="assets/hdnb-logo.png" alt="HDNB"><span>PM Bootcamp &middot; Class 3</span></div>
-        <span class="pageno">33</span>
+        <span class="pageno">35</span>
       </footer>
     </section>
 
-    <!-- 34 -->
-    <section class="slide s-content" id="slide-34" data-testid="slide-34">
+    <!-- 36 -->
+    <section class="slide s-content" id="slide-36" data-testid="slide-36">
       <div class="chrome">
         <div class="chrome-head">
           <div>
@@ -2277,12 +2524,12 @@ html.nomotion *, html.nomotion *::before, html.nomotion *::after {
       </div>
       <footer class="slide-footer">
         <div class="foot-left"><img src="assets/hdnb-logo.png" alt="HDNB"><span>PM Bootcamp &middot; Class 3</span></div>
-        <span class="pageno">34</span>
+        <span class="pageno">36</span>
       </footer>
     </section>
 
-    <!-- 35 -->
-    <section class="slide s-diagram" id="slide-35" data-testid="slide-35">
+    <!-- 37 -->
+    <section class="slide s-diagram" id="slide-37" data-testid="slide-37">
       <div class="chrome">
         <div class="chrome-head">
           <div>
@@ -2291,11 +2538,11 @@ html.nomotion *, html.nomotion *::before, html.nomotion *::after {
             <p class="subtitle reveal">Manual settlement worked with 1,100 sellers. It cannot keep up with 3,000.</p>
           </div>
           <div class="s-links">
-            <a class="s-link" target="_blank" rel="noopener" href="../cases/case-p5.html" data-testid="sandbox-link-35-case">
+            <a class="s-link" target="_blank" rel="noopener" href="../cases/case-p5.html" data-testid="sandbox-link-37-case">
               Read the full case
               <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
             </a>
-            <a class="s-link ghost" target="_blank" rel="noopener" href="../console/index.html?preset=V36&run=1" data-testid="sandbox-link-35-console">
+            <a class="s-link ghost" target="_blank" rel="noopener" href="../console/index.html?preset=V36&run=1" data-testid="sandbox-link-37-console">
               Verify 5.2 in SQL
               <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
             </a>
@@ -2333,12 +2580,12 @@ html.nomotion *, html.nomotion *::before, html.nomotion *::after {
       </div>
       <footer class="slide-footer">
         <div class="foot-left"><img src="assets/hdnb-logo.png" alt="HDNB"><span>PM Bootcamp &middot; Class 3</span></div>
-        <span class="pageno">35</span>
+        <span class="pageno">37</span>
       </footer>
     </section>
 
-    <!-- 36 -->
-    <section class="slide s-split" id="slide-36" data-testid="slide-36">
+    <!-- 38 -->
+    <section class="slide s-split" id="slide-38" data-testid="slide-38">
       <div class="chrome">
         <div class="chrome-head">
           <div>
@@ -2346,11 +2593,11 @@ html.nomotion *, html.nomotion *::before, html.nomotion *::after {
             <h1 class="title reveal">Slow payouts cause sellers to leave</h1>
           </div>
           <div class="s-links">
-            <a class="s-link" target="_blank" rel="noopener" href="../seller/index.html?screen=payouts" data-testid="sandbox-link-36-seller">
+            <a class="s-link" target="_blank" rel="noopener" href="../seller/index.html?screen=payouts" data-testid="sandbox-link-38-seller">
               Open seller payouts
               <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
             </a>
-            <a class="s-link ghost" target="_blank" rel="noopener" href="../console/index.html?preset=V40&run=1" data-testid="sandbox-link-36-console">
+            <a class="s-link ghost" target="_blank" rel="noopener" href="../console/index.html?preset=V40&run=1" data-testid="sandbox-link-38-console">
               Verify 11.0 in SQL
               <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
             </a>
@@ -2373,12 +2620,12 @@ html.nomotion *, html.nomotion *::before, html.nomotion *::after {
       </div>
       <footer class="slide-footer">
         <div class="foot-left"><img src="assets/hdnb-logo.png" alt="HDNB"><span>PM Bootcamp &middot; Class 3</span></div>
-        <span class="pageno">36</span>
+        <span class="pageno">38</span>
       </footer>
     </section>
 
-    <!-- 37 -->
-    <section class="slide s-stat" id="slide-37" data-testid="slide-37">
+    <!-- 39 -->
+    <section class="slide s-stat" id="slide-39" data-testid="slide-39">
       <div class="chrome">
         <div class="chrome-head">
           <div>
@@ -2386,7 +2633,7 @@ html.nomotion *, html.nomotion *::before, html.nomotion *::after {
             <h1 class="title reveal">Slow settlement loses 1,140,000 BDT of GMV a month</h1>
           </div>
           <div class="s-links">
-            <a class="s-link ghost" target="_blank" rel="noopener" href="../console/index.html?preset=V42&run=1" data-testid="sandbox-link-37-console">
+            <a class="s-link ghost" target="_blank" rel="noopener" href="../console/index.html?preset=V42&run=1" data-testid="sandbox-link-39-console">
               Verify 90.0 in SQL
               <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
             </a>
@@ -2400,12 +2647,12 @@ html.nomotion *, html.nomotion *::before, html.nomotion *::after {
       </div>
       <footer class="slide-footer">
         <div class="foot-left"><img src="assets/hdnb-logo.png" alt="HDNB"><span>PM Bootcamp &middot; Class 3</span></div>
-        <span class="pageno">37</span>
+        <span class="pageno">39</span>
       </footer>
     </section>
 
-    <!-- 38 -->
-    <section class="slide s-content" id="slide-38" data-testid="slide-38">
+    <!-- 40 -->
+    <section class="slide s-content" id="slide-40" data-testid="slide-40">
       <div class="chrome">
         <div class="chrome-head">
           <div>
@@ -2425,22 +2672,22 @@ html.nomotion *, html.nomotion *::before, html.nomotion *::after {
       </div>
       <footer class="slide-footer">
         <div class="foot-left"><img src="assets/hdnb-logo.png" alt="HDNB"><span>PM Bootcamp &middot; Class 3</span></div>
-        <span class="pageno">38</span>
+        <span class="pageno">40</span>
       </footer>
     </section>
 
-    <!-- 39 -->
-    <section class="slide s-title" id="slide-39" data-testid="slide-39">
+    <!-- 41 -->
+    <section class="slide s-title" id="slide-41" data-testid="slide-41">
       <div class="content">
         <p class="t-kicker reveal">Class 3</p>
         <h1 class="reveal">Now go find the expensive problem</h1>
         <p class="t-sub reveal">Open the sandbox, read the cases, and size one problem in taka before next class.</p>
         <div class="close-links reveal">
-          <a class="s-link" target="_blank" rel="noopener" href="../cases/index.html" data-testid="sandbox-link-39-cases">
+          <a class="s-link" target="_blank" rel="noopener" href="../cases/index.html" data-testid="sandbox-link-41-cases">
             Browse the cases
             <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
           </a>
-          <a class="s-link ghost" target="_blank" rel="noopener" href="../console/index.html" data-testid="sandbox-link-39-console">
+          <a class="s-link ghost" target="_blank" rel="noopener" href="../console/index.html" data-testid="sandbox-link-41-console">
             Open the SQL console
             <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
           </a>
@@ -2455,7 +2702,7 @@ html.nomotion *, html.nomotion *::before, html.nomotion *::after {
   <button id="ctrlPrev" type="button" aria-label="Previous slide" data-testid="deck-prev">
     <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M15 6l-6 6 6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
   </button>
-  <span class="counter" id="deckCounter" data-testid="deck-counter">1 / 39</span>
+  <span class="counter" id="deckCounter" data-testid="deck-counter">1 / 41</span>
   <button id="ctrlNext" type="button" aria-label="Next slide" data-testid="deck-next">
     <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
   </button>
