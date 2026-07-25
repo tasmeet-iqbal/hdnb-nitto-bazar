@@ -9,11 +9,14 @@
 // No em or en dashes and no emojis in this file (the repo lint bans both
 // everywhere, comments included).
 //
-// The deck is authored to 44 slides and the counter (which hardcodes
-// "1 / 35" in the markup) is rewritten by the deck script on load. The
-// go-to target test below is written against correct behavior: if any deck
-// button points at a slide id that does not exist, that test goes red and
-// names the broken button.
+// The deck is actively edited, so its real slide count moves. The counter
+// (which hardcodes a stale value such as "1 / 35" in the markup) is
+// rewritten by the deck script on load. Tests that care about the slide
+// count read it from the DOM (section.slide count) at test start instead of
+// hardcoding a number, with a sanity floor of 30 slides. The go-to target
+// test below is written against correct behavior: if any deck button points
+// at a slide id that does not exist, that test goes red and names the
+// broken button.
 
 const { test, expect } = require('@playwright/test');
 const { withNoMotion } = require('./helpers');
@@ -52,43 +55,54 @@ test.describe('class3 deck: /slides/class3.html', () => {
     expect(failedRequests, failedRequests.join('\n')).toEqual([]);
   });
 
-  test('slide count is 44 and the counter overwrites the hardcoded value', async ({ page }) => {
+  test('slide count is at least 30 and the counter overwrites the hardcoded value', async ({ page }) => {
     await page.goto(withNoMotion(DECK));
     await page.getByTestId('slide-1').waitFor({ state: 'visible' });
 
+    // Read the real count from the DOM: the deck is actively edited, so a
+    // hardcoded number would go stale. 30 is only a sanity floor.
     const count = await page.locator('section.slide').count();
-    expect(count).toBe(TOTAL);
+    expect(count).toBeGreaterThanOrEqual(30);
 
-    // The markup hardcodes "1 / 35"; the deck script must rewrite it on load.
-    await expect(page.getByTestId('deck-counter')).toHaveText('1 / ' + TOTAL);
+    // The markup hardcodes a stale counter value; the deck script must
+    // rewrite it on load to match the real, counted slide total.
+    await expect(page.getByTestId('deck-counter')).toHaveText('1 / ' + count);
   });
 
   test('ArrowRight reaches the last slide and Home returns to the first', async ({ page }) => {
     await page.goto(withNoMotion(DECK));
     await page.getByTestId('slide-1').waitFor({ state: 'visible' });
 
+    const count = await page.locator('section.slide').count();
+    expect(count).toBeGreaterThanOrEqual(30);
+
     const counter = page.getByTestId('deck-counter');
-    await expect(counter).toHaveText('1 / ' + TOTAL);
+    await expect(counter).toHaveText('1 / ' + count);
 
     // Some slides carry internal .step reveals, so one ArrowRight may only
     // advance a reveal rather than the slide. Press up to a sane bound until
     // the counter reports the last slide, then assert it got there.
-    const lastText = TOTAL + ' / ' + TOTAL;
+    const lastText = count + ' / ' + count;
     for (let i = 0; i < 200; i++) {
       if ((await counter.textContent()) === lastText) break;
       await page.keyboard.press('ArrowRight');
     }
     await expect(counter).toHaveText(lastText);
-    await expect(page).toHaveURL(new RegExp('#' + TOTAL + '$'));
+    await expect(page).toHaveURL(new RegExp('#' + count + '$'));
 
     await page.keyboard.press('Home');
-    await expect(counter).toHaveText('1 / ' + TOTAL);
+    await expect(counter).toHaveText('1 / ' + count);
     await expect(page).toHaveURL(/#1$/);
   });
 
   test('hash #10 opens slide 10', async ({ page }) => {
     await page.goto(withNoMotion(DECK) + '#10');
-    await expect(page.getByTestId('deck-counter')).toHaveText('10 / ' + TOTAL);
+    await page.getByTestId('deck-counter').waitFor({ state: 'visible' });
+
+    const count = await page.locator('section.slide').count();
+    expect(count).toBeGreaterThanOrEqual(30);
+
+    await expect(page.getByTestId('deck-counter')).toHaveText('10 / ' + count);
   });
 
   test('every sandbox s-link resolves with status 200', async ({ page, request }) => {

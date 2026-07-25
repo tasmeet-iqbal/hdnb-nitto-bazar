@@ -889,6 +889,16 @@
 }
 .step.step-in { opacity: 1; transform: translateY(0); }
 
+/* The fit pass (script at the end of the body) sets this while it measures a
+   slide, so reveal and step offsets do not distort the numbers it reads. */
+.slide.is-measuring .reveal,
+.slide.is-measuring .annot,
+.slide.is-measuring .step {
+  opacity: 1 !important;
+  transform: none !important;
+  transition: none !important;
+}
+
 /* ===== glossary tooltip ===== */
 .term-wrap { position: relative; display: inline-block; }
 .term {
@@ -929,17 +939,29 @@
 .term-wrap:focus-within .tip,
 .tip.pinned { opacity: 1; visibility: visible; }
 
-/* ===== deck controls (letterbox chrome) ===== */
+/* ===== deck controls (vertical rail, right letterbox gutter, under the hub button) =====
+   Overrides the bottom-centre pill in viewport-base.css so the controls never sit
+   on top of slide content. Fixed 64px width keeps the rail on the same centre line
+   as .app-hub-link no matter how wide the counter text gets. */
 .deck-controls {
+  position: fixed;
+  top: 84px;
+  right: 18px;
+  bottom: auto;
+  left: auto;
+  transform: none;
+  z-index: 1000;
   display: flex;
+  flex-direction: column;
   align-items: center;
-  gap: 20px;
+  gap: 12px;
+  width: 64px;
   background: rgba(11, 12, 16, 0.86);
   color: #FFFFFF;
-  padding: 14px 22px;
+  padding: 14px 0;
   border-radius: 999px;
   font-family: "Montserrat", Arial, sans-serif;
-  font-size: 16px;
+  font-size: 14px;
   font-weight: 600;
 }
 .deck-controls button {
@@ -957,8 +979,41 @@
 }
 .deck-controls button:hover { background: rgba(255, 255, 255, 0.14); border-color: rgba(255, 255, 255, 0.5); }
 .deck-controls button:disabled { opacity: 0.35; cursor: default; pointer-events: none; }
-.deck-controls button svg { width: 18px; height: 18px; }
-.deck-controls .counter { min-width: 76px; text-align: center; letter-spacing: 0.02em; font-variant-numeric: tabular-nums; }
+/* the chevrons are authored pointing left and right; the rail is vertical, so
+   turn them a quarter clockwise: left becomes up, right becomes down */
+.deck-controls button svg { width: 18px; height: 18px; transform: rotate(90deg); }
+.deck-controls .counter { width: 100%; text-align: center; letter-spacing: 0.02em; font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+/* the counter doubles as the jump-to-slide button: clicking it swaps the
+   readout for a number box in the same slot, so the rail never changes size */
+.deck-controls .counter-btn {
+  display: flex;
+  width: 48px;
+  height: 28px;
+  border: 0;
+  border-radius: 8px;
+  padding: 0;
+  font: inherit;
+}
+.deck-controls .counter-btn.hide { display: none; }
+.deck-controls .jump { display: none; margin: 0; }
+.deck-controls .jump.open { display: block; }
+.deck-controls .jump-input {
+  width: 48px;
+  height: 28px;
+  padding: 0;
+  text-align: center;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: #FFFFFF;
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  border-radius: 8px;
+}
+.deck-controls .jump-input::placeholder { color: rgba(255, 255, 255, 0.45); }
+.deck-controls .jump-input:focus { outline: none; border-color: var(--blue); background: rgba(20, 143, 232, 0.22); }
 
 /* ===== app hub link (fixed overlay, top right, quiet) ===== */
 .app-hub-link {
@@ -1152,9 +1207,30 @@ html.nomotion *, html.nomotion *::before, html.nomotion *::after {
 
 /* Act 3 recap: methods used tonight (4 by 2 grid) */
 #slide-recap .fd-grid { grid-template-columns: repeat(4, 1fr); grid-template-rows: 1fr 1fr; gap: 24px; }
-#slide-recap .fd-card { padding: 28px 30px; }
+#slide-recap .fd-card { padding: 28px 30px; position: relative; cursor: help; }
 #slide-recap .fd-lead { font-size: 26px; margin-bottom: 10px; }
 #slide-recap .fd-sub { font-size: 20px; }
+
+/* recap method tiles: hover/focus popup, reuses the deck .tip component.
+   .reveal sets transform: translateY(0) once shown, which makes each card
+   its own stacking context, so a plain z-index on .tip cannot rise above a
+   later sibling card. Raising the whole card's z-index on hover/focus fixes it. */
+#slide-recap .fd-card:hover,
+#slide-recap .fd-card:focus-within { z-index: 40; }
+#slide-recap .fd-card:hover .tip,
+#slide-recap .fd-card:focus-within .tip { opacity: 1; visibility: visible; }
+/* the tip sits inside its own card's empty lower area, not beside it, so it
+   reads as attached to the tile being hovered instead of a neighbour */
+#slide-recap .tip {
+  top: 66px;
+  bottom: auto;
+  left: 20px;
+  right: 20px;
+  width: auto;
+  transform: none;
+  border: none;
+  line-height: 1.35;
+}
 
 /* slide 5: the product cycle diagram */
 .fc-diagram { display: flex; flex-direction: column; gap: 30px; height: 100%; }
@@ -1543,13 +1619,14 @@ table.lc-tbl th, table.lc-tbl td { padding: 27px 28px; }
 /* ===== integrated fragment styles, part 4 one-pager (F18) ===== */
 /* No net-new CSS for slide-op-section. This divider reuses the existing shared .s-section, .act-number, .ld-act and .s-kicker rules already defined above. */
 
-/* ===== op-anatomy (F18): six-card doc anatomy grid, mirrors the parts-grid card pattern ===== */
-.opa-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px 24px; }
-.opa-card { border: 1px solid var(--border); border-radius: 12px; background: var(--white); padding: 30px 28px; display: flex; flex-direction: column; }
-.opa-icon { width: 40px; height: 40px; color: var(--ink); margin-bottom: 18px; }
-.opa-cat { font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: var(--blue); font-size: 19px; margin: 0 0 14px; }
-.opa-text { font-size: 23px; line-height: 1.4; color: var(--ink); margin: 0; }
-.opa-note { margin: 28px 0 0; font-size: 28px; font-weight: 800; line-height: 1.3; color: var(--blue); max-width: 1680px; }
+/* ===== op-anatomy (F18): seven-card doc anatomy grid, mirrors the parts-grid card pattern ===== */
+.opa-grid { display: grid; grid-template-columns: repeat(12, 1fr); gap: 20px 24px; }
+.opa-card { grid-column: span 3; border: 1px solid var(--border); border-radius: 12px; background: var(--white); padding: 30px 28px; display: flex; flex-direction: column; }
+.opa-card:nth-child(n+5) { grid-column: span 4; }
+.opa-icon { width: 36px; height: 36px; color: var(--ink); margin-bottom: 12px; }
+.opa-cat { font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: var(--blue); font-size: 17px; margin: 0 0 14px; }
+.opa-text { font-size: 19px; line-height: 1.4; color: var(--ink); margin: 0; }
+.opa-note { margin: 12px 0 0; font-size: 28px; font-weight: 800; line-height: 1.3; color: var(--blue); max-width: 1680px; }
 
 /* ===== op-rules (F18): dos/don'ts columns plus doc-level bad vs good pair ===== */
 .opr-rules { display: grid; grid-template-columns: 1fr 1fr; gap: 20px 48px; margin: 0 0 28px; }
@@ -1566,8 +1643,15 @@ table.lc-tbl th, table.lc-tbl td { padding: 27px 28px; }
 .opr-doc-text { margin: 0; font-family: inherit; font-size: 18px; line-height: 1.5; color: var(--ink); }
 .opr-caption { margin: 14px 0 0; font-size: 18px; font-weight: 600; line-height: 1.4; color: var(--grey); }
 
-/* ===== op-demo (F18, R1b): full memo document, exception layout, scrollable ===== */
-#slide-op-demo { --opd-fix-bg: #E8F4FD; }
+/* ===== op-demo (F18, R2): full memo document, exception layout, scrollable ===== */
+/* amber = an unwritten instruction, not decoration; derived: warm cream fill, soft
+   amber border, deep amber ink. Each dims to grey once its section fills. */
+#slide-op-demo {
+  --opd-fix-bg: #E8F4FD;
+  --opd-instr-bg: #FFF6DE;
+  --opd-instr-border: #EAD9A8;
+  --opd-instr-ink: #7A6320;
+}
 
 /* the slide is one full-height scroll container: no chrome, no footer */
 .opd-scroll {
@@ -1576,7 +1660,10 @@ table.lc-tbl th, table.lc-tbl td { padding: 27px 28px; }
   overflow-y: auto;
   overflow-x: hidden;
   background: var(--paper);
-  padding: 56px 0 160px;
+  /* the bottom padding must stay large enough for the auto-scroll to park the
+     reveal button clear of the fixed deck-controls pill (see the 120px margin
+     in scrollChunkIntoView) */
+  padding: 56px 0 200px;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -1631,21 +1718,6 @@ table.lc-tbl th, table.lc-tbl td { padding: 27px 28px; }
 #slide-op-demo.opd-approved .opd-chip-draft { display: none; }
 #slide-op-demo.opd-approved .opd-chip-approved { display: inline; }
 
-/* faint ghost while the page is empty */
-.opd-ghost {
-  position: absolute;
-  left: 50%;
-  top: 320px;
-  width: 120px;
-  height: 120px;
-  transform: translateX(-50%);
-  color: var(--border);
-  opacity: 1;
-  transition: opacity 200ms var(--ease);
-  pointer-events: none;
-}
-.opd-doc:has(.step.step-in) .opd-ghost { opacity: 0; }
-
 /* meta block and doc title */
 .opd-meta { margin-top: 22px; }
 .opd-metagrid { margin-bottom: 18px; }
@@ -1685,7 +1757,6 @@ table.lc-tbl th, table.lc-tbl td { padding: 27px 28px; }
 
 /* sections */
 .opd-sec { margin-top: 26px; }
-.opd-sec-group { margin-top: 0; }
 .opd-sec-h {
   margin: 0 0 9px;
   font-family: "Montserrat", Arial, sans-serif;
@@ -1696,11 +1767,30 @@ table.lc-tbl th, table.lc-tbl td { padding: 27px 28px; }
   color: var(--ink);
 }
 .opd-p { margin: 0; max-width: 70ch; }
+.opd-fill > .opd-p + .opd-p { margin-top: 14px; }
 
-/* section 6 heading swaps to "Out of scope" when M6 is applied */
-.opd-h-approved { display: none; }
-.opd-sec-recommend:has(.opd-markwrap.is-applied) .opd-h-draft { display: none; }
-.opd-sec-recommend:has(.opd-markwrap.is-applied) .opd-h-approved { display: inline; }
+/* amber instruction blocks: always in the skeleton; amber means "unwritten
+   instruction". Each dims to grey (border kept transparent, not removed, so box
+   size holds and the scroll observer sees no reflow) once its section fills. */
+.opd-instr {
+  margin: 0 0 12px;
+  padding: 12px 16px;
+  background: var(--opd-instr-bg);
+  border: 1px solid var(--opd-instr-border);
+  border-radius: 4px;
+  font-family: Georgia, "Times New Roman", Times, serif;
+  font-style: italic;
+  font-size: 19px;
+  line-height: 1.5;
+  color: var(--opd-instr-ink);
+  transition: background-color 240ms var(--ease), border-color 240ms var(--ease), color 240ms var(--ease);
+}
+.opd-sec:has(.opd-fill.step-in) .opd-instr,
+html.nomotion #slide-op-demo .opd-instr {
+  background: transparent;
+  border-color: transparent;
+  color: var(--grey);
+}
 
 /* marks: inert until #slide-op-demo has .opd-marked */
 .opd-markwrap { position: relative; display: inline; }
@@ -1829,12 +1919,18 @@ table.lc-tbl th, table.lc-tbl td { padding: 27px 28px; }
 .opd-check { width: 26px; height: 26px; color: var(--blue); flex: none; }
 #slide-op-demo.opd-approved .opd-approved-line { display: inline-flex; }
 
-/* print: doc fully populated, highlights forced visible, reveal button hidden */
+/* print: doc fully populated, highlights forced visible, reveal button hidden.
+   Steps are forced visible here without .step-in, so the :has() dim rule cannot
+   fire: restate the dimmed instruction so print reads "filled plus dimmed". */
 @media print {
   #slide-op-demo .opd-scroll { position: static; height: auto; overflow: visible; display: block; padding: 0; }
   #slide-op-demo .opd-doc { width: auto; max-width: 820px; min-height: 0; margin: 0 auto; }
   #slide-op-demo .step { opacity: 1 !important; transform: none !important; }
-  #slide-op-demo .opd-ghost { opacity: 0 !important; }
+  #slide-op-demo .opd-instr {
+    background: transparent;
+    border-color: transparent;
+    color: var(--grey);
+  }
   #slide-op-demo .opd-mark {
     background: var(--neg-bg);
     border-bottom: 2px solid var(--neg-border);
@@ -1844,8 +1940,15 @@ table.lc-tbl th, table.lc-tbl td { padding: 27px 28px; }
   #slide-op-demo .opd-hint { display: none !important; }
 }
 
-/* nomotion: steps forced visible by the core block, so hide the empty-page ghost */
-html.nomotion #slide-op-demo .opd-ghost { opacity: 0; }
+/* reduced motion: the core block forces steps visible without .step-in, so the
+   :has() dim rule cannot fire here either. Restate the dimmed instruction. */
+@media (prefers-reduced-motion: reduce) {
+  #slide-op-demo .opd-instr {
+    background: transparent;
+    border-color: transparent;
+    color: var(--grey);
+  }
+}
 
 /* ===== slide-op-backlog (opb-) ===== */
 #slide-op-backlog .body { top: 294px; bottom: 130px; }
@@ -2101,6 +2204,7 @@ div.opb-row { cursor: default; }
     <path d="M16 5.2a3.2 3.2 0 0 1 0 6.1"/>
     <path d="M17.5 14.2a4.5 4.5 0 0 1 3 4.3V20"/>
   </symbol>
+  <symbol id="icon-bulb" viewBox="0 0 24 24"><path d="M8.6 14.6a6.4 6.4 0 1 1 6.8 0c-.85.55-1.4 1.35-1.4 2.4v.5h-4v-.5c0-1.05-.55-1.85-1.4-2.4Z"/><path d="M10 20.5h4"/></symbol>
   <symbol id="icon-mobile" viewBox="0 0 24 24">
     <rect x="7" y="2.5" width="10" height="19" rx="2.2"/>
     <path d="M10.5 18.4h3"/>
@@ -2145,7 +2249,7 @@ div.opb-row { cursor: default; }
       </div>
       <div class="body">
         <div class="def-wrap">
-          <p class="def-lead reveal">A problem statement is a short, plain description of a specific gap or friction that needs fixing. It never contains a solution.</p>
+          <p class="def-lead reveal">A problem statement is a short, plain description of a specific gap or friction that needs fixing.</p>
           <p class="def-sub reveal">It gives everyone the same understanding of what needs solving, and why it matters, before the team spends time and money on a fix.</p>
           <div class="def-cards">
             <div class="fd-card reveal">
@@ -2162,6 +2266,43 @@ div.opb-row { cursor: default; }
       <footer class="slide-footer">
         <div class="foot-left"><img src="assets/hdnb-logo.png" alt="HDNB"><span>PM Bootcamp &middot; Class 3</span></div>
         <span class="pageno">03</span>
+      </footer>
+    </section>
+
+    <!-- 3c: why this matters -->
+    <section class="slide s-content" id="slide-7" data-testid="slide-7">
+      <div class="chrome">
+        <div class="chrome-head">
+          <div>
+            <p class="kicker reveal">Foundations</p>
+            <h1 class="title reveal">Why a PM must be good at finding and choosing problems</h1>
+            <p class="subtitle reveal">Because building the wrong thing is easy, and it is expensive.</p>
+          </div>
+        </div>
+      </div>
+      <div class="body">
+        <div class="fd-grid">
+          <div class="fd-card reveal">
+            <p class="fd-lead">Engineering time is the most expensive thing a PM spends.</p>
+            <p class="fd-sub">Solving the wrong problem wastes it completely.</p>
+          </div>
+          <div class="fd-card reveal">
+            <p class="fd-lead">More requests arrive than any team can build.</p>
+            <p class="fd-sub">Someone has to choose. That someone is the PM.</p>
+          </div>
+          <div class="fd-card reveal">
+            <p class="fd-lead">Everyone else brings solutions.</p>
+            <p class="fd-sub">The PM is the one person responsible for checking the problem first.</p>
+          </div>
+          <div class="fd-card reveal">
+            <p class="fd-lead">A clear problem statement puts the whole team on the same page.</p>
+            <p class="fd-sub">It does this before money is spent.</p>
+          </div>
+        </div>
+      </div>
+      <footer class="slide-footer">
+        <div class="foot-left"><img src="assets/hdnb-logo.png" alt="HDNB"><span>PM Bootcamp &middot; Class 3</span></div>
+        <span class="pageno">04</span>
       </footer>
     </section>
 
@@ -2201,13 +2342,13 @@ div.opb-row { cursor: default; }
           <div class="fex-card reveal">
             <svg class="fex-icon" aria-hidden="true"><use href="#icon-chart"></use></svg>
             <p class="fex-cat">5 &middot; Business cost</p>
-            <p class="fex-text">The number it costs: money, churn, or drop-off.</p>
+            <p class="fex-text">The number it costs: money, <span class="term-wrap"><button class="term" type="button">churn</button><span class="tip up">Churn means customers leaving and not coming back.</span></span>, or drop-off.</p>
           </div>
         </div>
       </div>
       <footer class="slide-footer">
         <div class="foot-left"><img src="assets/hdnb-logo.png" alt="HDNB"><span>PM Bootcamp &middot; Class 3</span></div>
-        <span class="pageno">04</span>
+        <span class="pageno">05</span>
       </footer>
     </section>
 
@@ -2227,17 +2368,17 @@ div.opb-row { cursor: default; }
           <div class="fex-card step">
             <svg class="fex-icon" aria-hidden="true"><use href="#icon-cart"></use></svg>
             <p class="fex-cat">E-commerce &middot; UX</p>
-            <p class="fex-text">First-time shoppers abandon their carts at checkout because the guest checkout button is hidden at the bottom, so they assume an account is required. The store loses buyers it paid to bring in.</p>
+            <p class="fex-text">About 40 percent of first-time shoppers abandon at checkout because the guest checkout button is hidden at the bottom, so they assume an account is required. That is roughly 8,000 orders a month the store already paid to bring in.</p>
           </div>
           <div class="fex-card step">
             <svg class="fex-icon" aria-hidden="true"><use href="#icon-mobile"></use></svg>
             <p class="fex-cat">Event ticketing &middot; Performance</p>
-            <p class="fex-text">Students buying concert tickets on their phones hit app crashes when hundreds refresh at the on-sale minute, so they miss out and the platform loses the sale and the goodwill.</p>
+            <p class="fex-text">When tickets go on sale, tens of thousands of students refresh at once and about 1 in 3 hit an app crash in the first minute, so roughly 1,500 buyers fail to check out and the platform loses the sale and the goodwill.</p>
           </div>
           <div class="fex-card step">
             <svg class="fex-icon" aria-hidden="true"><use href="#icon-file-text"></use></svg>
             <p class="fex-cat">Ride-sharing &middot; Driver support</p>
-            <p class="fex-text">New drivers wait up to 3 days to get approved because staff check every license photo by hand, so many quit before their first trip and the platform stays short on drivers.</p>
+            <p class="fex-text">New drivers wait up to 3 days for approval because staff check every license photo by hand, so about 30 percent quit before their first trip and the platform stays short of drivers at peak hours.</p>
           </div>
           <div class="fex-card step">
             <svg class="fex-icon" aria-hidden="true"><use href="#icon-clock"></use></svg>
@@ -2249,7 +2390,7 @@ div.opb-row { cursor: default; }
       </div>
       <footer class="slide-footer">
         <div class="foot-left"><img src="assets/hdnb-logo.png" alt="HDNB"><span>PM Bootcamp &middot; Class 3</span></div>
-        <span class="pageno">05</span>
+        <span class="pageno">06</span>
       </footer>
     </section>
 
@@ -2334,7 +2475,7 @@ div.opb-row { cursor: default; }
       </div>
       <footer class="slide-footer">
         <div class="foot-left"><img src="assets/hdnb-logo.png" alt="HDNB"><span>PM Bootcamp &middot; Class 3</span></div>
-        <span class="pageno">06</span>
+        <span class="pageno">07</span>
       </footer>
     </section>
 
@@ -2364,9 +2505,9 @@ div.opb-row { cursor: default; }
             <svg class="sl6-card-icon" aria-hidden="true"><use href="#icon-chart"></use></svg>
             <div class="sl6-card-title">Data and numbers</div>
             <ul class="sl6-list">
-              <li>User funnel and drop-off points</li>
-              <li>Analytics: Google Analytics, Firebase</li>
-              <li>Query tools: Metabase, BigQuery</li>
+              <li>Where users drop off between two steps</li>
+              <li>The dashboard your company already has</li>
+              <li>Ask the data team to pull a number for you</li>
             </ul>
           </div>
           <div class="sl6-card reveal">
@@ -2409,7 +2550,7 @@ div.opb-row { cursor: default; }
       </div>
       <footer class="slide-footer">
         <div class="foot-left"><img src="assets/hdnb-logo.png" alt="HDNB"><span>PM Bootcamp &middot; Class 3</span></div>
-        <span class="pageno">07</span>
+        <span class="pageno">08</span>
       </footer>
     </section>
 
@@ -2453,7 +2594,7 @@ div.opb-row { cursor: default; }
       </div>
       <footer class="slide-footer">
         <div class="foot-left"><img src="assets/hdnb-logo.png" alt="HDNB"><span>PM Bootcamp &middot; Class 3</span></div>
-        <span class="pageno">08</span>
+        <span class="pageno">09</span>
       </footer>
     </section>
 
@@ -2486,7 +2627,7 @@ div.opb-row { cursor: default; }
       </div>
       <footer class="slide-footer">
         <div class="foot-left"><img src="assets/hdnb-logo.png" alt="HDNB"><span>PM Bootcamp &middot; Class 3</span></div>
-        <span class="pageno">09</span>
+        <span class="pageno">10</span>
       </footer>
     </section>
 
@@ -2522,45 +2663,17 @@ div.opb-row { cursor: default; }
       </div>
       <footer class="slide-footer">
         <div class="foot-left"><img src="assets/hdnb-logo.png" alt="HDNB"><span>PM Bootcamp &middot; Class 3</span></div>
-        <span class="pageno">10</span>
+        <span class="pageno">11</span>
       </footer>
     </section>
 
-    <!-- 7 -->
-    <section class="slide s-content" id="slide-7" data-testid="slide-7">
-      <div class="chrome">
-        <div class="chrome-head">
-          <div>
-            <p class="kicker reveal">Foundations</p>
-            <h1 class="title reveal">Why a PM must be good at finding and choosing problems</h1>
-            <p class="subtitle reveal">Because building the wrong thing is easy, and it is expensive.</p>
-          </div>
-        </div>
+    <!-- Part 2: finding the real problem divider -->
+<section class="slide s-section" id="slide-part2" data-testid="slide-part2">
+      <div class="content">
+        <p class="act-number ld-act reveal">02</p>
+        <p class="s-kicker reveal">Part 2</p>
+        <h1 class="reveal">Finding the real problem behind a symptom</h1>
       </div>
-      <div class="body">
-        <div class="fd-grid">
-          <div class="fd-card reveal">
-            <p class="fd-lead">Engineering time is the most expensive thing a PM spends.</p>
-            <p class="fd-sub">Solving the wrong problem wastes it completely.</p>
-          </div>
-          <div class="fd-card reveal">
-            <p class="fd-lead">More requests arrive than any team can build.</p>
-            <p class="fd-sub">Someone has to choose. That someone is the PM.</p>
-          </div>
-          <div class="fd-card reveal">
-            <p class="fd-lead">Everyone else brings solutions.</p>
-            <p class="fd-sub">The PM is the one person responsible for checking the problem first.</p>
-          </div>
-          <div class="fd-card reveal">
-            <p class="fd-lead">A clear problem statement puts the whole team on the same page.</p>
-            <p class="fd-sub">It does this before money is spent.</p>
-          </div>
-        </div>
-      </div>
-      <footer class="slide-footer">
-        <div class="foot-left"><img src="assets/hdnb-logo.png" alt="HDNB"><span>PM Bootcamp &middot; Class 3</span></div>
-        <span class="pageno">11</span>
-      </footer>
     </section>
 
     <!-- 8 -->
@@ -2641,7 +2754,7 @@ div.opb-row { cursor: default; }
       </div>
       <footer class="slide-footer">
         <div class="foot-left"><img src="assets/hdnb-logo.png" alt="HDNB"><span>PM Bootcamp &middot; Class 3</span></div>
-        <span class="pageno">12</span>
+        <span class="pageno">13</span>
       </footer>
     </section>
 
@@ -2673,12 +2786,12 @@ div.opb-row { cursor: default; }
           <tr class="reveal"><th>Payment split, <span class="term-wrap"><button class="term" type="button">COD</button><span class="tip up">Cash on delivery. The buyer pays the rider in cash when the order arrives.</span></span> and prepaid</th><td>70% and 30%</td></tr>
           <tr class="reveal"><th>Platform commission</th><td>15%</td></tr>
           <tr class="reveal"><th>Active sellers</th><td>3,000</td></tr>
-          <tr class="reveal"><th>Delivery agents</th><td>1,200</td></tr>
+          <tr class="reveal"><th>Riders</th><td>1,200</td></tr>
         </table>
       </div>
       <footer class="slide-footer">
         <div class="foot-left"><img src="assets/hdnb-logo.png" alt="HDNB"><span>PM Bootcamp &middot; Class 3</span></div>
-        <span class="pageno">13</span>
+        <span class="pageno">14</span>
       </footer>
     </section>
 
@@ -2720,29 +2833,29 @@ div.opb-row { cursor: default; }
                 <div class="cal-ev amb" style="top:4px;height:22px"><div class="cal-ev-t">Daily standup</div></div>
                 <button class="cal-ev is-case" style="top:55px;height:41px" data-meeting="Daily dashboard check" data-symptom="6.8 percent of orders are cancelled by the seller. That is one order in every fifteen." data-target="slide-case-cancel"><div class="cal-ev-t">Dashboard check</div><div class="cal-ev-time">10:00 to 10:45</div></button>
                 <div class="cal-ev amb" style="top:165px;height:55px"><div class="cal-ev-t">Product squad</div><div class="cal-ev-time">12 to 1 PM</div></div>
-                <button class="cal-ev is-case" style="top:330px;height:55px" data-meeting="Leadership sync" data-symptom="The average order value is 450 BDT. Our target is 500 BDT." data-target="slide-case-aov"><div class="cal-ev-t">Leadership sync</div><div class="cal-ev-time">3 to 4 PM</div></button>
+                <button class="cal-ev is-case" style="top:275px;height:41px" data-meeting="Marketing sync" data-symptom="Only 4.2 percent of buyers used the NEWUSER50 discount code. Marketing wants to make the discount bigger." data-target="slide-case-promo"><div class="cal-ev-t">Marketing sync</div><div class="cal-ev-time">2 to 2:45 PM</div></button>
               </div>
               <div class="cal-col">
                 <div class="cal-ev amb" style="top:4px;height:22px"><div class="cal-ev-t">Daily standup</div></div>
-                <button class="cal-ev is-case" style="top:137px;height:41px" data-meeting="Marketing sync" data-symptom="Only 4.2 percent of buyers used the NEWUSER50 discount code. Marketing wants to make the discount bigger." data-target="slide-case-promo"><div class="cal-ev-t">Marketing sync</div><div class="cal-ev-time">11:30 to 12:15</div></button>
-                <div class="cal-ev amb" style="top:275px;height:82px"><div class="cal-ev-t">Scope writing</div><div class="cal-ev-time">2 to 3:30 PM</div></div>
-                <button class="cal-ev is-case" style="top:385px;height:41px" data-meeting="Onboarding proposal" data-symptom="Ops wants to make driver onboarding self-serve. They say it will save 80 percent of the team's work." data-target="slide-case-onboard"><div class="cal-ev-t">Onboarding proposal</div><div class="cal-ev-time">4 to 4:45</div></button>
-              </div>
-              <div class="cal-col">
-                <div class="cal-ev amb" style="top:4px;height:22px"><div class="cal-ev-t">Daily standup</div></div>
-                <button class="cal-ev is-case" style="top:82px;height:41px" data-meeting="Ops sync" data-symptom="Sellers are leaving. They say we pay them too slowly. Payment now takes 5.2 days, up from 3.1 days." data-target="slide-case-settle"><div class="cal-ev-t">Ops sync</div><div class="cal-ev-time">10:30 to 11:15</div></button>
-                <div class="cal-ev amb" style="top:220px;height:55px"><div class="cal-ev-t">Design review</div><div class="cal-ev-time">1 to 2 PM</div></div>
+                <button class="cal-ev is-case" style="top:82px;height:41px" data-meeting="CX sync" data-symptom="In our interviews, buyers ask for live GPS tracking more than any other feature." data-target="slide-case-map"><div class="cal-ev-t">CX sync</div><div class="cal-ev-time">10:30 to 11:15</div></button>
+                <div class="cal-ev amb" style="top:165px;height:82px"><div class="cal-ev-t">Scope writing</div><div class="cal-ev-time">12 to 1:30 PM</div></div>
+                <button class="cal-ev is-case" style="top:330px;height:41px" data-meeting="Ops sync" data-symptom="Sellers are leaving. They say we pay them too slowly. Payment now takes 5.2 days, up from 3.1 days." data-target="slide-case-settle"><div class="cal-ev-t">Ops sync</div><div class="cal-ev-time">3 to 3:45 PM</div></button>
               </div>
               <div class="cal-col">
                 <div class="cal-ev amb" style="top:4px;height:22px"><div class="cal-ev-t">Daily standup</div></div>
                 <div class="cal-ev amb" style="top:110px;height:41px"><div class="cal-ev-t">BI review</div><div class="cal-ev-time">11 to 11:45</div></div>
-                <button class="cal-ev is-case" style="top:192px;height:41px" data-meeting="CX sync" data-symptom="In our interviews, buyers ask for live GPS tracking more than any other feature." data-target="slide-case-map"><div class="cal-ev-t">CX sync</div><div class="cal-ev-time">12:30 to 1:15</div></button>
+                <button class="cal-ev is-case" style="top:220px;height:41px" data-meeting="Onboarding proposal" data-symptom="Ops wants to make rider onboarding self-serve. They say it will save 80 percent of the team's work." data-target="slide-case-onboard"><div class="cal-ev-t">Onboarding proposal</div><div class="cal-ev-time">1 to 1:45 PM</div></button>
+                <div class="cal-ev amb" style="top:330px;height:55px"><div class="cal-ev-t">Design review</div><div class="cal-ev-time">3 to 4 PM</div></div>
+              </div>
+              <div class="cal-col">
+                <div class="cal-ev amb" style="top:4px;height:22px"><div class="cal-ev-t">Daily standup</div></div>
+                <button class="cal-ev is-case" style="top:110px;height:55px" data-meeting="Leadership sync" data-symptom="The average order value is 450 BDT. Our target is 500 BDT." data-target="slide-case-aov"><div class="cal-ev-t">Leadership sync</div><div class="cal-ev-time">11 to 12 PM</div></button>
                 <div class="cal-ev amb" style="top:385px;height:55px"><div class="cal-ev-t">Roadmap review</div><div class="cal-ev-time">4 to 5 PM</div></div>
               </div>
               <div class="cal-col">
                 <div class="cal-ev amb" style="top:4px;height:22px"><div class="cal-ev-t">Daily standup</div></div>
-                <button class="cal-ev is-case" style="top:110px;height:55px" data-meeting="Partnerships review" data-symptom="A new corporate deal promises 24,000 extra orders every month." data-target="slide-case-deal"><div class="cal-ev-t">Partnerships review</div><div class="cal-ev-time">11 to 12 PM</div></button>
-                <div class="cal-ev amb" style="top:330px;height:82px"><div class="cal-ev-t">GTM plan</div><div class="cal-ev-time">3 to 4:30 PM</div></div>
+                <div class="cal-ev amb" style="top:55px;height:82px"><div class="cal-ev-t">GTM plan</div><div class="cal-ev-time">10 to 11:30</div></div>
+                <button class="cal-ev is-case" style="top:165px;height:55px" data-meeting="Partnerships review" data-symptom="A new corporate deal promises 24,000 extra orders every month." data-target="slide-case-deal"><div class="cal-ev-t">Partnerships review</div><div class="cal-ev-time">12 to 1 PM</div></button>
               </div>
             </div>
           </div>
@@ -2758,7 +2871,7 @@ div.opb-row { cursor: default; }
       </div>
       <footer class="slide-footer">
         <div class="foot-left"><img src="assets/hdnb-logo.png" alt="HDNB"><span>PM Bootcamp &middot; Class 3</span></div>
-        <span class="pageno">14</span>
+        <span class="pageno">15</span>
       </footer>
     </section>
 
@@ -2769,7 +2882,7 @@ div.opb-row { cursor: default; }
           <div>
             <p class="case-label reveal">Case &middot; Seller cancellations</p>
             <p class="kicker reveal">Symptom</p>
-            <h1 class="title reveal">One order in fifteen gets cancelled</h1>
+            <h1 class="title reveal">Sellers cancelled 6.8 percent of orders in June</h1>
           </div>
           <button class="cal-back" data-goto="slide-calendar" data-testid="back-to-calendar-1"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="4.5" width="18" height="16" rx="2" stroke="currentColor" stroke-width="2"/><path d="M3 9.5h18M8 3v3M16 3v3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Calendar</button>
         </div>
@@ -2777,13 +2890,13 @@ div.opb-row { cursor: default; }
       <div class="body">
         <div class="cs-stat">
           <p class="cs-big reveal">6.8%</p>
-          <p class="cs-lead reveal">In June, sellers cancelled 3,400 orders. That is one in every fifteen orders.</p>
-          <p class="cs-sub reveal">That is about 229,500 BDT of lost commission in one month. The dashboard shows us this number, but it does not tell us why it happens.</p>
+          <p class="cs-lead reveal">In June, sellers cancelled 3,400 of the 50,000 orders placed. That is about one order in every fifteen.</p>
+          <p class="cs-sub reveal">That is about 229,500 BDT of lost commission in one month. It also costs us repeat business: buyers who hit a cancellation come back within 30 days only 41 percent of the time, against 72 percent after a clean order. The dashboard shows us these numbers, but it does not tell us why it happens.</p>
         </div>
       </div>
       <footer class="slide-footer">
         <div class="foot-left"><img src="assets/hdnb-logo.png" alt="HDNB"><span>PM Bootcamp &middot; Class 3</span></div>
-        <span class="pageno">15</span>
+        <span class="pageno">16</span>
       </footer>
     </section>
 
@@ -2813,11 +2926,17 @@ div.opb-row { cursor: default; }
             </div>
           </div>
           <p class="ns-rule annot">If we only fix the buyer app, the cancellations will come back, because the listing is still wrong.</p>
+          <div class="s-links reveal">
+            <a class="s-link" target="_blank" rel="noopener" href="../seller/index.html?screen=products" data-testid="sandbox-link-caseA-seller">
+              Open the seller stock screen
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+          </div>
         </div>
       </div>
       <footer class="slide-footer">
         <div class="foot-left"><img src="assets/hdnb-logo.png" alt="HDNB"><span>PM Bootcamp &middot; Class 3</span></div>
-        <span class="pageno">16</span>
+        <span class="pageno">17</span>
       </footer>
     </section>
 
@@ -2828,7 +2947,7 @@ div.opb-row { cursor: default; }
           <div>
             <p class="case-label reveal">Case &middot; Seller cancellations</p>
             <p class="kicker reveal">Diagnosis</p>
-            <h1 class="title reveal">Sellers with big catalogs cancel 12 times more often</h1>
+            <h1 class="title reveal">Sellers with big catalogs cancel almost 12 times as often</h1>
           </div>
           <button class="cal-back" data-goto="slide-calendar" data-testid="back-to-calendar-3"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="4.5" width="18" height="16" rx="2" stroke="currentColor" stroke-width="2"/><path d="M3 9.5h18M8 3v3M16 3v3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Calendar</button>
         </div>
@@ -2844,7 +2963,7 @@ div.opb-row { cursor: default; }
       </div>
       <footer class="slide-footer">
         <div class="foot-left"><img src="assets/hdnb-logo.png" alt="HDNB"><span>PM Bootcamp &middot; Class 3</span></div>
-        <span class="pageno">17</span>
+        <span class="pageno">18</span>
       </footer>
     </section>
 
@@ -2856,13 +2975,14 @@ div.opb-row { cursor: default; }
             <p class="case-label reveal">Case &middot; Seller cancellations</p>
             <p class="kicker reveal">Diagnosis</p>
             <h1 class="title reveal">Keep asking why until you reach the cause</h1>
+            <p class="subtitle reveal">Most people call this 5 Whys. Five is not a rule. You stop when the answer moves from a person's mistake to a system's design.</p>
           </div>
           <button class="cal-back" data-goto="slide-calendar" data-testid="back-to-calendar-4"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="4.5" width="18" height="16" rx="2" stroke="currentColor" stroke-width="2"/><path d="M3 9.5h18M8 3v3M16 3v3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Calendar</button>
         </div>
       </div>
       <div class="body">
         <div class="ns-wrap">
-          <div class="tech-row reveal"><span class="tech-tag"><span class="tt-lab">Technique</span>5 Whys</span></div>
+          <div class="tech-row reveal"><span class="tech-tag"><span class="tt-lab">Technique</span>The why chain</span></div>
           <div class="why5">
             <div class="why5-row reveal"><span class="why5-lab">Symptom</span><p class="why5-t">Sellers cancel 6.8 percent of orders.</p></div>
             <div class="why5-row reveal"><span class="why5-lab">Why?</span><p class="why5-t">Buyers keep ordering items that are out of stock.</p></div>
@@ -2874,7 +2994,7 @@ div.opb-row { cursor: default; }
       </div>
       <footer class="slide-footer">
         <div class="foot-left"><img src="assets/hdnb-logo.png" alt="HDNB"><span>PM Bootcamp &middot; Class 3</span></div>
-        <span class="pageno">18</span>
+        <span class="pageno">19</span>
       </footer>
     </section>
 
@@ -2910,7 +3030,7 @@ div.opb-row { cursor: default; }
       </div>
       <footer class="slide-footer">
         <div class="foot-left"><img src="assets/hdnb-logo.png" alt="HDNB"><span>PM Bootcamp &middot; Class 3</span></div>
-        <span class="pageno">19</span>
+        <span class="pageno">20</span>
       </footer>
     </section>
 
@@ -2929,13 +3049,13 @@ div.opb-row { cursor: default; }
       <div class="body">
         <div class="cs-stat">
           <p class="cs-big reveal">4.2%</p>
-          <p class="cs-lead reveal">In June, only 1,260 of 30,000 first-order buyers used the NEWUSER50 discount code. That is 4.2 percent.</p>
+          <p class="cs-lead reveal">In June, 30,000 checkouts were eligible for the NEWUSER50 first-order code. Only 1,260 of them used it. That is 4.2 percent.</p>
           <p class="cs-sub reveal">The discount is 50 BDT. Marketing says it is too small and wants to make it bigger.</p>
         </div>
       </div>
       <footer class="slide-footer">
         <div class="foot-left"><img src="assets/hdnb-logo.png" alt="HDNB"><span>PM Bootcamp &middot; Class 3</span></div>
-        <span class="pageno">20</span>
+        <span class="pageno">21</span>
       </footer>
     </section>
 
@@ -2947,6 +3067,7 @@ div.opb-row { cursor: default; }
             <p class="case-label reveal">Case &middot; Promo code</p>
             <p class="kicker reveal">Diagnosis</p>
             <h1 class="title reveal">91 percent of buyers never open the promo field</h1>
+            <p class="subtitle reveal">A funnel means counting how many people reach each step, then finding the step with the biggest drop.</p>
           </div>
           <button class="cal-back" data-goto="slide-calendar" data-testid="back-to-calendar-promo-2"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="4.5" width="18" height="16" rx="2" stroke="currentColor" stroke-width="2"/><path d="M3 9.5h18M8 3v3M16 3v3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Calendar</button>
         </div>
@@ -2959,11 +3080,17 @@ div.opb-row { cursor: default; }
           <div class="seg-row reveal"><span class="seg-name">Typed a code</span><div class="seg-track"><div class="seg-fill" style="width:6%"></div></div><span class="seg-val">1,890 (6%)</span></div>
           <div class="seg-row reveal"><span class="seg-name">Got the discount</span><div class="seg-track"><div class="seg-fill lo" style="width:4%"></div></div><span class="seg-val">1,260 (4%)</span></div>
           <p class="seg-note reveal">91 percent of buyers never even open the promo field, so most buyers never reach the step where the discount amount matters. The real problem is that buyers cannot find where to type the code.</p>
+          <div class="s-links reveal">
+            <a class="s-link" target="_blank" rel="noopener" href="../buyer/index.html?screen=checkout" data-testid="sandbox-link-caseP-checkout">
+              Open the checkout
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+          </div>
         </div>
       </div>
       <footer class="slide-footer">
         <div class="foot-left"><img src="assets/hdnb-logo.png" alt="HDNB"><span>PM Bootcamp &middot; Class 3</span></div>
-        <span class="pageno">21</span>
+        <span class="pageno">22</span>
       </footer>
     </section>
 
@@ -2988,7 +3115,7 @@ div.opb-row { cursor: default; }
             <div class="cv-arrow reveal"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
             <div class="cv-node hit reveal"><p class="cv-k">Fix</p><p class="cv-t">Apply the discount automatically for buyers who qualify. Then there is no code to type.</p></div>
           </div>
-          <p class="cv-decision reveal">Raising the discount would not help, because most buyers never reach that step. The company spent 1,200,000 BDT on this discount for 1,260 uses. That is 952 BDT for each code, more than double the 450 BDT order it discounts.</p>
+          <p class="cv-decision reveal">Raising the discount would not help, because most buyers never reach that step. The company spent 1,200,000 BDT running this campaign and got 1,260 redemptions. That is 952 BDT of campaign money for every code used, more than double the 450 BDT order the code is meant to discount.</p>
           <div class="s-links reveal">
             <a class="s-link" target="_blank" rel="noopener" href="../cases/case-p1.html" data-testid="sandbox-link-caseP-case">
               Read the full case
@@ -2999,7 +3126,7 @@ div.opb-row { cursor: default; }
       </div>
       <footer class="slide-footer">
         <div class="foot-left"><img src="assets/hdnb-logo.png" alt="HDNB"><span>PM Bootcamp &middot; Class 3</span></div>
-        <span class="pageno">22</span>
+        <span class="pageno">23</span>
       </footer>
     </section>
 
@@ -3024,7 +3151,7 @@ div.opb-row { cursor: default; }
       </div>
       <footer class="slide-footer">
         <div class="foot-left"><img src="assets/hdnb-logo.png" alt="HDNB"><span>PM Bootcamp &middot; Class 3</span></div>
-        <span class="pageno">23</span>
+        <span class="pageno">24</span>
       </footer>
     </section>
 
@@ -3054,11 +3181,17 @@ div.opb-row { cursor: default; }
             </div>
           </div>
           <p class="ns-rule annot">If we build the map, we spend months and still may not answer the real question, which is when the order will arrive.</p>
+          <div class="s-links reveal">
+            <a class="s-link" target="_blank" rel="noopener" href="../buyer/index.html?screen=orders" data-testid="sandbox-link-map-orders">
+              Open order tracking
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+          </div>
         </div>
       </div>
       <footer class="slide-footer">
         <div class="foot-left"><img src="assets/hdnb-logo.png" alt="HDNB"><span>PM Bootcamp &middot; Class 3</span></div>
-        <span class="pageno">24</span>
+        <span class="pageno">25</span>
       </footer>
     </section>
 
@@ -3079,7 +3212,7 @@ div.opb-row { cursor: default; }
           <div class="panel reveal">
             <p class="p-tag">The map</p>
             <h3>Live GPS map</h3>
-            <p class="ws-quote">It takes about 30 engineer-weeks to build.</p>
+            <p class="ws-quote">It takes about 30 engineer-weeks to build. That means one engineer working for 30 weeks, or five engineers for six.</p>
             <p class="ws-why">It needs new systems. It keeps costing money to run.</p>
           </div>
           <div class="la-conn reveal" aria-hidden="true">
@@ -3101,7 +3234,7 @@ div.opb-row { cursor: default; }
       </div>
       <footer class="slide-footer">
         <div class="foot-left"><img src="assets/hdnb-logo.png" alt="HDNB"><span>PM Bootcamp &middot; Class 3</span></div>
-        <span class="pageno">25</span>
+        <span class="pageno">26</span>
       </footer>
     </section>
 
@@ -3126,7 +3259,7 @@ div.opb-row { cursor: default; }
       </div>
       <footer class="slide-footer">
         <div class="foot-left"><img src="assets/hdnb-logo.png" alt="HDNB"><span>PM Bootcamp &middot; Class 3</span></div>
-        <span class="pageno">26</span>
+        <span class="pageno">27</span>
       </footer>
     </section>
 
@@ -3152,11 +3285,17 @@ div.opb-row { cursor: default; }
             <li class="chg-clue reveal"><b>Unchanged:</b> 90 percent of the payments are simple, routine matches. Only 10 percent are tricky ones that need a person.</li>
           </ul>
           <p class="cv-decision reveal">A process built for 1,100 sellers now runs for 3,000 sellers with the same 4 people. That gap is why payments are slow.</p>
+          <div class="s-links reveal">
+            <a class="s-link" target="_blank" rel="noopener" href="../ops/index.html?screen=payouts" data-testid="sandbox-link-settle-ops">
+              Open payout reconciliation
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+          </div>
         </div>
       </div>
       <footer class="slide-footer">
         <div class="foot-left"><img src="assets/hdnb-logo.png" alt="HDNB"><span>PM Bootcamp &middot; Class 3</span></div>
-        <span class="pageno">27</span>
+        <span class="pageno">28</span>
       </footer>
     </section>
 
@@ -3181,7 +3320,7 @@ div.opb-row { cursor: default; }
             <div class="cv-arrow reveal"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
             <div class="cv-node hit reveal"><p class="cv-k">Fix</p><p class="cv-t">Let the computer handle the 90 percent of payments that are routine. Send the 10 percent tricky ones to a person.</p></div>
           </div>
-          <p class="cv-decision reveal">Slow payment is losing about 1,140,000 BDT of sales a month as sellers leave. Sellers paid after 4 days leave at 11.0 percent a month. Sellers paid quickly leave at only 3.0 percent a month. Hiring more people will not fix this, because most of the work is routine and a computer can do it.</p>
+          <p class="cv-decision reveal">Slow payment is losing about 1.1 million BDT of sales a month. 1,890 of our 3,000 sellers now wait more than 4 days. They leave at 11.0 percent a month against 3.0 percent for sellers paid quickly, so we lose about 152 sellers, and an average seller brings 7,500 BDT of sales a month. Hiring more people will not fix this, because most of the work is routine.</p>
           <div class="s-links reveal">
             <a class="s-link" target="_blank" rel="noopener" href="../cases/case-p5.html" data-testid="sandbox-link-caseSettle-case">
               Read the full case
@@ -3192,16 +3331,16 @@ div.opb-row { cursor: default; }
       </div>
       <footer class="slide-footer">
         <div class="foot-left"><img src="assets/hdnb-logo.png" alt="HDNB"><span>PM Bootcamp &middot; Class 3</span></div>
-        <span class="pageno">28</span>
+        <span class="pageno">29</span>
       </footer>
     </section>
 
-    <!-- Case: Driver onboarding (symptom) -->
+    <!-- Case: Rider onboarding (symptom) -->
 <section class="slide s-content" id="slide-case-onboard" data-testid="slide-case-onboard">
       <div class="chrome">
         <div class="chrome-head">
           <div>
-            <p class="case-label reveal">Case &middot; Driver onboarding</p>
+            <p class="case-label reveal">Case &middot; Rider onboarding</p>
             <p class="kicker reveal">Symptom</p>
             <h1 class="title reveal">Ops says self-serve onboarding will save 80 percent</h1>
           </div>
@@ -3211,22 +3350,22 @@ div.opb-row { cursor: default; }
       <div class="body">
         <div class="cs-stat">
           <p class="cs-big reveal">80%</p>
-          <p class="cs-lead reveal">New drivers are onboarded by hand at a field office, by a team of 6 people. Ops wants to make it self-serve.</p>
-          <p class="cs-sub reveal">Ops says self-serve will save 80 percent of the team's work. Next year we need about 700 new drivers a month, up from 450 today.</p>
+          <p class="cs-lead reveal">New riders are onboarded by hand at a field office, by a team of 6 people. Ops wants to make it self-serve.</p>
+          <p class="cs-sub reveal">Ops says self-serve will save 80 percent of the team's work. Next year we need about 700 new riders a month, up from 450 today.</p>
         </div>
       </div>
       <footer class="slide-footer">
         <div class="foot-left"><img src="assets/hdnb-logo.png" alt="HDNB"><span>PM Bootcamp &middot; Class 3</span></div>
-        <span class="pageno">29</span>
+        <span class="pageno">30</span>
       </footer>
     </section>
 
-    <!-- Case: Driver onboarding (diagnosis) -->
+    <!-- Case: Rider onboarding (diagnosis) -->
 <section class="slide s-content" id="slide-case-onboard-d1" data-testid="slide-case-onboard-d1">
       <div class="chrome">
         <div class="chrome-head">
           <div>
-            <p class="case-label reveal">Case &middot; Driver onboarding</p>
+            <p class="case-label reveal">Case &middot; Rider onboarding</p>
             <p class="kicker reveal">Diagnosis</p>
             <h1 class="title reveal">Checking the license photo still needs a person</h1>
           </div>
@@ -3238,22 +3377,28 @@ div.opb-row { cursor: default; }
           <div class="tech-row reveal"><span class="tech-tag"><span class="tt-lab">Technique</span>Check the claim</span></div>
           <div class="seg-row reveal"><span class="seg-name">Data entry</span><div class="seg-track"><div class="seg-fill" style="width:62%"></div></div><span class="seg-val">62%</span></div>
           <div class="seg-row reveal"><span class="seg-name">Checking license photos</span><div class="seg-track"><div class="seg-fill lo" style="width:24%"></div></div><span class="seg-val">24%</span></div>
-          <div class="seg-row reveal"><span class="seg-name">Training new drivers</span><div class="seg-track"><div class="seg-fill" style="width:14%"></div></div><span class="seg-val">14%</span></div>
+          <div class="seg-row reveal"><span class="seg-name">Training new riders</span><div class="seg-track"><div class="seg-fill" style="width:14%"></div></div><span class="seg-val">14%</span></div>
           <p class="seg-note reveal">Self-serve sign-up removes most of the data entry, and in-app lessons remove most of the training. But a person must still check each license photo. So the real saving is about 70 percent. The claim of 80 percent counts the photo checks, which a person must still do.</p>
+          <div class="s-links reveal">
+            <a class="s-link" target="_blank" rel="noopener" href="../rider/index.html?screen=onboarding" data-testid="sandbox-link-onboard-rider">
+              Open rider onboarding
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+          </div>
         </div>
       </div>
       <footer class="slide-footer">
         <div class="foot-left"><img src="assets/hdnb-logo.png" alt="HDNB"><span>PM Bootcamp &middot; Class 3</span></div>
-        <span class="pageno">30</span>
+        <span class="pageno">31</span>
       </footer>
     </section>
 
-    <!-- Case: Driver onboarding (verdict) -->
+    <!-- Case: Rider onboarding (verdict) -->
 <section class="slide s-content" id="slide-case-onboard-v" data-testid="slide-case-onboard-v">
       <div class="chrome">
         <div class="chrome-head">
           <div>
-            <p class="case-label reveal">Case &middot; Driver onboarding</p>
+            <p class="case-label reveal">Case &middot; Rider onboarding</p>
             <p class="kicker reveal">Verdict</p>
             <h1 class="title reveal">Keep a person to check the photos</h1>
           </div>
@@ -3267,9 +3412,9 @@ div.opb-row { cursor: default; }
             <div class="cv-arrow reveal"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
             <div class="cv-node reveal"><p class="cv-k">Reality</p><p class="cv-t">A person must still check each license photo, so the real saving is about 70 percent.</p></div>
             <div class="cv-arrow reveal"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-            <div class="cv-node hit reveal"><p class="cv-k">Fix</p><p class="cv-t">Let drivers sign up and learn in the app, but keep a person to check the photo.</p></div>
+            <div class="cv-node hit reveal"><p class="cv-k">Fix</p><p class="cv-t">Let riders sign up and learn in the app, but keep a person to check the photo.</p></div>
           </div>
-          <p class="cv-decision reveal">The real saving is about 70 percent, which frees about 4 of the 6 people. Keep the human check, because a wrong check can let an unsafe driver onto the road. Onboarding costs about 733 BDT for each new driver today.</p>
+          <p class="cv-decision reveal">The real saving is about 70 percent, which frees about 4 of the 6 people. Keep the human check, because a wrong check can let an unsafe rider onto the road. Onboarding costs about 733 BDT for each new rider today: six staff at 35,000 BDT each, plus 120,000 BDT of office cost, divided by 450 riders a month.</p>
           <div class="s-links reveal">
             <a class="s-link" target="_blank" rel="noopener" href="../cases/case-p4.html" data-testid="sandbox-link-caseOnboard-case">
               Read the full case
@@ -3280,7 +3425,7 @@ div.opb-row { cursor: default; }
       </div>
       <footer class="slide-footer">
         <div class="foot-left"><img src="assets/hdnb-logo.png" alt="HDNB"><span>PM Bootcamp &middot; Class 3</span></div>
-        <span class="pageno">31</span>
+        <span class="pageno">32</span>
       </footer>
     </section>
 
@@ -3291,7 +3436,7 @@ div.opb-row { cursor: default; }
           <div>
             <p class="case-label reveal">Case &middot; Order value below target</p>
             <p class="kicker reveal">Symptom</p>
-            <h1 class="title reveal">The average order is below our target</h1>
+            <h1 class="title reveal">The average order is 450 BDT against a 500 BDT target</h1>
           </div>
           <button class="cal-back" data-goto="slide-calendar" data-testid="back-to-calendar-6"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="4.5" width="18" height="16" rx="2" stroke="currentColor" stroke-width="2"/><path d="M3 9.5h18M8 3v3M16 3v3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Calendar</button>
         </div>
@@ -3305,7 +3450,7 @@ div.opb-row { cursor: default; }
       </div>
       <footer class="slide-footer">
         <div class="foot-left"><img src="assets/hdnb-logo.png" alt="HDNB"><span>PM Bootcamp &middot; Class 3</span></div>
-        <span class="pageno">32</span>
+        <span class="pageno">33</span>
       </footer>
     </section>
 
@@ -3317,6 +3462,7 @@ div.opb-row { cursor: default; }
             <p class="case-label reveal">Case &middot; Order value below target</p>
             <p class="kicker reveal">Diagnosis</p>
             <h1 class="title reveal">First we list where the problem could come from</h1>
+            <p class="subtitle reveal">A fishbone means listing every group that could be causing a problem before you go looking. It is named after the shape of the diagram. Here we take four groups.</p>
           </div>
           <button class="cal-back" data-goto="slide-calendar" data-testid="back-to-calendar-7"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="4.5" width="18" height="16" rx="2" stroke="currentColor" stroke-width="2"/><path d="M3 9.5h18M8 3v3M16 3v3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Calendar</button>
         </div>
@@ -3346,7 +3492,7 @@ div.opb-row { cursor: default; }
       </div>
       <footer class="slide-footer">
         <div class="foot-left"><img src="assets/hdnb-logo.png" alt="HDNB"><span>PM Bootcamp &middot; Class 3</span></div>
-        <span class="pageno">33</span>
+        <span class="pageno">34</span>
       </footer>
     </section>
 
@@ -3364,16 +3510,16 @@ div.opb-row { cursor: default; }
       </div>
       <div class="body">
         <div class="seg-wrap">
-          <div class="tech-row reveal"><span class="tech-tag"><span class="tt-lab">Technique</span>Look at the numbers</span></div>
+          <div class="tech-row reveal"><span class="tech-tag"><span class="tt-lab">Technique</span>Segmentation</span></div>
           <div class="seg-row reveal"><span class="seg-name">Under 400 BDT</span><div class="seg-track"><div class="seg-fill lo" style="width:79%"></div></div><span class="seg-val">15,000</span></div>
           <div class="seg-row reveal"><span class="seg-name">400 to 499 BDT</span><div class="seg-track"><div class="seg-fill lo" style="width:84%"></div></div><span class="seg-val">16,000</span></div>
           <div class="seg-row reveal"><span class="seg-name">500 BDT and above</span><div class="seg-track"><div class="seg-fill" style="width:100%"></div></div><span class="seg-val">19,000</span></div>
-          <p class="seg-note reveal">About 19,000 orders a month, about 38 percent, already cross 500 BDT on their own. So a large part of our orders is already above the target.</p>
+          <p class="seg-note reveal">About 19,000 orders a month, about 38 percent, already cross 500 BDT on their own. So a large part of our orders is already above the target, and the average is held down by the other 62 percent. Three ideas are on the table to close the gap: add-ons at checkout, a "users also bought" list, and free delivery above 500 BDT. We price all three before we pick one.</p>
         </div>
       </div>
       <footer class="slide-footer">
         <div class="foot-left"><img src="assets/hdnb-logo.png" alt="HDNB"><span>PM Bootcamp &middot; Class 3</span></div>
-        <span class="pageno">34</span>
+        <span class="pageno">35</span>
       </footer>
     </section>
 
@@ -3384,18 +3530,17 @@ div.opb-row { cursor: default; }
           <div>
             <p class="case-label reveal">Case &middot; Order value below target</p>
             <p class="kicker reveal">Verdict</p>
-            <h1 class="title reveal">Free delivery for orders above 500 BDT loses money</h1>
+            <h1 class="title reveal">Free delivery raises the average and loses 1,470,000 BDT a month</h1>
           </div>
           <button class="cal-back" data-goto="slide-calendar" data-testid="back-to-calendar-9"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="4.5" width="18" height="16" rx="2" stroke="currentColor" stroke-width="2"/><path d="M3 9.5h18M8 3v3M16 3v3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Calendar</button>
         </div>
       </div>
       <div class="body">
         <div class="cv-wrap">
-          <div class="cv-flow">
-            <div class="cv-node reveal"><p class="cv-k">Money given away</p><p class="cv-t">1,140,000 BDT a month. Free delivery goes to the 19,000 orders that already cross 500 BDT, at 60 BDT each.</p></div>
-            <div class="cv-node reveal"><p class="cv-k">Extra money earned</p><p class="cv-t">About 27,000 BDT a month. This comes from the buyers who newly cross 500 BDT to get the free delivery.</p></div>
-          </div>
-          <p class="cv-decision reveal">Free delivery would push the average order value up, but the company loses money, because most of the free delivery goes to orders that were already above 500 BDT. Reject this idea. Judge a solution by the money you keep on each order, not only by the average order value.</p>
+          <div class="seg-row reveal"><span class="seg-name">Free delivery to the 19,000 orders already above 500 BDT. 1,140,000 BDT a month.</span><div class="seg-track"><div class="seg-fill loss" style="width:100%"></div></div><span class="seg-val">Lost</span></div>
+          <div class="seg-row reveal"><span class="seg-name">Free delivery to the 6,000 orders that newly cross 500 BDT. 360,000 BDT a month.</span><div class="seg-track"><div class="seg-fill loss" style="width:32%"></div></div><span class="seg-val">Lost</span></div>
+          <div class="seg-row reveal"><span class="seg-name">Extra commission from those same 6,000 orders. 27,000 BDT a month.</span><div class="seg-track"><div class="seg-fill gain" style="width:3%"></div></div><span class="seg-val">Gained</span></div>
+          <p class="cv-decision reveal">Option C pushes the average up and loses about 1,470,000 BDT a month, because most of the free delivery goes to orders that were already above 500 BDT. Reject C. Take the add-ons now and the recommendations next. Judge an idea by the money you keep on each order, not by the average alone.</p>
           <div class="s-links reveal">
             <a class="s-link" target="_blank" rel="noopener" href="../cases/case-p2.html" data-testid="sandbox-link-aov-case">
               Read the full case
@@ -3406,7 +3551,7 @@ div.opb-row { cursor: default; }
       </div>
       <footer class="slide-footer">
         <div class="foot-left"><img src="assets/hdnb-logo.png" alt="HDNB"><span>PM Bootcamp &middot; Class 3</span></div>
-        <span class="pageno">35</span>
+        <span class="pageno">36</span>
       </footer>
     </section>
 
@@ -3431,7 +3576,7 @@ div.opb-row { cursor: default; }
       </div>
       <footer class="slide-footer">
         <div class="foot-left"><img src="assets/hdnb-logo.png" alt="HDNB"><span>PM Bootcamp &middot; Class 3</span></div>
-        <span class="pageno">36</span>
+        <span class="pageno">37</span>
       </footer>
     </section>
 
@@ -3452,12 +3597,18 @@ div.opb-row { cursor: default; }
           <div class="tech-row reveal"><span class="tech-tag"><span class="tt-lab">Technique</span>Check the claim</span></div>
           <div class="seg-row reveal"><span class="seg-name">Promised by marketing</span><div class="seg-track"><div class="seg-fill" style="width:100%"></div></div><span class="seg-val">24,000</span></div>
           <div class="seg-row reveal"><span class="seg-name">Really new orders</span><div class="seg-track"><div class="seg-fill lo" style="width:22%"></div></div><span class="seg-val">5,175</span></div>
-          <p class="seg-note reveal">31 percent of the 25,000 employees, about 7,750 people, already order on Nitto Bazar. They already place about 9,200 orders a month. The promised 24,000 counts orders that were already happening. So the real number of new orders is only about 5,175 a month.</p>
+          <p class="seg-note reveal">31 percent of the 25,000 employees, about 7,750 people, already order on Nitto Bazar, and they already place about 9,200 orders a month. That leaves 17,250 employees who have never ordered from us. Marketing's own model says 20 percent of them will start, at 1.5 orders a month each. So 3,450 new buyers place about 5,175 genuinely new orders, not 24,000.</p>
+          <div class="s-links reveal">
+            <a class="s-link" target="_blank" rel="noopener" href="../docs/proposal-corporate-partnership.html" data-testid="sandbox-link-deal-doc">
+              Read the partnership proposal
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+          </div>
         </div>
       </div>
       <footer class="slide-footer">
         <div class="foot-left"><img src="assets/hdnb-logo.png" alt="HDNB"><span>PM Bootcamp &middot; Class 3</span></div>
-        <span class="pageno">37</span>
+        <span class="pageno">38</span>
       </footer>
     </section>
 
@@ -3489,7 +3640,7 @@ div.opb-row { cursor: default; }
       </div>
       <footer class="slide-footer">
         <div class="foot-left"><img src="assets/hdnb-logo.png" alt="HDNB"><span>PM Bootcamp &middot; Class 3</span></div>
-        <span class="pageno">38</span>
+        <span class="pageno">39</span>
       </footer>
     </section>
 
@@ -3506,38 +3657,38 @@ div.opb-row { cursor: default; }
       </div>
       <div class="body">
         <div class="fd-grid">
-          <div class="fd-card reveal"><p class="fd-lead">Symptom vs cause</p><p class="fd-sub">Seller cancellations</p></div>
-          <div class="fd-card reveal"><p class="fd-lead">Segmentation</p><p class="fd-sub">Seller cancellations</p></div>
-          <div class="fd-card reveal"><p class="fd-lead">5 Whys</p><p class="fd-sub">Seller cancellations</p></div>
-          <div class="fd-card reveal"><p class="fd-lead">Quantitative funnel</p><p class="fd-sub">Promo code</p></div>
-          <div class="fd-card reveal"><p class="fd-lead">Talking to users</p><p class="fd-sub">Live map request</p></div>
-          <div class="fd-card reveal"><p class="fd-lead">Change analysis</p><p class="fd-sub">Slow seller payouts</p></div>
-          <div class="fd-card reveal"><p class="fd-lead">Fishbone</p><p class="fd-sub">Order value below target</p></div>
-          <div class="fd-card reveal"><p class="fd-lead">Check the claim</p><p class="fd-sub">Corporate deal</p></div>
+          <div class="fd-card reveal" tabindex="0"><p class="fd-lead">Symptom vs cause</p><p class="fd-sub">Seller cancellations</p><div class="tip" data-testid="recap-tip-symptom-vs-cause"><strong>The problem you see is not always the one to fix.</strong> Buyers blamed us for cancellations, but the real cause was sellers sitting on stock they never updated.</div></div>
+          <div class="fd-card reveal" tabindex="0"><p class="fd-lead">Segmentation</p><p class="fd-sub">Seller cancellations, order value</p><div class="tip" data-testid="recap-tip-segmentation"><strong>Break one number into groups to see where it really comes from.</strong> The 6.8% cancel rate was big sellers at 14% and small sellers at barely 1%. The average hid both.</div></div>
+          <div class="fd-card reveal" tabindex="0"><p class="fd-lead">The why chain</p><p class="fd-sub">Seller cancellations</p><div class="tip" data-testid="recap-tip-5-whys"><strong>Keep asking why until you reach the root cause.</strong> Orders hit out-of-stock items, why, listings were never updated, why, big sellers can only update one item at a time, why, the portal was built for small shops. Now you know what to build.</div></div>
+          <div class="fd-card reveal" tabindex="0"><p class="fd-lead">Quantitative funnel</p><p class="fd-sub">Promo code</p><div class="tip" data-testid="recap-tip-quantitative-funnel"><strong>Count how many people reach each step, then find the biggest drop.</strong> Almost everyone left at the first step, opening the promo field, so that is where the fix belongs, not the discount.</div></div>
+          <div class="fd-card reveal" tabindex="0"><p class="fd-lead">Talking to users</p><p class="fd-sub">Live map request</p><div class="tip" data-testid="recap-tip-talking-to-users"><strong>Ask what people need, not just what they ask for.</strong> Buyers wanted a live map, but underneath they only wanted to know when to be home. A time window solved it.</div></div>
+          <div class="fd-card reveal" tabindex="0"><p class="fd-lead">Change analysis</p><p class="fd-sub">Slow seller payouts</p><div class="tip" data-testid="recap-tip-change-analysis"><strong>When a number moves, ask what changed around it.</strong> Payouts slowed as sellers grew from 1,100 to 3,000 while the finance team stayed the same size.</div></div>
+          <div class="fd-card reveal" tabindex="0"><p class="fd-lead">Fishbone</p><p class="fd-sub">Order value below target</p><div class="tip" data-testid="recap-tip-fishbone"><strong>List where a problem could come from, by group, before you measure.</strong> Buyers, catalog, sellers, platform. It stops you fixing the first thing that comes to mind.</div></div>
+          <div class="fd-card reveal" tabindex="0"><p class="fd-lead">Check the claim</p><p class="fd-sub">Rider onboarding, corporate deal</p><div class="tip" data-testid="recap-tip-check-the-claim"><strong>Test a pitch against your own data before you agree.</strong> The deal promised 24,000 new orders, but a third of that company's staff already buy from us at full price. We would just be handing them a discount.</div></div>
         </div>
       </div>
       <footer class="slide-footer">
         <div class="foot-left"><img src="assets/hdnb-logo.png" alt="HDNB"><span>PM Bootcamp &middot; Class 3</span></div>
-        <span class="pageno">39</span>
+        <span class="pageno">40</span>
       </footer>
     </section>
 
-    <!-- Part 4: one-pager divider -->
+    <!-- Part 3: one-pager divider -->
 <section class="slide s-section" id="slide-op-section" data-testid="slide-op-section">
       <div class="content">
-        <p class="act-number ld-act reveal">04</p>
-        <p class="s-kicker reveal">Part 4</p>
+        <p class="act-number ld-act reveal">03</p>
+        <p class="s-kicker reveal">Part 3</p>
         <h1 class="reveal">Writing the problem statement one-pager</h1>
       </div>
     </section>
 
-    <!-- Part 4: doc anatomy -->
+    <!-- Part 3: doc anatomy -->
 <section class="slide s-content" id="slide-op-anatomy" data-testid="slide-op-anatomy">
       <div class="chrome">
         <div class="chrome-head">
           <div>
             <p class="kicker reveal">The one-pager</p>
-            <h1 class="title reveal">A problem one-pager has six sections</h1>
+            <h1 class="title reveal">A problem one-pager has seven sections</h1>
             <p class="subtitle reveal">One page that carries the statement, the proof behind it, and its boundaries. Anyone can read it in two minutes.</p>
           </div>
         </div>
@@ -3546,44 +3697,49 @@ div.opb-row { cursor: default; }
         <div class="opa-grid">
           <div class="opa-card reveal">
             <svg class="opa-icon" aria-hidden="true"><use href="#icon-file-text"></use></svg>
-            <p class="opa-cat">1 - The problem statement</p>
+            <p class="opa-cat">1 - Problem / opportunity statement</p>
             <p class="opa-text">The five parts from Part 1 in two or three sentences: who, what, when and where, user impact, business cost.</p>
           </div>
           <div class="opa-card reveal">
-            <svg class="opa-icon" aria-hidden="true"><use href="#icon-search"></use></svg>
-            <p class="opa-cat">2 - Evidence</p>
-            <p class="opa-text">The numbers and quotes behind each claim, and where each one came from.</p>
+            <svg class="opa-icon" aria-hidden="true"><use href="#icon-users"></use></svg>
+            <p class="opa-cat">2 - Target group</p>
+            <p class="opa-text">Who feels the problem and where it concentrates. A cohort, not everyone.</p>
           </div>
           <div class="opa-card reveal">
             <svg class="opa-icon" aria-hidden="true"><use href="#icon-fishbone"></use></svg>
-            <p class="opa-cat">3 - Root cause</p>
-            <p class="opa-text">What your 5 Whys or fishbone actually found, not the surface symptom.</p>
+            <p class="opa-cat">3 - Evidence and root cause</p>
+            <p class="opa-text">What you checked and what you found: the cause you verified with 5 Whys, not the surface symptom.</p>
           </div>
           <div class="opa-card reveal">
             <svg class="opa-icon" aria-hidden="true"><use href="#icon-chart"></use></svg>
-            <p class="opa-cat">4 - Size in taka</p>
-            <p class="opa-text">What the problem costs each month, in BDT, using the sizing from Part 3.</p>
+            <p class="opa-cat">4 - Business impact</p>
+            <p class="opa-text">What the problem costs each month, in BDT, sized the way we sized every case in Part 2.</p>
+          </div>
+          <div class="opa-card reveal">
+            <svg class="opa-icon" aria-hidden="true"><use href="#icon-bulb"></use></svg>
+            <p class="opa-cat">5 - Solution ideas, optional</p>
+            <p class="opa-text">High level directions listed as options. Fine to leave empty; the problem must stand on its own.</p>
           </div>
           <div class="opa-card reveal">
             <svg class="opa-icon" aria-hidden="true"><use href="#icon-check"></use></svg>
-            <p class="opa-cat">5 - Success measures</p>
-            <p class="opa-text">The metric that should move, its value today, and the target.</p>
+            <p class="opa-cat">6 - Success metrics</p>
+            <p class="opa-text">The metric that should move, its value today, the target, and when you check it.</p>
           </div>
           <div class="opa-card reveal">
             <svg class="opa-icon" aria-hidden="true"><use href="#icon-x"></use></svg>
-            <p class="opa-cat">6 - Out of scope</p>
-            <p class="opa-text">What this doc does not claim and will not touch. It keeps the discussion on one problem.</p>
+            <p class="opa-cat">7 - Non-goals</p>
+            <p class="opa-text">What this doc will not try to solve or build in this round. It keeps the discussion on one problem.</p>
           </div>
         </div>
         <p class="opa-note annot">Its job is agreement. Everyone reads the same page and signs off on the problem before money is spent on a fix.</p>
       </div>
       <footer class="slide-footer">
         <div class="foot-left"><img src="assets/hdnb-logo.png" alt="HDNB"><span>PM Bootcamp &middot; Class 3</span></div>
-        <span class="pageno">41</span>
+        <span class="pageno">42</span>
       </footer>
     </section>
 
-    <!-- Part 4: dos and don'ts -->
+    <!-- Part 3: dos and don'ts -->
 <section class="slide s-content" id="slide-op-rules" data-testid="slide-op-rules">
       <div class="chrome">
         <div class="chrome-head">
@@ -3606,7 +3762,7 @@ div.opb-row { cursor: default; }
             <p class="opr-col-label reveal">Do</p>
             <div class="opr-row reveal">
               <svg class="opr-row-icon" aria-hidden="true"><use href="#icon-check"></use></svg>
-              <p class="opr-row-text">Name the exact cohort. "Sellers with more than 100 SKUs", not "some sellers".</p>
+              <p class="opr-row-text">Name the exact cohort. "Sellers with more than 100 items", not "some sellers".</p>
             </div>
             <div class="opr-row reveal">
               <svg class="opr-row-icon" aria-hidden="true"><use href="#icon-check"></use></svg>
@@ -3614,14 +3770,14 @@ div.opb-row { cursor: default; }
             </div>
             <div class="opr-row reveal">
               <svg class="opr-row-icon" aria-hidden="true"><use href="#icon-check"></use></svg>
-              <p class="opr-row-text">Write the out of scope list. It keeps the doc about one problem.</p>
+              <p class="opr-row-text">Write the non-goals list. It keeps the doc about one problem.</p>
             </div>
           </div>
           <div class="opr-col">
             <p class="opr-col-label reveal">Don't</p>
             <div class="opr-row reveal">
               <svg class="opr-row-icon" aria-hidden="true"><use href="#icon-x"></use></svg>
-              <p class="opr-row-text">Let a fix leak into the problem. "We need bulk edit" is a solution, not a problem.</p>
+              <p class="opr-row-text">Write the problem as a demand for one fix. Ideas can sit in the optional solutions section; a decision cannot.</p>
             </div>
             <div class="opr-row reveal">
               <svg class="opr-row-icon" aria-hidden="true"><use href="#icon-x"></use></svg>
@@ -3636,31 +3792,30 @@ div.opb-row { cursor: default; }
         <div class="opr-docs">
           <div class="opr-doc step">
             <p class="opr-doc-tag">A weak one-pager</p>
-            <p class="opr-doc-text">Onboarding new delivery agents is slow and painful. The process frustrates everyone and wastes a lot of money. We should build a self-serve onboarding app.</p>
+            <p class="opr-doc-text">Onboarding new riders is slow and painful. The process frustrates everyone and wastes a lot of money. We should build a self-serve onboarding app.</p>
           </div>
           <div class="opr-doc opr-doc-strong step">
             <p class="opr-doc-tag">A strong one-pager</p>
-            <p class="opr-doc-text">Onboarding a delivery agent costs about 733 BDT: six staff and a field office against 450 agents a month. Ops needs roughly 700 agents a month next year, and the manual process cannot get there without more headcount and a bigger office. Out of scope: changing what we verify before an agent goes active.</p>
+            <p class="opr-doc-text">Onboarding a rider costs about 733 BDT: six staff and a field office against 450 riders a month. Ops needs roughly 700 riders a month next year, and the manual process cannot get there without more headcount and a bigger office. Non-goals: changing what we verify before a rider goes active.</p>
           </div>
         </div>
         <p class="opr-caption step">Both describe the same situation. Only the second one gives leadership something to decide with.</p>
       </div>
       <footer class="slide-footer">
         <div class="foot-left"><img src="assets/hdnb-logo.png" alt="HDNB"><span>PM Bootcamp &middot; Class 3</span></div>
-        <span class="pageno">42</span>
+        <span class="pageno">43</span>
       </footer>
     </section>
 
-    <!-- Part 4: interactive demo -->
+    <!-- Part 3: interactive demo -->
 <section class="slide s-artifact" id="slide-op-demo" data-testid="slide-op-demo">
       <div class="opd-scroll">
         <div class="opd-doc">
           <div class="opd-doc-head">
             <span class="opd-classification">Nitto Bazar internal</span>
           </div>
-          <svg class="opd-ghost" aria-hidden="true"><use href="#icon-file-text"></use></svg>
 
-          <div class="opd-meta step">
+          <div class="opd-meta">
             <div class="opd-metagrid">
               <p><span class="opd-metalabel">To</span>Product leadership</p>
               <p><span class="opd-metalabel">From</span>Product (PM desk)</p>
@@ -3669,7 +3824,7 @@ div.opb-row { cursor: default; }
             </div>
             <div class="opd-titlerow">
               <span class="opd-doc-title opd-title-draft">Problem: buyers are losing trust in Nitto Bazar</span>
-              <span class="opd-doc-title opd-title-approved">P3: Stale stock and seller cancellations</span>
+              <span class="opd-doc-title opd-title-approved">Problem P3: Stale stock and seller cancellations</span>
               <span class="opd-chip" data-testid="opd-chip">
                 <span class="opd-chip-draft">Draft</span>
                 <span class="opd-chip-approved">Approved</span>
@@ -3677,97 +3832,113 @@ div.opb-row { cursor: default; }
             </div>
           </div>
 
-          <div class="opd-sec step">
-            <h2 class="opd-sec-h">1 - Current constraint</h2>
-            <p class="opd-p">
-              <span class="opd-markwrap" data-testid="opd-mark-m1">
-                <span class="opd-mark" tabindex="0"><span class="opd-bad">Buyers keep complaining that sellers cancel their orders.</span><span class="opd-fix">Sellers cancelled 3,400 orders in June, 6.8% of everything placed.</span></span>
-                <span class="opd-tip" role="tooltip">
-                  <span class="opd-tip-label">No cohort, no number</span>
-                  <span class="opd-tip-text">Who, how many, out of how many orders? Name the number.</span>
-                  <button type="button" class="opd-apply" data-testid="opd-apply-m1">Apply correction</button>
+          <div class="opd-sec">
+            <h2 class="opd-sec-h">1 - Problem / opportunity statement</h2>
+            <p class="opd-instr">Which metric do you own, and what is it doing today? Give the number, and the evidence that says this matters now.</p>
+            <div class="opd-fill step">
+              <p class="opd-p">
+                <span class="opd-markwrap" data-testid="opd-mark-m1">
+                  <span class="opd-mark" tabindex="0"><span class="opd-bad">Buyers keep complaining that sellers cancel their orders.</span><span class="opd-fix">Sellers cancelled 3,400 orders in June, 6.8% of everything placed.</span></span>
+                  <span class="opd-tip" role="tooltip">
+                    <span class="opd-tip-label">No cohort, no number</span>
+                    <span class="opd-tip-text">Who, how many, out of how many orders? Name the number.</span>
+                    <button type="button" class="opd-apply" data-testid="opd-apply-m1">Apply correction</button>
+                  </span>
                 </span>
-              </span>
-              <span class="opd-markwrap" data-testid="opd-mark-m2">
-                <span class="opd-mark" tabindex="0"><span class="opd-bad">The whole experience feels unreliable and frustrating.</span><span class="opd-fix">Buyers who hit a seller cancellation reorder within 30 days at 41%, against a 72% baseline.</span></span>
-                <span class="opd-tip" role="tooltip">
-                  <span class="opd-tip-label">Vague adjectives</span>
-                  <span class="opd-tip-text">Unreliable and frustrating measure nothing. Use the behavior the data shows.</span>
-                  <button type="button" class="opd-apply" data-testid="opd-apply-m2">Apply correction</button>
+                <span class="opd-markwrap" data-testid="opd-mark-m2">
+                  <span class="opd-mark" tabindex="0"><span class="opd-bad">The whole experience feels unreliable and frustrating.</span><span class="opd-fix">Buyers who hit a seller cancellation reorder within 30 days at 41%, against a 72% baseline.</span></span>
+                  <span class="opd-tip" role="tooltip">
+                    <span class="opd-tip-label">Vague adjectives</span>
+                    <span class="opd-tip-text">Unreliable and frustrating measure nothing. Use the behavior the data shows.</span>
+                    <button type="button" class="opd-apply" data-testid="opd-apply-m2">Apply correction</button>
+                  </span>
                 </span>
-              </span>
-            </p>
-          </div>
-
-          <div class="opd-sec step">
-            <h2 class="opd-sec-h">2 - What we analysed</h2>
-            <p class="opd-p">June cancellations tagged cancelled_by seller, split by catalog size and days since last stock update. The April order cohort tracked forward 30 days to compare reorder behavior after a cancellation against a clean baseline.</p>
-          </div>
-
-          <div class="opd-sec step">
-            <h2 class="opd-sec-h">3 - Findings</h2>
-            <p class="opd-p">
-              <span class="opd-markwrap" data-testid="opd-mark-m3">
-                <span class="opd-mark" tabindex="0"><span class="opd-bad">Cancellations are clearly getting worse.</span><span class="opd-fix">The cancellations are concentrated: sellers with more than 100 SKUs cancel at 14.0%, sellers with fewer than 20 at 1.2%.</span></span>
-                <span class="opd-tip" role="tooltip">
-                  <span class="opd-tip-label">Claim with no baseline</span>
-                  <span class="opd-tip-text">Worse compared to what? Give the split that locates the problem.</span>
-                  <button type="button" class="opd-apply" data-testid="opd-apply-m3">Apply correction</button>
-                </span>
-              </span>
-            </p>
-          </div>
-
-          <div class="opd-sec step">
-            <h2 class="opd-sec-h">4 - Root cause</h2>
-            <p class="opd-p">
-              <span class="opd-markwrap" data-testid="opd-mark-m4">
-                <span class="opd-mark" tabindex="0"><span class="opd-bad">Sellers are careless about updating their stock, so buyers order items that are not really available.</span><span class="opd-fix">Sellers update stock one SKU at a time in the portal. Big catalogs average 240 SKUs and get about 4.2 updates a week, so most listings sit stale for weeks.</span></span>
-                <span class="opd-tip" role="tooltip">
-                  <span class="opd-tip-label">Symptom stated as cause</span>
-                  <span class="opd-tip-text">Careless is a guess about people. The 5 Whys found a tooling cause. State that.</span>
-                  <button type="button" class="opd-apply" data-testid="opd-apply-m4">Apply correction</button>
-                </span>
-              </span>
-            </p>
-          </div>
-
-          <div class="opd-sec step">
-            <h2 class="opd-sec-h">5 - Size of the problem</h2>
-            <p class="opd-p">
-              <span class="opd-markwrap" data-testid="opd-mark-m5">
-                <span class="opd-mark" tabindex="0"><span class="opd-bad">Cancellations hurt revenue and damage the brand.</span><span class="opd-fix">Seller cancellations cost 1,530,000 BDT of GMV a month, about 229,500 BDT of commission.</span></span>
-                <span class="opd-tip" role="tooltip">
-                  <span class="opd-tip-label">Impact without a number</span>
-                  <span class="opd-tip-text">Hurt and damage cannot be prioritized. Say what it costs in taka.</span>
-                  <button type="button" class="opd-apply" data-testid="opd-apply-m5">Apply correction</button>
-                </span>
-              </span>
-            </p>
-          </div>
-
-          <div class="opd-sec opd-sec-recommend step">
-            <h2 class="opd-sec-h">6 - <span class="opd-h-draft">What we should do</span><span class="opd-h-approved">Out of scope</span></h2>
-            <p class="opd-p">
-              <span class="opd-markwrap" data-testid="opd-mark-m6">
-                <span class="opd-mark" tabindex="0"><span class="opd-bad">We need a penalty system that suspends sellers who cancel too much, and a redesigned seller app.</span><span class="opd-fix">Out of scope: choosing the fix. Options and their costs get their own comparison, after this problem is agreed.</span></span>
-                <span class="opd-tip" role="tooltip">
-                  <span class="opd-tip-label">Solution bleed</span>
-                  <span class="opd-tip-text">A penalty system and a redesign are fixes. A problem doc defines the problem only.</span>
-                  <button type="button" class="opd-apply" data-testid="opd-apply-m6">Apply correction</button>
-                </span>
-              </span>
-            </p>
-          </div>
-
-          <div class="opd-sec-group step">
-            <div class="opd-sec">
-              <h2 class="opd-sec-h">7 - Success metrics</h2>
-              <p class="opd-p">Seller cancel rate by catalog band. Share of active listings with no stock update inside the set window. 30-day reorder rate after a seller cancellation, against the clean-order baseline.</p>
+              </p>
             </div>
-            <div class="opd-sec">
-              <h2 class="opd-sec-h">8 - What we are not claiming</h2>
-              <p class="opd-p">Whether big catalogs update less because of tooling or attention, this data cannot separate. The reorder gap is one April cohort; other months are untested.</p>
+          </div>
+
+          <div class="opd-sec">
+            <h2 class="opd-sec-h">2 - Target group</h2>
+            <p class="opd-instr">Who feels this problem? Name the exact group and where it concentrates.</p>
+            <div class="opd-fill step">
+              <p class="opd-p">
+                <span class="opd-markwrap" data-testid="opd-mark-m3">
+                  <span class="opd-mark" tabindex="0"><span class="opd-bad">This affects everyone who shops on Nitto Bazar.</span><span class="opd-fix">Buyers who hit a cancellation, and sellers with more than 100 items: they cancel at 14.0%, against 1.2% for catalogs under 20.</span></span>
+                  <span class="opd-tip" role="tooltip">
+                    <span class="opd-tip-label">No cohort named</span>
+                    <span class="opd-tip-text">Everyone is not a target group. Name who feels it and where it concentrates.</span>
+                    <button type="button" class="opd-apply" data-testid="opd-apply-m3">Apply correction</button>
+                  </span>
+                </span>
+              </p>
+            </div>
+          </div>
+
+          <div class="opd-sec">
+            <h2 class="opd-sec-h">3 - Evidence and root cause</h2>
+            <p class="opd-instr">What did you check, and what did you find? Write the cause you verified, not the symptom.</p>
+            <div class="opd-fill step">
+              <p class="opd-p">June cancellations tagged cancelled_by seller, split by catalog size and days since last stock update. The April order cohort tracked forward 30 days to compare reorder behavior after a cancellation against a clean baseline. Two limits on this evidence: the data cannot separate whether big catalogs update less because of the tooling or because of attention, and the reorder gap comes from one April cohort, so other months are untested.</p>
+              <p class="opd-p">
+                <span class="opd-markwrap" data-testid="opd-mark-m4">
+                  <span class="opd-mark" tabindex="0"><span class="opd-bad">Sellers are careless about updating their stock, so buyers order items that are not really available.</span><span class="opd-fix">Sellers update stock one item at a time in the portal. Big catalogs average 240 items and get about 4.2 updates a week, so most listings sit stale for weeks.</span></span>
+                  <span class="opd-tip" role="tooltip">
+                    <span class="opd-tip-label">Symptom stated as cause</span>
+                    <span class="opd-tip-text">Careless is a guess about people. The 5 Whys found a tooling cause. State that.</span>
+                    <button type="button" class="opd-apply" data-testid="opd-apply-m4">Apply correction</button>
+                  </span>
+                </span>
+              </p>
+            </div>
+          </div>
+
+          <div class="opd-sec">
+            <h2 class="opd-sec-h">4 - Business impact</h2>
+            <p class="opd-instr">What does this cost each month, in taka?</p>
+            <div class="opd-fill step">
+              <p class="opd-p">
+                <span class="opd-markwrap" data-testid="opd-mark-m5">
+                  <span class="opd-mark" tabindex="0"><span class="opd-bad">Cancellations hurt revenue and damage the brand.</span><span class="opd-fix">Seller cancellations cost 1,530,000 BDT of sales a month, about 229,500 BDT of commission.</span></span>
+                  <span class="opd-tip" role="tooltip">
+                    <span class="opd-tip-label">Impact without a number</span>
+                    <span class="opd-tip-text">Hurt and damage cannot be prioritized. Say what it costs in taka.</span>
+                    <button type="button" class="opd-apply" data-testid="opd-apply-m5">Apply correction</button>
+                  </span>
+                </span>
+              </p>
+            </div>
+          </div>
+
+          <div class="opd-sec">
+            <h2 class="opd-sec-h">5 - Solution ideas (optional)</h2>
+            <p class="opd-instr">Optional. List solution directions at a high level. Having none is fine; naming the problem well is the hard part.</p>
+            <div class="opd-fill step">
+              <p class="opd-p">
+                <span class="opd-markwrap" data-testid="opd-mark-m6">
+                  <span class="opd-mark" tabindex="0"><span class="opd-bad">We need a penalty system that suspends sellers who cancel too much, and a redesigned seller app.</span><span class="opd-fix">Options worth exploring: bulk stock editing, auto-hiding stale listings, a cancellation penalty policy. Their value and cost get compared later; the problem above stands either way.</span></span>
+                  <span class="opd-tip" role="tooltip">
+                    <span class="opd-tip-label">Solution stated as a demand</span>
+                    <span class="opd-tip-text">One fix, already decided. Ideas are welcome here, but as high level options, not a decision.</span>
+                    <button type="button" class="opd-apply" data-testid="opd-apply-m6">Apply correction</button>
+                  </span>
+                </span>
+              </p>
+            </div>
+          </div>
+
+          <div class="opd-sec">
+            <h2 class="opd-sec-h">6 - Success metrics</h2>
+            <p class="opd-instr">Which number should move, from what to what, and when will you check?</p>
+            <div class="opd-fill step">
+              <p class="opd-p">Seller cancel rate for catalogs over 100 items: 14.0% today, target under 6% within one quarter. 30-day reorder rate after a seller cancellation: 41% today, target 60% against the 72% clean-order baseline. Share of active listings with no stock update in 14 days: baseline set in week one, checked every month.</p>
+            </div>
+          </div>
+
+          <div class="opd-sec">
+            <h2 class="opd-sec-h">7 - Non-goals</h2>
+            <p class="opd-instr">What is this doc not doing? State it so scope stays fixed.</p>
+            <div class="opd-fill step">
+              <p class="opd-p">This doc does not cover the cancellation penalty policy, seller ratings, or anything in the buyer app. It is about stale stock in the seller portal only. We are also not rebuilding the seller portal in this quarter.</p>
             </div>
           </div>
         </div>
@@ -3780,7 +3951,7 @@ div.opb-row { cursor: default; }
       </div>
     </section>
 
-    <!-- Part 4: backlog -->
+    <!-- Part 3: backlog -->
 <section class="slide s-content" id="slide-op-backlog" data-testid="slide-op-backlog">
       <svg style="display:none" aria-hidden="true">
         <defs>
@@ -3878,14 +4049,14 @@ div.opb-row { cursor: default; }
           <a class="opb-row reveal" target="_blank" rel="noopener" href="../cases/case-p4.html" data-testid="opb-link-p4">
             <svg class="opb-type" aria-hidden="true"><use href="#opb-icon-story"></use></svg>
             <span class="opb-key">NBP-308</span>
-            <span class="opb-summary">Agent onboarding costs 733 BDT each and cannot reach next year's volume</span>
+            <span class="opb-summary">Rider onboarding costs 733 BDT each and cannot reach next year's volume</span>
             <span class="opb-status-wrap"><span class="opb-chip is-todo">TO DO</span></span>
             <span class="opb-avatar">SP</span>
           </a>
           <a class="opb-row reveal" target="_blank" rel="noopener" href="../cases/case-p5.html" data-testid="opb-link-p5">
             <svg class="opb-type" aria-hidden="true"><use href="#opb-icon-story"></use></svg>
             <span class="opb-key">NBP-315</span>
-            <span class="opb-summary">Seller settlement has slipped from 3.1 to 5.2 days and is linked to churn</span>
+            <span class="opb-summary">Seller payouts have slipped from 3.1 to 5.2 days and are linked to churn</span>
             <span class="opb-status-wrap"><span class="opb-chip is-todo">TO DO</span></span>
             <span class="opb-avatar">FR</span>
           </a>
@@ -3906,7 +4077,7 @@ div.opb-row { cursor: default; }
           <a class="opb-row reveal" target="_blank" rel="noopener" href="../cases/case-p8.html" data-testid="opb-link-p8">
             <svg class="opb-type" aria-hidden="true"><use href="#opb-icon-story"></use></svg>
             <span class="opb-key">NBP-288</span>
-            <span class="opb-summary">Support has no single view of a buyer's history; ask is about 40 engineer weeks</span>
+            <span class="opb-summary">Support has no single view of a buyer's history; ask is about 40 engineer-weeks</span>
             <span class="opb-status-wrap"><span class="opb-chip is-todo">TO DO</span></span>
             <span class="opb-avatar">JI</span>
           </a>
@@ -3928,7 +4099,7 @@ div.opb-row { cursor: default; }
       </div>
       <footer class="slide-footer">
         <div class="foot-left"><img src="assets/hdnb-logo.png" alt="HDNB"><span>PM Bootcamp &middot; Class 3</span></div>
-        <span class="pageno">44</span>
+        <span class="pageno">45</span>
       </footer>
     </section>
 
@@ -3963,7 +4134,7 @@ div.opb-row { cursor: default; }
       </div>
       <footer class="slide-footer">
         <div class="foot-left"><img src="assets/hdnb-logo.png" alt="HDNB"><span>PM Bootcamp &middot; Class 3</span></div>
-        <span class="pageno">45</span>
+        <span class="pageno">46</span>
       </footer>
     </section>
 
@@ -3972,7 +4143,7 @@ div.opb-row { cursor: default; }
       <div class="content">
         <div class="ld-rule" aria-hidden="true"></div>
         <p class="t-kicker reveal">Class 3</p>
-        <h1 class="reveal">Now go find the expensive problem</h1>
+        <h1 class="reveal">Thank you</h1>
         <p class="t-sub reveal">Open the sandbox, read the cases, and size one problem in taka before next class.</p>
         <div class="close-links reveal">
           <a class="s-link" target="_blank" rel="noopener" href="../cases/index.html" data-testid="sandbox-link-34-cases">
@@ -3985,6 +4156,200 @@ div.opb-row { cursor: default; }
           </a>
         </div>
       </div>
+    </section>
+
+<style>
+/* Annex: practice problem statements (appendix, added on request) */
+/* Annex lists run long, so they start higher than the standard body band. Set
+   here rather than left to the fit pass, so all six annex slides line up with
+   each other when you page through them. */
+#slide-annex-ecom .body,
+#slide-annex-ride .body,
+#slide-annex-stream1 .body,
+#slide-annex-stream2 .body,
+#slide-annex-market .body,
+#slide-annex-food .body { top: 240px; }
+
+.anx-list { display: flex; flex-direction: column; gap: 14px; }
+.anx-row { display: grid; grid-template-columns: 210px 1fr; gap: 26px; align-items: start; padding-bottom: 14px; border-bottom: 1px solid var(--border); }
+.anx-row:last-child { border-bottom: none; padding-bottom: 0; }
+.anx-cat { font-size: 18px; font-weight: 700; color: var(--blue); line-height: 1.3; }
+.anx-stmt { font-size: 20px; font-weight: 500; color: var(--ink); line-height: 1.4; }
+.anx-domain { font-size: 22px; font-weight: 700; color: var(--grey); margin: 0 0 16px; }
+.anx-domain.is-second { margin-top: 30px; }
+</style>
+
+    <!-- Annex divider -->
+<section class="slide s-section" id="slide-annex" data-testid="slide-annex">
+      <div class="content">
+        <p class="act-number ld-act reveal">A</p>
+        <p class="s-kicker reveal">Annex</p>
+        <h1 class="reveal">40 practice problem statements</h1>
+      </div>
+    </section>
+
+    <!-- Annex: E-Commerce -->
+<section class="slide s-content" id="slide-annex-ecom" data-testid="slide-annex-ecom">
+      <div class="chrome">
+        <div class="chrome-head">
+          <div>
+            <p class="kicker reveal">Annex &middot; Practice problems</p>
+            <h1 class="title reveal">E-Commerce</h1>
+          </div>
+        </div>
+      </div>
+      <div class="body">
+        <div class="anx-list reveal">
+          <div class="anx-row"><span class="anx-cat">Shipping rates</span><span class="anx-stmt">Small business merchants are canceling their store accounts because they cannot display real-time shipping rates from major carriers at checkout, causing unexpected shipping costs for buyers.</span></div>
+          <div class="anx-row"><span class="anx-cat">Checkout bug</span><span class="anx-stmt">Mobile app shoppers are receiving payment error alerts after pressing 'Place Order,' leading 18% of users to tap repeatedly and get double-charged for the same purchase.</span></div>
+          <div class="anx-row"><span class="anx-cat">Activation</span><span class="anx-stmt">New apparel app installs drop off during their first session because the system requires setting up a full size and fit profile before letting users browse products.</span></div>
+          <div class="anx-row"><span class="anx-cat">Promo codes</span><span class="anx-stmt">Shoppers leave checkout when attempting to apply promotional discount codes because valid coupon codes fail silently without telling the user why the total was unaffected.</span></div>
+          <div class="anx-row"><span class="anx-cat">Returns ops</span><span class="anx-stmt">Customer support staff spend 4 hours per shift manually processing item returns because there is no automated portal for buyers to generate shipping return labels.</span></div>
+          <div class="anx-row"><span class="anx-cat">Localization</span><span class="anx-stmt">International cross-border sales remain low because product detail pages do not automatically translate descriptions or convert prices into local buyer currencies.</span></div>
+          <div class="anx-row"><span class="anx-cat">Search</span><span class="anx-stmt">Shoppers searching for specific items receive zero search results when typing minor typos into the search bar, causing them to leave the site empty-handed.</span></div>
+          <div class="anx-row"><span class="anx-cat">Reordering</span><span class="anx-stmt">Customers reordering household staples re-enter their size, color, and quantity preferences manually because past orders lack a simple 'Buy Again' button.</span></div>
+        </div>
+      </div>
+      <footer class="slide-footer">
+        <div class="foot-left"><img src="assets/hdnb-logo.png" alt="HDNB"><span>PM Bootcamp &middot; Class 3</span></div>
+        <span class="pageno">49</span>
+      </footer>
+    </section>
+
+    <!-- Annex: Ride-Sharing -->
+<section class="slide s-content" id="slide-annex-ride" data-testid="slide-annex-ride">
+      <div class="chrome">
+        <div class="chrome-head">
+          <div>
+            <p class="kicker reveal">Annex &middot; Practice problems</p>
+            <h1 class="title reveal">Ride-Sharing</h1>
+          </div>
+        </div>
+      </div>
+      <div class="body">
+        <div class="anx-list reveal">
+          <div class="anx-row"><span class="anx-cat">Corporate accounts</span><span class="anx-stmt">Corporate clients are reducing their monthly ride budgets with us because business trips must be manually matched to receipt screenshots instead of syncing directly with their expense software.</span></div>
+          <div class="anx-row"><span class="anx-cat">Driver app bug</span><span class="anx-stmt">Drivers are missing high-demand airport pickups because the driver app fails to refresh location signals in the background when phone screens are locked.</span></div>
+          <div class="anx-row"><span class="anx-cat">Referral</span><span class="anx-stmt">Rider referral rates have fallen by half because users only discover their invite codes buried deep inside four sub-menus of account settings.</span></div>
+          <div class="anx-row"><span class="anx-cat">Surge pricing</span><span class="anx-stmt">Passengers reject rides from local train stations during bad weather because sudden surge prices double without showing a clear explanation of high regional demand.</span></div>
+          <div class="anx-row"><span class="anx-cat">Post-trip support</span><span class="anx-stmt">Riders who accidentally leave personal items inside vehicles cancel their accounts out of frustration because they cannot contact their driver directly after a trip ends.</span></div>
+          <div class="anx-row"><span class="anx-cat">Payments abroad</span><span class="anx-stmt">Travelers arriving in international airports cannot book rides home because our payments system only accepts credit cards issued by domestic home-country banks.</span></div>
+          <div class="anx-row"><span class="anx-cat">Pickup spot</span><span class="anx-stmt">Drivers and riders routinely miss each other at busy airport arrival lanes because the map pin places the pickup point inside multi-story parking structures.</span></div>
+          <div class="anx-row"><span class="anx-cat">Rider safety</span><span class="anx-stmt">Solo late-night riders report feeling unsafe during trips because there is no quick way to share their live ride location and route with close family members.</span></div>
+        </div>
+      </div>
+      <footer class="slide-footer">
+        <div class="foot-left"><img src="assets/hdnb-logo.png" alt="HDNB"><span>PM Bootcamp &middot; Class 3</span></div>
+        <span class="pageno">50</span>
+      </footer>
+    </section>
+
+    <!-- Annex: Streaming (1 of 2) -->
+<section class="slide s-content" id="slide-annex-stream1" data-testid="slide-annex-stream1">
+      <div class="chrome">
+        <div class="chrome-head">
+          <div>
+            <p class="kicker reveal">Annex &middot; Practice problems</p>
+            <h1 class="title reveal">Streaming</h1>
+          </div>
+        </div>
+      </div>
+      <div class="body">
+        <div class="anx-list reveal">
+          <div class="anx-row"><span class="anx-cat">Stream latency</span><span class="anx-stmt">Live sports streams lag by 45 seconds behind broadcast television, causing users to see spoiler notifications on social media before viewing the play on our app.</span></div>
+          <div class="anx-row"><span class="anx-cat">Login migration</span><span class="anx-stmt">12% of active web subscribers are locked out of their accounts because their legacy login credentials failed to transfer automatically during our database migration to a new cloud provider.</span></div>
+          <div class="anx-row"><span class="anx-cat">Subtitles bug</span><span class="anx-stmt">Smart TV users are leaving negative app reviews because video subtitles continuously desync from character dialogue whenever an episode is paused for more than two minutes.</span></div>
+          <div class="anx-row"><span class="anx-cat">Activation</span><span class="anx-stmt">40% of newly registered music listeners abandon the app on Day 1 without playing a single track because the app opens to a blank screen instead of asking for favorite genres.</span></div>
+          <div class="anx-row"><span class="anx-cat">Retention</span><span class="anx-stmt">Free-tier podcast listeners churn after two weeks because there is no automated notification when new episodes drop for shows they previously finished listening to.</span></div>
+        </div>
+      </div>
+      <footer class="slide-footer">
+        <div class="foot-left"><img src="assets/hdnb-logo.png" alt="HDNB"><span>PM Bootcamp &middot; Class 3</span></div>
+        <span class="pageno">51</span>
+      </footer>
+    </section>
+
+    <!-- Annex: Streaming (2 of 2) -->
+<section class="slide s-content" id="slide-annex-stream2" data-testid="slide-annex-stream2">
+      <div class="chrome">
+        <div class="chrome-head">
+          <div>
+            <p class="kicker reveal">Annex &middot; Practice problems</p>
+            <h1 class="title reveal">Streaming (continued)</h1>
+          </div>
+        </div>
+      </div>
+      <div class="body">
+        <div class="anx-list reveal">
+          <div class="anx-row"><span class="anx-cat">Plan structure</span><span class="anx-stmt">Single-user subscribers are canceling their paid accounts after graduating college because there is no low-cost plan tier positioned between the student and family plans.</span></div>
+          <div class="anx-row"><span class="anx-cat">Cancellation</span><span class="anx-stmt">Subscribers dispute credit card billing charges on social media because canceling an active subscription requires calling an agent during limited weekday business hours.</span></div>
+          <div class="anx-row"><span class="anx-cat">Live launch</span><span class="anx-stmt">Viewers are tuning out of our newly launched live video channel within three minutes because there is no schedule showing upcoming live broadcast times.</span></div>
+          <div class="anx-row"><span class="anx-cat">Accessibility</span><span class="anx-stmt">Visually impaired users struggle to navigate music playlists using screen readers because album art image buttons lack proper text accessibility labels.</span></div>
+          <div class="anx-row"><span class="anx-cat">Discovery</span><span class="anx-stmt">Movie fans spend over 15 minutes endlessly scrolling through home screen recommendations without choosing a title because genre rows lack content preview trailers.</span></div>
+        </div>
+      </div>
+      <footer class="slide-footer">
+        <div class="foot-left"><img src="assets/hdnb-logo.png" alt="HDNB"><span>PM Bootcamp &middot; Class 3</span></div>
+        <span class="pageno">52</span>
+      </footer>
+    </section>
+
+    <!-- Annex: Digital Marketplace -->
+<section class="slide s-content" id="slide-annex-market" data-testid="slide-annex-market">
+      <div class="chrome">
+        <div class="chrome-head">
+          <div>
+            <p class="kicker reveal">Annex &middot; Practice problems</p>
+            <h1 class="title reveal">Digital Marketplace</h1>
+          </div>
+        </div>
+      </div>
+      <div class="body">
+        <div class="anx-list reveal">
+          <div class="anx-row"><span class="anx-cat">POS sync</span><span class="anx-stmt">Local restaurants are rejecting orders from our food delivery app because new orders do not automatically sync to their point-of-sale (POS) registers, forcing staff to re-type orders manually.</span></div>
+          <div class="anx-row"><span class="anx-cat">API downtime</span><span class="anx-stmt">Hotel bookings drop by 30% every weekend night because our third-party address lookup API hits its rate limit and prevents users from typing in checkout locations.</span></div>
+          <div class="anx-row"><span class="anx-cat">Onboarding</span><span class="anx-stmt">Freelancers on our job platform abandon setup midway because they do not receive automated follow-up reminders to upload their required portfolio samples.</span></div>
+          <div class="anx-row"><span class="anx-cat">Commission</span><span class="anx-stmt">High-volume sellers are taking their transactions off-platform via direct cash app transfers because our fixed 15% platform commission fees cut too deeply into large bulk orders.</span></div>
+          <div class="anx-row"><span class="anx-cat">Fraud screening</span><span class="anx-stmt">Genuine buyers get banned by mistake during sign-up because our automated anti-fraud screening tool flags matching household shipping addresses as duplicate accounts.</span></div>
+          <div class="anx-row"><span class="anx-cat">Trust badges</span><span class="anx-stmt">Homeowners are hesitant to book our new home cleaning service because freelancer worker profiles do not display verified background check badges or past job ratings.</span></div>
+          <div class="anx-row"><span class="anx-cat">Filtering</span><span class="anx-stmt">Apartment renters give up on searching listings on their mobile devices because filter preferences reset every time they swipe back to the main search results.</span></div>
+          <div class="anx-row"><span class="anx-cat">Notifications</span><span class="anx-stmt">Buyers lose out on time-sensitive item offers because in-app seller messages go unread due to missing push notifications on mobile devices.</span></div>
+        </div>
+      </div>
+      <footer class="slide-footer">
+        <div class="foot-left"><img src="assets/hdnb-logo.png" alt="HDNB"><span>PM Bootcamp &middot; Class 3</span></div>
+        <span class="pageno">53</span>
+      </footer>
+    </section>
+
+    <!-- Annex: Food Delivery and Entertainment -->
+<section class="slide s-content" id="slide-annex-food" data-testid="slide-annex-food">
+      <div class="chrome">
+        <div class="chrome-head">
+          <div>
+            <p class="kicker reveal">Annex &middot; Practice problems</p>
+            <h1 class="title reveal">Food Delivery and Entertainment</h1>
+          </div>
+        </div>
+      </div>
+      <div class="body">
+        <p class="anx-domain reveal">Food Delivery</p>
+        <div class="anx-list reveal">
+          <div class="anx-row"><span class="anx-cat">Win-back timing</span><span class="anx-stmt">Lapsed customers who haven't ordered in 30 days are failing to return because discount reminder emails are sent at generic midnight hours instead of local dinner times.</span></div>
+          <div class="anx-row"><span class="anx-cat">Support wait</span><span class="anx-stmt">Hungry customers submit repeat support tickets for missing items because our automated chat widget takes over 25 minutes to connect them to a human agent.</span></div>
+          <div class="anx-row"><span class="anx-cat">Grocery quality</span><span class="anx-stmt">Customers ordering from our new grocery delivery service frequently receive damaged eggs and crushed produce because drivers carry grocery bags alongside hot food containers.</span></div>
+          <div class="anx-row"><span class="anx-cat">Personalization</span><span class="anx-stmt">Vegetarian diners stop using our food app after a week because the home feed continues highlighting popular meat and steakhouse options near them.</span></div>
+        </div>
+        <p class="anx-domain is-second reveal">Entertainment and Events</p>
+        <div class="anx-list reveal">
+          <div class="anx-row"><span class="anx-cat">Ticket QR bug</span><span class="anx-stmt">Moviegoers are turned away at cinema entrances because offline digital tickets fail to display their scannable QR codes whenever cell service inside venue lobbies drops.</span></div>
+          <div class="anx-row"><span class="anx-cat">Group checkout</span><span class="anx-stmt">Friends purchasing concert tickets together abandon checkout because seats cannot be temporarily held while group members confirm their availability via text message.</span></div>
+        </div>
+      </div>
+      <footer class="slide-footer">
+        <div class="foot-left"><img src="assets/hdnb-logo.png" alt="HDNB"><span>PM Bootcamp &middot; Class 3</span></div>
+        <span class="pageno">54</span>
+      </footer>
     </section>
 
   </div>
@@ -4000,12 +4365,23 @@ div.opb-row { cursor: default; }
 </a>
 
 <div class="deck-controls" data-testid="deck-controls">
-  <button id="ctrlPrev" type="button" aria-label="Previous slide" data-testid="deck-prev">
+  <button id="ctrlPrevSlide" type="button" aria-label="Previous slide, skip animations" title="Previous slide" data-testid="deck-prev-slide">
+    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M18 6l-6 6 6 6M12 6l-6 6 6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </button>
+  <button id="ctrlPrev" type="button" aria-label="Previous step" title="Previous step" data-testid="deck-prev">
     <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M15 6l-6 6 6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
   </button>
-  <span class="counter" id="deckCounter" data-testid="deck-counter">1 / 43</span>
-  <button id="ctrlNext" type="button" aria-label="Next slide" data-testid="deck-next">
+  <button class="counter-btn" id="ctrlJump" type="button" aria-label="Jump to a slide" title="Jump to slide" data-testid="deck-jump">
+    <span class="counter" id="deckCounter" data-testid="deck-counter">1 / 46</span>
+  </button>
+  <form class="jump" id="deckJump">
+    <input class="jump-input" id="deckJumpInput" type="text" inputmode="numeric" pattern="[0-9]*" autocomplete="off" aria-label="Slide number" title="Type a slide number and press Enter" data-testid="deck-jump-input">
+  </form>
+  <button id="ctrlNext" type="button" aria-label="Next step" title="Next step" data-testid="deck-next">
     <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </button>
+  <button id="ctrlNextSlide" type="button" aria-label="Next slide, skip animations" title="Next slide" data-testid="deck-next-slide">
+    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 6l6 6-6 6M12 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
   </button>
 </div>
 
@@ -4031,6 +4407,8 @@ div.opb-row { cursor: default; }
   var counterEl = document.getElementById("deckCounter");
   var prevBtn = document.getElementById("ctrlPrev");
   var nextBtn = document.getElementById("ctrlNext");
+  var prevSlideBtn = document.getElementById("ctrlPrevSlide");
+  var nextSlideBtn = document.getElementById("ctrlNextSlide");
 
   /* Assign each reveal child inside a slide a stagger delay, in DOM order. */
   slides.forEach(function (slide) {
@@ -4089,6 +4467,8 @@ div.opb-row { cursor: default; }
     }
     if (prevBtn) prevBtn.disabled = current === 0;
     if (nextBtn) nextBtn.disabled = current === total - 1 && !hasHiddenSteps();
+    if (prevSlideBtn) prevSlideBtn.disabled = current === 0;
+    if (nextSlideBtn) nextSlideBtn.disabled = current === total - 1;
   }
 
   function goTo(index, opts) {
@@ -4204,8 +4584,52 @@ div.opb-row { cursor: default; }
     }, { passive: true });
   }
 
+  /* Jump to slide: click the counter, type a number, press Enter.
+     Escape or clicking away puts the counter back. */
+  var jumpBtn = document.getElementById("ctrlJump");
+  var jumpForm = document.getElementById("deckJump");
+  var jumpInput = document.getElementById("deckJumpInput");
+
+  function openJump() {
+    if (!jumpForm || !jumpInput) return;
+    jumpInput.value = "";
+    jumpInput.placeholder = (current + 1) + "/" + total;
+    jumpForm.classList.add("open");
+    if (jumpBtn) jumpBtn.classList.add("hide");
+    jumpInput.focus();
+  }
+
+  function closeJump() {
+    if (jumpForm) jumpForm.classList.remove("open");
+    if (jumpBtn) jumpBtn.classList.remove("hide");
+  }
+
+  if (jumpBtn) jumpBtn.addEventListener("click", openJump);
+  if (jumpForm) {
+    jumpForm.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var n = parseInt(jumpInput.value, 10);
+      closeJump();
+      if (!isNaN(n)) goTo(n - 1);
+    });
+  }
+  if (jumpInput) {
+    jumpInput.addEventListener("keydown", function (e) {
+      /* the deck's own arrow and space handlers already skip inputs; stop the
+         event here too so nothing else in the page acts on it */
+      e.stopPropagation();
+      if (e.key === "Escape") {
+        e.preventDefault();
+        closeJump();
+      }
+    });
+    jumpInput.addEventListener("blur", closeJump);
+  }
+
   if (prevBtn) prevBtn.addEventListener("click", function () { prev(); });
   if (nextBtn) nextBtn.addEventListener("click", function () { next(); });
+  if (prevSlideBtn) prevSlideBtn.addEventListener("click", function () { goTo(current - 1); });
+  if (nextSlideBtn) nextSlideBtn.addEventListener("click", function () { goTo(current + 1); });
 
   /* Glossary tooltips: hover and focus show, click pins, Escape closes. */
   var openTip = null;
@@ -4302,7 +4726,8 @@ div.opb-row { cursor: default; }
     if (!scale) scale = 1;
     var er = el.getBoundingClientRect();
     var sr = scroller.getBoundingClientRect();
-    var margin = 40;
+    // keeps the parked chunk (and the reveal button) above the fixed deck pill
+    var margin = 120;
     var viewTop = scroller.scrollTop;
     var viewH = scroller.clientHeight;
     var elTop = viewTop + (er.top - sr.top) / scale;
@@ -4371,6 +4796,170 @@ div.opb-row { cursor: default; }
     }
   });
   stepObserver.observe(demo, { attributes: true, attributeFilter: ["class"], subtree: true });
+})();
+</script>
+
+<script>
+/* Fit pass.
+
+   The deck is authored on a fixed 1920x1080 canvas with three fixed bands: the
+   header (.chrome, from 84px down), the body (.body, 336px to 924px) and the
+   footer (.slide-footer, top edge at 965px). The band edges are hardcoded, so a
+   title that wraps to a second line pushes the header onto the body, and body
+   copy that grows past 588px pushes the body onto the footer.
+
+   This measures every chrome + body + footer slide once. If a slide already
+   fits, it is left exactly as authored. If it does not, the body is given the
+   room the header and the footer are not using, and only if that is still not
+   enough is it scaled down to fit. */
+(function () {
+  "use strict";
+
+  var GAP_TOP = 36;    /* clear space under the header block */
+  var GAP_FOOT = 24;   /* clear space above the footer rule */
+  var HEAD_MIN = 24;   /* closer than this and the header counts as a collision */
+  var PASSES = 4;      /* scaling changes wrapping, so converge instead of guess */
+
+  function ownChild(slide, sel) {
+    var el = slide.querySelector(sel);
+    return el && el.parentNode === slide ? el : null;
+  }
+
+  /* Every px max-width inside the body, read once from the authored CSS. A
+     scaled body has to widen these by the same factor, or a 1400px block would
+     land on screen at 1400 * scale and leave a lopsided margin on the right. */
+  function widthCaps(body) {
+    if (!body.fitCaps) {
+      var caps = [];
+      var nodes = body.querySelectorAll("*");
+      for (var i = 0; i < nodes.length; i++) {
+        var mw = window.getComputedStyle(nodes[i]).maxWidth;
+        if (mw && mw.slice(-2) === "px") {
+          var v = parseFloat(mw);
+          if (v > 0 && isFinite(v)) caps.push({ el: nodes[i], base: v });
+        }
+      }
+      body.fitCaps = caps;
+    }
+    return body.fitCaps;
+  }
+
+  function applyCaps(body, s) {
+    var caps = widthCaps(body);
+    for (var i = 0; i < caps.length; i++) {
+      caps[i].el.style.maxWidth = s < 1 ? caps[i].base / s + "px" : "";
+    }
+  }
+
+  function clearFit(body) {
+    body.style.top = "";
+    body.style.bottom = "";
+    body.style.right = "";
+    body.style.width = "";
+    body.style.height = "";
+    body.style.transform = "";
+    body.style.transformOrigin = "";
+    if (body.fitCaps) applyCaps(body, 1);
+  }
+
+  /* Real ink bounds of the body. The wrappers inside use height:100% with
+     centred content, so the wrapper box says nothing about how tall the content
+     inside it actually is: walk the descendants instead. */
+  function contentBounds(body, slideRect, k) {
+    var nodes = body.querySelectorAll("*");
+    var top = Infinity;
+    var bottom = -Infinity;
+    for (var i = 0; i < nodes.length; i++) {
+      var el = nodes[i];
+      var cs = window.getComputedStyle(el);
+      if (cs.display === "none" || cs.visibility === "hidden") continue;
+      var r = el.getBoundingClientRect();
+      if (!r.height) continue;
+      var t = (r.top - slideRect.top) / k;
+      var b = (r.bottom - slideRect.top) / k;
+      if (t < top) top = t;
+      if (b > bottom) bottom = b;
+    }
+    return { top: top, bottom: bottom, height: bottom - top };
+  }
+
+  function fit(slide) {
+    var chrome = ownChild(slide, ".chrome");
+    var body = ownChild(slide, ".body");
+    if (!chrome || !body) return;
+    var footer = ownChild(slide, ".slide-footer");
+
+    clearFit(body);
+
+    /* An inactive slide is visibility:hidden, which zeroes the measurements.
+       Turn it on for the read, then hand it back exactly as it was found. */
+    var wasActive = slide.classList.contains("active");
+    slide.classList.add("active");
+    slide.classList.add("is-measuring");
+
+    var sr = slide.getBoundingClientRect();
+    var k = sr.width / 1920 || 1;
+    var edge = function (el, side) {
+      return (el.getBoundingClientRect()[side] - sr.top) / k;
+    };
+
+    var boxTop = edge(body, "top");
+    var boxBottom = edge(body, "bottom");
+    var boxWidth = body.getBoundingClientRect().width / k;
+    var headBottom = edge(chrome, "bottom");
+    var footTop = footer ? edge(footer, "top") : 1028;
+
+    var content = contentBounds(body, sr, k);
+    var fitsHeight = content.height <= boxBottom - boxTop + 0.5;
+    var headClear = headBottom + HEAD_MIN <= boxTop;
+
+    if (content.top !== Infinity && !(fitsHeight && headClear)) {
+      var top = headBottom + GAP_TOP;
+      var bottom = Math.max(boxBottom, footTop - GAP_FOOT);
+      var room = bottom - top;
+      if (room > 0) {
+        /* Step one: hand the body the full gap between header and footer. */
+        body.style.top = top + "px";
+        body.style.bottom = "auto";
+        body.style.height = room + "px";
+        content = contentBounds(body, sr, k);
+
+        /* Step two: only if that is still short, scale to fit. Scaling widens
+           the layout box, which rewraps text and changes the height, so shrink
+           in passes and never grow back. */
+        var s = 1;
+        for (var pass = 0; pass < PASSES && content.height > room; pass++) {
+          s = s * room / content.height * 0.998;
+          body.style.right = "auto";
+          body.style.width = boxWidth / s + "px";
+          body.style.height = room / s + "px";
+          body.style.transformOrigin = "0 0";
+          body.style.transform = "scale(" + s + ")";
+          applyCaps(body, s);
+          content = contentBounds(body, sr, k);
+        }
+      }
+    }
+
+    slide.classList.remove("is-measuring");
+    if (!wasActive) slide.classList.remove("active");
+  }
+
+  function fitAll() {
+    var slides = document.querySelectorAll(".slide");
+    for (var i = 0; i < slides.length; i++) fit(slides[i]);
+  }
+
+  /* Montserrat is inlined but still resolves asynchronously, and wrapping is
+     what decides the heights here, so wait for it before trusting a measurement. */
+  if (document.fonts && document.fonts.ready && document.fonts.ready.then) {
+    document.fonts.ready.then(fitAll);
+  }
+  if (document.readyState === "complete") {
+    fitAll();
+  } else {
+    window.addEventListener("load", fitAll);
+  }
 })();
 </script>
 </body>

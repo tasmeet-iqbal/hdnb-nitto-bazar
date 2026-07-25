@@ -151,11 +151,15 @@ test.describe('bangla: buyer and rider apps render Bangla correctly', () => {
     let text = await bodyInnerText(page);
     expect(DASH_RE.test(text), 'buyer home contains an em or en dash').toBe(false);
 
+    // The login above already set the buyer session cookie on this same
+    // page, so buyer.js finds an existing buyer session on this next load
+    // and skips the login screen entirely (see public/buyer/buyer.js init,
+    // sessionGet). No second login click here, or it hangs waiting for a
+    // login button that never renders.
     // Deep-linked checkout with an empty cart carries the featured product in
     // automatically (see public/buyer/buyer.js screenCheckout), so this lands
     // on a real checkout with an item in it.
     await page.goto(withNoMotion('/buyer/index.html?screen=checkout'));
-    await page.getByTestId('login-enter').click();
     await page.getByTestId('buyer-place-order').waitFor({ state: 'visible' });
     text = await bodyInnerText(page);
     expect(DASH_RE.test(text), 'buyer checkout contains an em or en dash').toBe(false);

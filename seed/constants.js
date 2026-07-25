@@ -139,7 +139,11 @@ const SELLER_LIFECYCLE = Object.freeze({
   created: { m1: 1100, m2: 420, m3: 480, m4: 550, m5: 583, m6: 667 },
   churned: { m1: 0, m2: 100, m3: 120, m4: 150, m5: 163, m6: 267 }
 });
-const BIG_SELLER_RECENT_STOCK = 1050; // V22: 1050 / 250 = 4.2 SKUs per week
+// V22 numerator budget: 1030 generic big-seller products sampled fresh, plus the
+// demo seller's 4 fresh bulk products (DEMO_FRESH_BULK) plus its 16 fresh featured
+// products = 1050. 1050 / 250 = 4.2 SKUs per week. Divisor stays a hardcoded 250.
+const BIG_SELLER_RECENT_STOCK = 1030;
+const DEMO_FRESH_BULK = 4;
 
 // Section 9: corporate partnership.
 const CORPORATE = Object.freeze({
@@ -248,6 +252,53 @@ const DEMO = Object.freeze({
   buyerPostcode: '1207'
 });
 
+// Curated bulk-catalog pool for the demo seller (999002), on top of the 16 featured
+// rows. Ordered so index j carries PRODUCT_CATEGORIES[j % 8]: cycling this 40-entry
+// pool across the 224 bulk products spreads them evenly over all 8 categories (28
+// each). name_bn is present on a good share; ASCII and Bengali text only.
+const DEMO_BULK_NAMES = Object.freeze([
+  { name: 'USB Charging Cable', name_bn: null, category: 'Electronics', price: 120 },
+  { name: "Men's Cotton T-Shirt", name_bn: 'সুতি টি-শার্ট', category: 'Fashion', price: 320 },
+  { name: 'Stainless Steel Karai', name_bn: 'স্টিলের কড়াই', category: 'Home & Kitchen', price: 650 },
+  { name: 'Miniket Rice 5kg', name_bn: 'মিনিকেট চাল ৫ কেজি', category: 'Grocery', price: 380 },
+  { name: 'Herbal Face Wash', name_bn: 'হারবাল ফেস ওয়াশ', category: 'Beauty', price: 160 },
+  { name: 'Baby Diaper Pack', name_bn: 'বেবি ডায়াপার', category: 'Kids', price: 550 },
+  { name: 'Leather Football', name_bn: 'ফুটবল', category: 'Sports', price: 480 },
+  { name: 'Bengali Novel', name_bn: 'বাংলা উপন্যাস', category: 'Books', price: 250 },
+  { name: 'Mobile Phone Case', name_bn: 'মোবাইল ফোন কেস', category: 'Electronics', price: 250 },
+  { name: "Women's Scarf", name_bn: 'ওড়না', category: 'Fashion', price: 180 },
+  { name: 'Plastic Storage Box', name_bn: null, category: 'Home & Kitchen', price: 150 },
+  { name: 'Soybean Oil 1L', name_bn: 'সয়াবিন তেল ১ লিটার', category: 'Grocery', price: 175 },
+  { name: 'Coconut Hair Oil', name_bn: 'নারিকেল তেল', category: 'Beauty', price: 140 },
+  { name: 'Feeding Bottle', name_bn: 'ফিডিং বোতল', category: 'Kids', price: 180 },
+  { name: 'Cricket Tennis Ball', name_bn: null, category: 'Sports', price: 90 },
+  { name: 'English Grammar Guide', name_bn: null, category: 'Books', price: 320 },
+  { name: 'Earphone with Mic', name_bn: null, category: 'Electronics', price: 180 },
+  { name: 'Leather Belt', name_bn: 'চামড়ার বেল্ট', category: 'Fashion', price: 240 },
+  { name: 'Ceramic Dinner Plate', name_bn: 'সিরামিক প্লেট', category: 'Home & Kitchen', price: 130 },
+  { name: 'Red Lentil 1kg', name_bn: 'মসুর ডাল ১ কেজি', category: 'Grocery', price: 130 },
+  { name: 'Body Lotion 200ml', name_bn: null, category: 'Beauty', price: 220 },
+  { name: 'Kids Coloring Book', name_bn: null, category: 'Kids', price: 120 },
+  { name: 'Skipping Rope', name_bn: null, category: 'Sports', price: 130 },
+  { name: 'Children Story Book', name_bn: 'গল্পের বই', category: 'Books', price: 180 },
+  { name: 'Extension Socket', name_bn: null, category: 'Electronics', price: 350 },
+  { name: 'Kids Pajama Set', name_bn: null, category: 'Fashion', price: 380 },
+  { name: 'Pressure Cooker 3L', name_bn: 'প্রেসার কুকার ৩ লিটার', category: 'Home & Kitchen', price: 1250 },
+  { name: 'Sugar 1kg', name_bn: 'চিনি ১ কেজি', category: 'Grocery', price: 120 },
+  { name: 'Beauty Soap Pack', name_bn: 'সৌন্দর্য সাবান', category: 'Beauty', price: 110 },
+  { name: 'Soft Teddy Bear', name_bn: null, category: 'Kids', price: 350 },
+  { name: 'Badminton Racket', name_bn: null, category: 'Sports', price: 850 },
+  { name: 'Notebook 200 Pages', name_bn: null, category: 'Books', price: 95 },
+  { name: 'LED Bulb 9W', name_bn: 'এলইডি বাল্ব ৯ ওয়াট', category: 'Electronics', price: 90 },
+  { name: 'Cotton Lungi', name_bn: 'সুতি লুঙ্গি', category: 'Fashion', price: 260 },
+  { name: 'Kitchen Knife Set', name_bn: null, category: 'Home & Kitchen', price: 420 },
+  { name: 'Turmeric Powder 200g', name_bn: 'হলুদ গুঁড়া ২০০ গ্রাম', category: 'Grocery', price: 95 },
+  { name: 'Toothpaste 140g', name_bn: null, category: 'Beauty', price: 95 },
+  { name: 'Building Blocks Set', name_bn: null, category: 'Kids', price: 280 },
+  { name: 'Yoga Mat', name_bn: null, category: 'Sports', price: 130 },
+  { name: 'Ballpoint Pen Pack', name_bn: null, category: 'Books', price: 85 }
+]);
+
 // General buyer pool size (not asserted; total users land ~175k).
 const GENERAL_BUYERS = 120000;
 
@@ -265,7 +316,7 @@ module.exports = {
   JUNE, STRATA, JUNE_GMV, JUNE_CANCELLED_GMV, JUNE_DELIVERED_GMV, JUNE_AOV,
   PROMO_FUNNEL, PROMO_CODE, PROMO_DISCOUNT, CAMPAIGN_SPEND, CAMPAIGN_COST_PER_REDEMPTION,
   DASH_FUNNEL, ABANDON, PAYOUTS, CHURN_JUNE, SELLERS, SELLER_LIFECYCLE,
-  BIG_SELLER_RECENT_STOCK, CORPORATE, REORDER, DELIVERY, AGENTS,
+  BIG_SELLER_RECENT_STOCK, DEMO_FRESH_BULK, CORPORATE, REORDER, DELIVERY, AGENTS,
   TICKETS_JUNE, TICKET_PER_ORDER, APP_REVIEWS, CITIES, PRODUCT_CATEGORIES,
-  FEATURED, DEMO, GENERAL_BUYERS, CAMPAIGN_ID_NEWUSER50, CORPORATE_PARTNER_ID, scaled
+  FEATURED, DEMO, DEMO_BULK_NAMES, GENERAL_BUYERS, CAMPAIGN_ID_NEWUSER50, CORPORATE_PARTNER_ID, scaled
 };

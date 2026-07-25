@@ -51,3 +51,5 @@ Pick the preset from the dropdown, hit Run in front of them. Big number renders 
 ## Numbers you may get asked about
 
 Every figure in the deck and the case memos footnotes a V-number. All 60 live in the SQL console preset list; any of them can be run live. The dashboard, the verifier, and the console all read the same queries, so nothing can disagree with anything else.
+
+The demo seller (999002) now sits in the big band, so repeated live stock edits of its stale products nudge V22 (1,050 / 250 = 4.2): about 12 edits fit before it rounds to 4.3. Reset data restores 4.2. Editing an already-fresh page-1 featured item does not move it, since it is already inside the 7-day window.

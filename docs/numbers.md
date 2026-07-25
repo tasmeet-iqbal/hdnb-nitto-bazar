@@ -35,7 +35,7 @@ Hard-asserted: m6 everything, m4 (reorder cohort), m1 seller count and settlemen
 | Promo applied | 1,260, subset of (eligible AND not cancelled), promo_code NEWUSER50, discount_amount 50 |
 | Two-attempt deliveries | 7,000, subset of the 46,600 delivered |
 
-Seeded June orders are only `delivered` (46,600) or `cancelled` (3,400). In-flight states come from 4 seeded July demo orders plus live demo writes.
+Seeded June orders are only `delivered` (46,600) or `cancelled` (3,400). In-flight states come from 6 seeded July demo orders plus live demo writes.
 
 ## 4. GMV and pricing (exact-sum arithmetic)
 
@@ -86,8 +86,8 @@ One `seller_payouts` row per seller per month. `requested_at` = period end, `set
 - Churn: `churned_at` NULL means active; COUNT(active) = 3,000 exactly. Sellers churned in June ALSO get June payout rows: 233 churned from the >4d cohort (233 / 2,123 = 11.0% at 1 decimal) and 34 from the <=4d cohort (34 / 1,144 = 3.0%). These are the ONLY two figures asserted with tolerance 0.1 instead of exact.
 - `gross_amount` aggregates the seller's actual delivered orders that month; commission = round(0.15 x gross). Payouts reconcile with orders for free.
 - `reconciliation_type`: exactly 90% auto / 10% exception per month among active sellers (m6: 2,700 / 300).
-- Seller counts: 250 sellers >100 SKUs (AVG(sku_count) = 240.0 exact via compensating pairs), 1,250 sellers 20-100, 1,500 sellers <20. Total ever seeded ~3,800 (3,000 active + ~800 churned). `products` rows match sku_count exactly (~100k products).
-- Stock staleness prop: exactly 1,050 big-seller products have `stock_last_updated_at` within 7 days before FROZEN_NOW (1,050 / 250 = 4.2 SKUs per week). All other big-seller products get dates weeks to months old.
+- Seller counts: 250 generic sellers >100 SKUs plus the 240-SKU demo seller (999002) = 251 big-band sellers. AVG(sku_count) = 240.0 exact: the 250 generic sum to 60,000 via compensating pairs and the demo carries exactly the band average, so (60,000 + 240) / 251 = 240.0. 1,249 sellers 20-100, 1,500 sellers <20. Total ever seeded ~3,800 (3,000 active + ~800 churned). `products` rows match sku_count exactly (~100k products).
+- Stock staleness prop: exactly 1,050 big-band products have `stock_last_updated_at` within 7 days before FROZEN_NOW (1,050 / 250 = 4.2 SKUs per week; divisor is a hardcoded 250). Budget: 1,030 sampled from the 250 generic big sellers + 4 fresh demo bulk products + 16 fresh demo featured products = 1,050. All other big-band products get dates weeks to months old.
 
 ## 8. P3 reorder cohorts (cohort month = April)
 
@@ -130,7 +130,7 @@ Earlier months: 0.44 tickets per order, same category shape, sums unforced. The 
 - P4 cost figures (6 FTE, 35,000 each, 120,000 rent, 733 per onboarding, 62/24/14 time split) are NARRATIVE: they live in the Ops proposal document and case doc, not the DB (only the 450/month count is queryable, V44).
 - Cities: Dhaka, Chattogram, Sylhet, Khulna, Rajshahi. Dhaka-weighted (~55/15/10/10/10).
 - users total ~175k. Buyers reused across months for repeat realism, subject to embargo lists in section 8.
-- Demo personas (fixed ids, pinned to non-asserted cohorts): buyer 999001 (non-corporate, non-campaign postcode 1207), seller 999002 (<20-SKU band), rider 999003. 4 in-flight July orders seeded so queues look alive.
+- Demo personas (fixed ids, pinned to non-asserted cohorts): buyer 999001 (non-corporate, non-campaign postcode 1207), seller 999002 (big band, 240-SKU catalog: 16 featured plus 4 recently restocked, the rest stale), rider 999003. 6 in-flight July orders seeded so queues look alive (4 on the demo seller, 2 placed by the demo buyer).
 
 ## 13. PRNG, rounding, idempotency, performance
 
@@ -140,7 +140,7 @@ Earlier months: 0.44 tickets per order, same category shape, sums unforced. The 
 - Seed pragmas: journal_mode=OFF, synchronous=OFF, cache_size=-64000, temp_store=MEMORY. Prepared statements, transactions chunked at 50k rows. Indexes created AFTER all inserts, then ANALYZE, VACUUM, switch to WAL. Budget: < 120s hard, < 60s target. Expected file ~350-420MB.
 - Index list: orders(placed_at), orders(user_id), orders(seller_id), orders(status, placed_at), order_items(order_id), payments(order_id), deliveries(order_id), support_tickets(created_at), support_tickets(category), seller_payouts(seller_id, period_start), users(postcode), users(campaign_id), products(seller_id), events(name, occurred_at), events(session_id).
 - `SCALE` constant (default 1) divides every count table proportionally as an escape hatch.
-- Group Z: pure-arithmetic self-checks of all constants run BEFORE any insert (band counts sum to 50,000; cancel cells to 3,400; stratum sums to 22,500,000; 1,260 + 630 = 1,890; 1,450 x 2 + 6,300 = 9,200; 15,600 / 3,000 = 5.2; 3,410 / 1,100 = 3.1; ticket categories to 22,000; funnel chain subsets).
+- Group Z: pure-arithmetic self-checks of all constants run BEFORE any insert (band counts sum to 50,000; cancel cells to 3,400; stratum sums to 22,500,000; 1,260 + 630 = 1,890; 1,450 x 2 + 6,300 = 9,200; 15,600 / 3,000 = 5.2; 3,410 / 1,100 = 3.1; ticket categories to 22,000; funnel chain subsets; demo big-band avg (60,000 + 240) / 251 = 240.0; demo fresh-stock budget 1,030 + 4 + 16 = 1,050).
 
 ## 14. Verification catalog (V01-V60)
 

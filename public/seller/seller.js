@@ -74,6 +74,8 @@
     if (d < WK * 8) { var w = Math.round(d / WK); return w + ' week' + (w > 1 ? 's' : '') + ' ago'; }
     var mo = Math.round(d / (DAY * 30)); return mo + ' month' + (mo > 1 ? 's' : '') + ' ago';
   }
+  // Stale when the stock timestamp is more than 7 days before FROZEN_NOW (P3 prop).
+  function isStale(fromIso, nowIso) { var d = diffSec(fromIso, nowIso); return d != null && d > 7 * 86400; }
 
   // Manual calendar-day addition (no Date object involved at all) for the
   // requested/settled payout columns: requested = period_end, settled = period_end
@@ -414,7 +416,9 @@
       tr.appendChild(el('td', { text: p.name || ('Product ' + p.id) }));
       tr.appendChild(el('td', { class: 'nb-money', text: NB.money(p.price) }));
       tr.appendChild(el('td', { class: 'nb-money', text: String(p.stock_qty) }));
-      tr.appendChild(el('td', { text: (p.stock_last_updated_at && nowIso) ? relTime(p.stock_last_updated_at, nowIso) : 'Unknown' }));
+      var stockTd = el('td', { text: (p.stock_last_updated_at && nowIso) ? relTime(p.stock_last_updated_at, nowIso) : 'Unknown' });
+      if (p.stock_last_updated_at && nowIso && isStale(p.stock_last_updated_at, nowIso)) stockTd.classList.add('sc-stale');
+      tr.appendChild(stockTd);
       var actionTd = el('td', {});
       var editBtn = el('button', {
         class: 'nb-btn sc-row-btn', type: 'button', 'data-testid': 'seller-edit-stock-' + p.id, text: 'Edit stock'

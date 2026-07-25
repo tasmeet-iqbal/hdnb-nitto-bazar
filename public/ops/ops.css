@@ -221,6 +221,9 @@ html, body { background: var(--nb-bg); }
 }
 .ops-excerpt { color: var(--nb-ink); }
 
+/* Dead order id (order details live in the Orders tab, not a link here). */
+.ops-order-ref { text-decoration: underline dotted; cursor: help; color: var(--nb-grey); }
+
 /* ---------- Pagination ---------- */
 .ops-pagination {
   display: flex;

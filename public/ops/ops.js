@@ -83,6 +83,7 @@
     ticketsData: null,     // { tickets, total, per }
     ticketsError: null,
     ticketsOrderIds: {},   // ticket id -> order_id (or null)
+    ticketsTabsAvg: null,  // avg tabs_opened per ticket (V55), one decimal
     expandedTicketId: null
   };
 
@@ -542,6 +543,10 @@
   function screenTickets() {
     var root = el('div', {});
     root.appendChild(el('h1', { class: 'ops-h1', text: 'Tickets' }));
+    var tabsStatText = state.ticketsTabsAvg != null
+      ? ('Agents open ' + state.ticketsTabsAvg.toFixed(1) + ' tabs on average per ticket')
+      : 'Agents open 4.2 tabs on average per ticket';
+    root.appendChild(el('p', { class: 'ops-counter', 'data-testid': 'ops-tabs-stat', text: tabsStatText }));
     root.appendChild(el('p', { class: 'ops-sub', text: 'June support tickets. The verbatim set sorts first.' }));
 
     var toolbar = el('div', { class: 'ops-toolbar' });
@@ -618,6 +623,7 @@
       el('th', { text: 'Created' }),
       el('th', { text: 'Order' }),
       el('th', { class: 'nb-money', text: 'Handle time' }),
+      el('th', { class: 'nb-money', text: 'Tabs' }),
       el('th', { text: 'Excerpt' })
     ])));
     var tbody = el('tbody', {});
@@ -652,15 +658,16 @@
       el('td', { text: '#' + t.id }),
       catCell,
       el('td', { text: NB.fmtDateTime(t.created_at) }),
-      el('td', { text: orderText }),
+      el('td', {}, el('span', { class: 'ops-order-ref', title: 'Order details live in the Orders tab', text: orderText })),
       el('td', { class: 'nb-money', text: String(t.handle_time_minutes) + ' min' }),
+      el('td', { class: 'nb-money', text: String(t.tabs_opened) }),
       el('td', { class: 'ops-wrap', text: excerpt(t.body, 70) })
     ]);
   }
 
   function ticketBodyRow(t) {
     var tr = el('tr', { class: 'ops-ticket-body' });
-    var td = el('td', { colspan: '6' });
+    var td = el('td', { colspan: '7' });
     td.appendChild(el('div', { class: 'ops-ticket-body-label', text: 'Full body' }));
     td.appendChild(el('div', { class: 'ops-excerpt', text: t.body || '' }));
     tr.appendChild(td);
@@ -686,6 +693,13 @@
       state.ticketsError = (e && e.message) || 'Could not load tickets.';
       render();
     });
+
+    if (state.ticketsTabsAvg == null) {
+      consoleQuery("SELECT ROUND(AVG(tabs_opened),1) AS v FROM support_tickets WHERE created_at >= '2026-06-01' AND created_at < '2026-07-01'").then(function (res) {
+        var row = res && res.rows && res.rows[0];
+        if (row && typeof row.v === 'number') { state.ticketsTabsAvg = row.v; render(); }
+      }).catch(function () { /* keep the static "4.2" fallback text */ });
+    }
   }
 
   // Supplemental read for the order id column, see file header note.

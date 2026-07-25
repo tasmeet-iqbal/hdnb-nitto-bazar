@@ -1,6 +1,6 @@
 # Featured products manifest
 
-Seeded by A1 as product ids 1-16 (first rows in `products`, all belonging to active mid-band sellers, stock_qty > 0, stock_last_updated_at recent). Buyer home shows these. Images live at `public/assets/products/p<id>.jpg` (or .svg fallback); the `products.image` column stores the relative path.
+Seeded by A1 as product ids 1-16 (first rows in `products`, all belonging to the active big-band demo seller 999002, stock_qty > 0, stock_last_updated_at recent). Buyer home shows these. Images live at `public/assets/products/p<id>.jpg` (or .svg fallback); the `products.image` column stores the relative path.
 
 | id | name_en | name_bn | category | price BDT |
 |---|---|---|---|---|

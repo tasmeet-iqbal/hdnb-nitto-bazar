@@ -199,6 +199,10 @@ html, body { height: 100%; }
 
 .sc-days-slow { font-weight: 700; }
 
+/* P3 teaching prop: stock updated more than 7 days ago reads in warning amber,
+   same token/pattern as .bx-stale.is-warn (buyer) and .ops-chip.is-warn (ops). */
+.sc-stale { color: var(--nb-status-placed); font-weight: 700; }
+
 /* ---------- Stock-edit modal (P3 prop: the round trip must feel like work) ---------- */
 
 .sc-modal-scrim {

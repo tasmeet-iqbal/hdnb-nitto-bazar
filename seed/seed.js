@@ -124,6 +124,9 @@ function groupZ() {
   let mo = 0; for (const k of keys) mo += C.MONTHLY[k].orders;
   if (mo !== C.TOTAL_ORDERS) fail('monthly orders total');
   if (C.DELIVERY.juneTwoAttempt * C.DELIVERY.attemptCost !== C.DELIVERY.juneRedeliveryCost) fail('redelivery cost');
+  // Demo seller joins the big band (240-SKU catalog) without moving V21 or V22.
+  if ((C.SELLERS.big.sumSku + C.SELLERS.big.avgSku) / (C.SELLERS.big.count + 1) !== 240.0) fail('demo big-band avg 240.0 (V21)');
+  if (C.BIG_SELLER_RECENT_STOCK + C.DEMO_FRESH_BULK + C.FEATURED.length !== 1050) fail('demo fresh-stock budget 1050 (V22)');
   console.log('Group Z: all constant self-checks passed.');
 }
 
@@ -207,8 +210,8 @@ function main() {
   // survivors (never churned) = 3000 keepers.
   const survivors = activePool.slice();
   if (survivors.length !== 3000) throw new Error(`expected 3000 survivors, got ${survivors.length}`);
-  // demo seller must be a mid keeper created m1. Force one survivor's id to the demo id.
-  // Pick a survivor created in m1 to become the demo seller (reassign its id).
+  // demo seller must be a keeper created m1 (it lands in the big band below). Force
+  // one survivor's id to the demo id: pick a survivor created in m1, reassign its id.
   let demoIdxInSurv = survivors.findIndex((id) => sellers[id - 1].createdMonth === 1);
   const demoOldId = survivors[demoIdxInSurv];
   sellers[demoOldId - 1].id = DEMO_SELLER;
@@ -217,10 +220,11 @@ function main() {
   const sellerById = new Map();
   for (const s of sellers) sellerById.set(s.id, s);
 
-  // assign bands to survivors: 250 big, 1250 mid, 1500 small. Demo seller is mid.
+  // assign bands to survivors: 251 big (250 generic + demo), 1249 mid, 1500 small.
+  // The demo seller is held out here and joins the big band after the pairing loop.
   const survShuffled = rng.shuffle(survivors.slice());
   const bigActive = [], midActive = [], smallActive = [];
-  // ensure demo seller lands in mid: place it first in mid then fill.
+  // fill the generic bands first; the demo id is excluded and added to big below.
   const withoutDemo = survShuffled.filter((id) => id !== DEMO_SELLER);
   for (let i = 0; i < withoutDemo.length; i++) {
     const id = withoutDemo[i];
@@ -228,22 +232,27 @@ function main() {
     else if (midActive.length < C.SELLERS.mid.count - 1) midActive.push(id);
     else smallActive.push(id);
   }
-  midActive.push(DEMO_SELLER);
-  if (bigActive.length !== 250 || midActive.length !== 1250 || smallActive.length !== 1500) {
-    throw new Error(`band sizes off: ${bigActive.length}/${midActive.length}/${smallActive.length}`);
-  }
 
   // sku_count assignment.
   const skuOf = new Map();
-  // big: compensating pairs summing to 60000, avg 240, all > 100.
+  // big: compensating pairs summing to 60000, avg 240, all > 100. Runs over the 250
+  // generic big sellers only (even count) BEFORE the demo joins, so the i += 2 loop
+  // never reads past the end of an odd array and corrupts skuOf.
   const bigShuffled = rng.shuffle(bigActive.slice());
   for (let i = 0; i < bigShuffled.length; i += 2) {
     const k2 = rng.int(0, 100);
     skuOf.set(bigShuffled[i], 240 - k2);
     skuOf.set(bigShuffled[i + 1], 240 + k2);
   }
-  // mid: 20-100, low-skewed (avg ~ 24).
-  for (const id of midActive) skuOf.set(id, id === DEMO_SELLER ? 24 : rng.int(20, 30));
+  // demo seller joins the big band now: exactly the band-average catalog, no rng
+  // draw. (60000 + 240) / 251 = 240.0 keeps V21 exact.
+  bigActive.push(DEMO_SELLER);
+  skuOf.set(DEMO_SELLER, C.SELLERS.big.avgSku);
+  if (bigActive.length !== 251 || midActive.length !== 1249 || smallActive.length !== 1500) {
+    throw new Error(`band sizes off: ${bigActive.length}/${midActive.length}/${smallActive.length}`);
+  }
+  // mid: 20-100, low-skewed. 1249 generic sellers, exactly one rng draw each.
+  for (const id of midActive) skuOf.set(id, rng.int(20, 30));
   // small: 1-19.
   for (const id of smallActive) skuOf.set(id, rng.int(3, 15));
   // churned sellers: small catalogs.
@@ -299,7 +308,7 @@ function main() {
   phase(`delivery_agents (${aid} rows, 1200 active)`);
 
   // ---------- products ----------
-  // Featured products ids 1-16 belong to the demo seller (active mid-band).
+  // Featured products ids 1-16 belong to the demo seller (active big-band).
   let pid = 0;
   const prodRange = new Map(); // sellerId -> {start, count} for bulk (non-featured) products
   const bigProductIds = [];
@@ -313,9 +322,27 @@ function main() {
   // bulk products for every seller.
   const isBig = new Set(bigActive);
   for (const s of sellers) {
+    if (s.id === DEMO_SELLER) {
+      // Demo seller: 224 curated bulk products on top of the 16 featured rows above,
+      // for a full 240-SKU catalog. DEMO_FRESH_BULK get a fresh (in-window) stock
+      // date; the rest are stale, biased toward April into early June, so the seller
+      // table reads "2 months ago". Demo products are NOT pushed to bigProductIds:
+      // V22's generic sample stays 1030 and the demo's 20 fresh rows are budgeted in.
+      const bulk = skuOf.get(s.id) - C.FEATURED.length; // 240 - 16 = 224
+      prodRange.set(s.id, { start: pid + 1, count: bulk, demo: true });
+      for (let i = 0; i < bulk; i++) {
+        pid += 1;
+        const nm = C.DEMO_BULK_NAMES[i % C.DEMO_BULK_NAMES.length];
+        const fresh = i < C.DEMO_FRESH_BULK;
+        // stale day-of-year 91-165 (Apr to early Jun), skewed toward 91 (April heavy).
+        const stk = fresh ? recentStock() : U.randomTsInDoy(91 + Math.floor(Math.pow(rng.next(), 1.7) * 75), rng);
+        stmt.product.run(pid, s.id, nm.name, nm.name_bn, nm.category, nm.price, rng.int(0, 220), stk, null); txTick();
+      }
+      continue;
+    }
     const total = skuOf.get(s.id);
-    const bulk = s.id === DEMO_SELLER ? total - C.FEATURED.length : total; // demo hosts 16 featured
-    prodRange.set(s.id, { start: pid + 1, count: bulk, demo: s.id === DEMO_SELLER });
+    const bulk = total;
+    prodRange.set(s.id, { start: pid + 1, count: bulk, demo: false });
     const big = isBig.has(s.id);
     for (let i = 0; i < bulk; i++) {
       pid += 1;
@@ -328,7 +355,9 @@ function main() {
   }
   phase(`products (${pid} rows)`);
 
-  // exactly 1050 big-seller products get a recent stock update (V22 = 1050/250 = 4.2).
+  // 1030 generic big-seller products get a recent stock update; with the demo
+  // seller's 16 fresh featured + 4 fresh bulk that is 1050 fresh big-band products
+  // (V22 = 1050/250 = 4.2). bigProductIds holds generic big products only.
   const recentBig = rng.sampleExact(bigProductIds, C.BIG_SELLER_RECENT_STOCK);
   const updStock = db.prepare('UPDATE products SET stock_last_updated_at=? WHERE id=?');
   for (const idp of recentBig) { updStock.run(recentStock(), idp); txTick(); }
@@ -338,7 +367,8 @@ function main() {
   function pickProduct(sellerId) {
     const r = prodRange.get(sellerId);
     if (r.demo) {
-      const x = rng.int(0, 24 - 1);
+      // span the full demo catalog: 16 featured ids + r.count bulk ids. One draw.
+      const x = rng.int(0, r.count + C.FEATURED.length - 1);
       if (x < C.FEATURED.length) return x + 1; // featured id
       return r.start + (x - C.FEATURED.length);
     }
@@ -595,7 +625,7 @@ function main() {
   emitReviews();
   phase('app_reviews');
 
-  // ---------- demo personas: 4 in-flight July orders ----------
+  // ---------- demo personas: 6 in-flight July orders ----------
   // V57 scopes to placed_at < '2026-07-01', so these July rows cannot move any
   // asserted figure. They exist so seller/ops/rider queues look alive on a fresh
   // reset (numbers.md section 12) instead of empty until the first live demo.
@@ -1059,6 +1089,25 @@ function main() {
       if (states[s] === 'assigned') {
         stmt.delivery.run(oid, C.DEMO.riderId, 1, placedAt, null, null, null, 60); txTick();
       }
+    }
+    // Two more in-flight orders placed by the DEMO buyer (999001) on the demo seller,
+    // so the demo buyer's own Orders tab is not empty on a fresh reset. One is with
+    // the demo rider (999003); the other rides with a generic active agent so the
+    // rider demo queue is not crowded. July timestamps, excluded from V57.
+    const otherAgent = activeAgents.find((a) => a !== C.DEMO.riderId);
+    const buyerInflight = [
+      { status: 'assigned', featured: C.FEATURED[1], agent: C.DEMO.riderId },   // featured id 2
+      { status: 'picked_up', featured: C.FEATURED[2], agent: otherAgent }        // featured id 3
+    ];
+    for (const b of buyerInflight) {
+      oid += 1;
+      const doy = rng.int(186, 188); // Jul 5-7, before FROZEN_NOW Jul 10
+      const placedAt = U.randomTsInDoy(doy, rng);
+      const item = b.featured.price;
+      stmt.order.run(oid, C.DEMO.buyerId, C.DEMO.sellerId, placedAt, 0, 'cod', b.status, item, 60, 0, null, null, null, JSON.stringify({ demo: 1, inflight: 1 })); txTick();
+      stmt.item.run(oid, b.featured.id, 1, item); txTick();
+      stmt.payment.run(oid, 'cod', 'pending', item + 60, null); txTick();
+      stmt.delivery.run(oid, b.agent, 1, placedAt, null, null, null, 60); txTick();
     }
   }
 }
