@@ -10,7 +10,7 @@ const SCALE = Number(process.env.SEED_SCALE || 1);
 const PRNG_SEED = 20260601;
 
 // Clock (numbers.md section 1). Kept here so the seed never constructs a Date.
-const FROZEN_NOW = '2026-07-10 10:00:00';
+const FROZEN_NOW = '2026-07-25 10:00:00';
 const ANALYSIS_MONTH = '2026-06';
 
 // Month code -> day-of-year window for 2026 (not a leap year).

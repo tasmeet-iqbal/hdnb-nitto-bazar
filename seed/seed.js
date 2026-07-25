@@ -314,7 +314,7 @@ function main() {
   const bigProductIds = [];
   const oldStock = () => U.randomTsInDoy(rng.int(60, 176), rng); // weeks to months before FROZEN_NOW
   const midStock = () => U.randomTsInDoy(rng.int(120, 190), rng);
-  const recentStock = () => U.randomTsInDoy(rng.int(185, 190), rng); // within the 7-day window
+  const recentStock = () => U.randomTsInDoy(rng.int(200, 205), rng); // Jul 19-24, within the 7-day window before FROZEN_NOW
   for (const f of C.FEATURED) {
     pid += 1; // ids 1-16
     stmt.product.run(f.id, DEMO_SELLER, f.name, f.name_bn, f.category, f.price, rng.int(25, 200), recentStock(), `assets/products/p${f.id}.jpg`); txTick();
@@ -1080,7 +1080,7 @@ function main() {
     const featured = C.FEATURED[0];
     for (let s = 0; s < states.length; s++) {
       oid += 1;
-      const doy = rng.int(184, 189); // Jul 3-8, before FROZEN_NOW Jul 10
+      const doy = rng.int(199, 204); // Jul 18-23, before FROZEN_NOW Jul 25
       const placedAt = U.randomTsInDoy(doy, rng);
       const item = featured.price;
       stmt.order.run(oid, pickRepeatBuyer(), C.DEMO.sellerId, placedAt, 0, 'cod', states[s], item, 60, 0, null, null, null, JSON.stringify({ demo: 1, inflight: 1 })); txTick();
@@ -1101,7 +1101,7 @@ function main() {
     ];
     for (const b of buyerInflight) {
       oid += 1;
-      const doy = rng.int(186, 188); // Jul 5-7, before FROZEN_NOW Jul 10
+      const doy = rng.int(201, 203); // Jul 20-22, before FROZEN_NOW Jul 25
       const placedAt = U.randomTsInDoy(doy, rng);
       const item = b.featured.price;
       stmt.order.run(oid, C.DEMO.buyerId, C.DEMO.sellerId, placedAt, 0, 'cod', b.status, item, 60, 0, null, null, null, JSON.stringify({ demo: 1, inflight: 1 })); txTick();

@@ -5,7 +5,8 @@ Single source of truth for every figure in the sandbox. Every count here is a ha
 ## 1. Calendar and clock
 
 - Seeded months: Jan 2026 (m1) through Jun 2026 (m6). Analysis month = June 2026 (`placed_at >= '2026-06-01' AND placed_at < '2026-07-01'`).
-- FROZEN_NOW = `2026-07-10 10:00:00`. Served by `server/clock.js` and `GET /api/meta`. No `new Date()` in any data path anywhere in the codebase (lint enforces).
+- FROZEN_NOW = `2026-07-25 10:00:00`. Served by `server/clock.js` and `GET /api/meta`. No `new Date()` in any data path anywhere in the codebase (lint enforces).
+- Moving FROZEN_NOW means moving three things with it, or V22 breaks: `recentStock()` in `seed/seed.js`, the two July in-flight `doy` ranges below it, and the hardcoded 7-day window in V22 (`shared/verification-catalog.js`). V22 counts stock updates in the week ending at FROZEN_NOW.
 - All demo writes timestamp at FROZEN_NOW (July), so they are structurally invisible to every June-filtered figure.
 - Timestamps: TEXT ISO `YYYY-MM-DD HH:MM:SS`. Money: INTEGER BDT.
 

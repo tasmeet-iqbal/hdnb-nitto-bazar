@@ -1,10 +1,10 @@
 'use strict';
-// The one and only clock. FROZEN_NOW is a constant (2026-07-10 10:00:00) so the
+// The one and only clock. FROZEN_NOW is a constant (2026-07-25 10:00:00) so the
 // sandbox is time-stable and every demo write lands in July, structurally invisible
 // to every June-filtered figure. No new Date() is needed anywhere in the codebase.
 
-const FROZEN_NOW = '2026-07-10 10:00:00';
-const FROZEN_DATE = '2026-07-10';
+const FROZEN_NOW = '2026-07-25 10:00:00';
+const FROZEN_DATE = '2026-07-25';
 const ANALYSIS_MONTH = '2026-06';
 
 function now() { return FROZEN_NOW; }

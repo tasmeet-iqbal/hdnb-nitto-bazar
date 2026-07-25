@@ -102,7 +102,8 @@ body {
   background: var(--hd-white);
 }
 .hd-topbar-spacer { flex: 1 1 auto; }
-.hd-brand { display: flex; align-items: center; gap: 10px; }
+.hd-brand { display: flex; align-items: center; gap: 12px; }
+.hd-brand-logo { height: 44px; width: auto; display: block; }
 .hd-brand-badge {
   display: inline-flex;
   align-items: center;

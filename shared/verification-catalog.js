@@ -103,8 +103,8 @@ const CATALOG = [
   { id: 'V22', label: 'Big seller SKUs updated per week', tol: 0, expected: 4.2,
     sql: `SELECT ROUND(COUNT(*)*1.0/250,1) AS v FROM products p JOIN sellers s ON p.seller_id=s.id
            WHERE s.churned_at IS NULL AND s.sku_count > 100
-             AND p.stock_last_updated_at >= '2026-07-03 10:00:00'
-             AND p.stock_last_updated_at <= '2026-07-10 10:00:00'` },
+             AND p.stock_last_updated_at >= '2026-07-18 10:00:00'
+             AND p.stock_last_updated_at <= '2026-07-25 10:00:00'` },
 
   { id: 'V23', label: 'Eligible checkout_viewed', tol: 0, expected: 30000,
     sql: `SELECT COUNT(*) AS v FROM events e JOIN users u ON e.user_id=u.id
