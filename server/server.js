@@ -128,7 +128,8 @@ app.get('/api/products/:id', (req, res) => {
 
 app.post('/api/promo/validate', (req, res) => {
   const code = (req.body && req.body.code || '').trim();
-  if (code === 'NEWUSER50') return res.json({ valid: true, discount_amount: 50 });
+  // demo: any non-empty code is accepted, 50 BDT off.
+  if (code) return res.json({ valid: true, discount_amount: 50 });
   res.json({ valid: false, discount_amount: 0 });
 });
 
@@ -159,7 +160,8 @@ app.post('/api/orders', (req, res) => {
   // promo.
   let discount = 0;
   let promoCode = null;
-  if (body.promo_code && String(body.promo_code).trim() === 'NEWUSER50') { discount = 50; promoCode = 'NEWUSER50'; }
+  const rawPromo = body.promo_code ? String(body.promo_code).trim() : '';
+  if (rawPromo) { discount = 50; promoCode = rawPromo.toUpperCase(); }
 
   const nowTs = clock.now();
   const meta = JSON.stringify({ demo: 1, address: body.address || null });
