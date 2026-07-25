@@ -84,18 +84,34 @@
   var byId = {};
 
   function presetOptionLabel(p) {
-    return p.id + ': ' + p.label + ' (' + formatNumber(p.expected) + ')';
+    if (typeof p.expected === 'number' && isFinite(p.expected)) {
+      return p.id + ': ' + p.label + ' (' + formatNumber(p.expected) + ')';
+    }
+    return p.id + ': ' + p.label;
   }
 
   function loadPresets() {
     return api('/api/console/presets').then(function (data) {
-      presets = (data && data.presets) || [];
+      var verified = (data && data.presets) || [];
+      var big = (data && data.bigPicture) || [];
+      var groups = (data && data.groups) || [];
+      presets = verified.concat(big);
       presets.forEach(function (p) { byId[p.id] = p; });
-      presets.forEach(function (p) {
-        var opt = document.createElement('option');
-        opt.value = p.id;
-        opt.textContent = presetOptionLabel(p);
-        presetSelect.appendChild(opt);
+
+      groups.forEach(function (group) {
+        var groupPresets = group.key === 'big'
+          ? big
+          : verified.filter(function (p) { return (p.group || 'baseline') === group.key; });
+        if (groupPresets.length === 0) { return; }
+        var og = document.createElement('optgroup');
+        og.label = group.label;
+        groupPresets.forEach(function (p) {
+          var opt = document.createElement('option');
+          opt.value = p.id;
+          opt.textContent = presetOptionLabel(p);
+          og.appendChild(opt);
+        });
+        presetSelect.appendChild(og);
       });
     });
   }

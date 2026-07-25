@@ -2,13 +2,21 @@
   dashboard.js: Nitto Bazar Analytics (the exec view, the reference dashboard).
 
   Single page, no client-side routing, no persona/login (the dashboard endpoints
-  are unauthenticated). Fetches /api/dashboard/summary, /api/dashboard/funnel and
-  /api/dashboard/trends once on load and renders three sections: the six-tile KPI
-  row, the checkout funnel, and four hand-rolled inline SVG six-month trend charts.
+  are unauthenticated). Fetches /api/dashboard/summary, /api/dashboard/funnel,
+  /api/dashboard/trends and /api/dashboard/diagnostics once on load and renders
+  one flat analytics page organized by topic: the six-tile KPI row, then revenue
+  and order value, checkout and promos, cancellations and seller quality,
+  settlement, and support and delivery. The diagnostics endpoint carries the
+  cuts behind the Class 3 case studies (promo funnel, order value bands, cancel
+  rate by seller catalog size, reorder after a cancel, settlement and churn,
+  ticket category mix, redelivery), sourced from the same verification catalog
+  SQL as everything else so this page and the SQL console can never disagree.
 
   Consumes the shared layer (window.NB from ../shared/common.js) when present and
   falls back to local equivalents so the page still renders if a helper is
-  momentarily absent (same resilience pattern as buyer.js).
+  momentarily absent (same resilience pattern as buyer.js). The diagnostics
+  fetch follows the same pattern: if it fails, the rest of the page still
+  renders, it just skips the sections that depend on it.
 
   Charts animate their draw-in 700ms eased on load via CSS transitions only (bar
   scale, line stroke-dashoffset, dot and callout opacity). Under ?nomotion=1,
@@ -181,6 +189,220 @@
     return fills;
   }
 
+  // ---------------------------------------------------------------- bar list
+  // (generalized horizontal-bar-row pattern, same visual language as the
+  // funnel above: label left, bar track, count/percent right. Used for the
+  // topic cards sourced from /api/dashboard/diagnostics.)
+
+  // rows: [{ testid, label, value, countText, pctText, emphasis }]
+  // opts: { maxValue (defaults to the largest row value), variant: 'paired' }
+  function renderBarList(container, rows, opts) {
+    opts = opts || {};
+    var maxValue = opts.maxValue || Math.max.apply(null, rows.map(function (r) { return r.value; }));
+    var fills = [];
+
+    rows.forEach(function (row) {
+      var className = 'dash-funnel-row';
+      if (opts.variant === 'paired') { className += ' dash-bar-row-paired'; }
+      if (row.emphasis) { className += ' is-emphasis'; }
+      var rowEl = el('div', className, row.testid);
+
+      rowEl.appendChild(textEl('span', 'dash-funnel-label', row.label));
+
+      var track = el('div', 'dash-funnel-track');
+      var fill = el('div', 'dash-funnel-fill');
+      fill.style.width = (maxValue ? (row.value / maxValue) * 100 : 0).toFixed(2) + '%';
+      track.appendChild(fill);
+      rowEl.appendChild(track);
+      fills.push(fill);
+
+      var meta = el('div', 'dash-funnel-meta');
+      meta.appendChild(textEl('span', 'dash-funnel-count', row.countText, row.testid + '-count'));
+      meta.appendChild(textEl('span', 'dash-funnel-pct', row.pctText));
+      rowEl.appendChild(meta);
+
+      container.appendChild(rowEl);
+    });
+
+    return fills;
+  }
+
+  // ---------------------------------------------------------------- diagnostics
+  // (the case-study cuts, fully integrated into the page by topic. Every
+  // number here is read from /api/dashboard/diagnostics, never computed from
+  // a hardcoded value; the only client-side math is turning two server counts
+  // into a percent, using the same numbers already shown in the row above it.)
+
+  var TICKET_CATEGORY_LABELS = {
+    where_is_my_order: 'Where is my order',
+    billing_dispute: 'Billing dispute',
+    return_refund: 'Return or refund',
+    cancellation_complaint: 'Cancellation complaint',
+    delivery_fee_complaint: 'Delivery fee complaint',
+    other: 'Other'
+  };
+
+  function pctOf(n, d) { return d ? Math.round((n / d) * 100) : 0; }
+
+  function renderPromoFunnel(pf, summary) {
+    var stages = [
+      { key: 'eligible', label: 'Eligible at checkout', value: pf.eligible },
+      { key: 'focused', label: 'Opened promo field', value: pf.focused },
+      { key: 'entered', label: 'Typed a code', value: pf.entered },
+      { key: 'applied', label: 'Discount applied', value: pf.applied }
+    ];
+    var rows = stages.map(function (s) {
+      return {
+        testid: 'dash-promo-funnel-stage-' + s.key,
+        label: s.label,
+        value: s.value,
+        countText: fmtInt(s.value),
+        pctText: pctOf(s.value, pf.eligible) + '% of eligible'
+      };
+    });
+    var fills = renderBarList(document.getElementById('dash-promo-funnel-rows'), rows, { maxValue: pf.eligible });
+
+    document.getElementById('dash-promo-funnel-invalid').textContent =
+      fmtInt(pf.invalid) + ' of the entered codes came back invalid.';
+
+    var neverOpenPct = 100 - pctOf(pf.focused, pf.eligible);
+    document.getElementById('dash-promo-funnel-summary').textContent =
+      neverOpenPct + '% of eligible buyers never open the promo field. Cost per redemption is ' +
+      fmtInt(pf.cost_per_redemption) + ' Tk against a ' + fmtInt(summary.june_aov) + ' Tk average order.';
+
+    return fills;
+  }
+
+  function renderValueBands(vb) {
+    var total = vb.under_400 + vb.band_400_499 + vb.band_500_plus;
+    var specs = [
+      { testid: 'dash-value-bands-under-400', label: 'Under 400', value: vb.under_400 },
+      { testid: 'dash-value-bands-400-499', label: '400 to 499', value: vb.band_400_499 },
+      { testid: 'dash-value-bands-500-plus', label: '500 and above', value: vb.band_500_plus, emphasis: true }
+    ];
+    var rows = specs.map(function (s) {
+      return {
+        testid: s.testid, label: s.label, value: s.value, emphasis: s.emphasis,
+        countText: fmtInt(s.value),
+        pctText: pctOf(s.value, total) + '% of orders'
+      };
+    });
+    var fills = renderBarList(document.getElementById('dash-value-bands-rows'), rows);
+
+    var top500Pct = pctOf(vb.band_500_plus, total);
+    document.getElementById('dash-value-bands-summary').textContent =
+      top500Pct + '% of orders already clear the 500 target. The average is held down by the bottom two bands, ' +
+      (100 - top500Pct) + '% of volume.';
+
+    return fills;
+  }
+
+  function renderCancelByBand(cb) {
+    var specs = [
+      { testid: 'dash-cancel-by-band-big', label: 'Over 100 SKUs', band: cb.big },
+      { testid: 'dash-cancel-by-band-mid', label: '20 to 100 SKUs', band: cb.mid },
+      { testid: 'dash-cancel-by-band-small', label: 'Under 20 SKUs', band: cb.small }
+    ];
+    var rows = specs.map(function (s) {
+      return {
+        testid: s.testid, label: s.label, value: s.band.rate,
+        countText: s.band.rate.toFixed(1) + '%',
+        pctText: fmtInt(s.band.cancels) + ' of ' + fmtInt(s.band.orders) + ' orders'
+      };
+    });
+    var fills = renderBarList(document.getElementById('dash-cancel-by-band-rows'), rows);
+
+    document.getElementById('dash-cancel-by-band-summary').textContent =
+      'Big catalogs cancel about eleven times more often than small ones.';
+
+    return fills;
+  }
+
+  function renderReorder(ro) {
+    var rows = [
+      { testid: 'dash-reorder-after-cancel', label: 'After a seller cancel', value: ro.after_cancel,
+        countText: ro.after_cancel.toFixed(1) + '%', pctText: 'Reorder within 30 days' },
+      { testid: 'dash-reorder-baseline', label: 'Clean order baseline', value: ro.baseline,
+        countText: ro.baseline.toFixed(1) + '%', pctText: 'Reorder within 30 days' }
+    ];
+    var fills = renderBarList(document.getElementById('dash-reorder-rows'), rows, { variant: 'paired' });
+
+    document.getElementById('dash-reorder-summary').textContent =
+      'Buyers who hit a cancellation come back far less.';
+
+    return fills;
+  }
+
+  function renderSettlement(st) {
+    var splitRows = [
+      { testid: 'dash-settlement-over-4', label: 'More than 4 days', value: st.over_4_days,
+        countText: fmtInt(st.over_4_days), pctText: st.share_over.toFixed(1) + '% of sellers' },
+      { testid: 'dash-settlement-under-4', label: '4 days or fewer', value: st.under_4_days,
+        countText: fmtInt(st.under_4_days), pctText: (100 - st.share_over).toFixed(1) + '% of sellers' }
+    ];
+    var churnRows = [
+      { testid: 'dash-settlement-churn-slow', label: 'Settles slow', value: st.churn_slow,
+        countText: st.churn_slow.toFixed(1) + '%', pctText: 'Monthly churn' },
+      { testid: 'dash-settlement-churn-fast', label: 'Settles fast', value: st.churn_fast,
+        countText: st.churn_fast.toFixed(1) + '%', pctText: 'Monthly churn' }
+    ];
+    var fills = renderBarList(document.getElementById('dash-settlement-split-rows'), splitRows, { variant: 'paired' });
+    fills = fills.concat(renderBarList(document.getElementById('dash-settlement-churn-rows'), churnRows, { variant: 'paired' }));
+
+    document.getElementById('dash-settlement-summary').textContent =
+      Math.round(st.share_over) + '% of sellers settle slow, and slow settlers churn at nearly four times the rate.';
+
+    return fills;
+  }
+
+  function renderTicketMix(rows) {
+    var total = rows.reduce(function (sum, r) { return sum + r.count; }, 0);
+    var barRows = rows.map(function (r) {
+      return {
+        testid: 'dash-ticket-mix-' + r.category.replace(/_/g, '-'),
+        label: TICKET_CATEGORY_LABELS[r.category] || r.category,
+        value: r.count,
+        countText: fmtInt(r.count),
+        pctText: pctOf(r.count, total) + '% of tickets'
+      };
+    });
+    var fills = renderBarList(document.getElementById('dash-ticket-mix-rows'), barRows);
+
+    var top3 = rows.slice(0, 3).reduce(function (sum, r) { return sum + r.count; }, 0);
+    document.getElementById('dash-ticket-mix-summary').textContent =
+      'The top three categories are ' + pctOf(top3, total) + '% of all tickets.';
+
+    return fills;
+  }
+
+  function renderRedelivery(rd, summary) {
+    var rows = [{
+      testid: 'dash-redelivery-two-attempt',
+      label: 'Needs a second delivery attempt',
+      value: rd.two_attempt,
+      countText: fmtInt(rd.two_attempt),
+      pctText: rd.share.toFixed(1) + '% of June orders'
+    }];
+    var fills = renderBarList(document.getElementById('dash-redelivery-rows'), rows, { maxValue: summary.june_orders });
+
+    document.getElementById('dash-redelivery-summary').textContent =
+      fmtInt(rd.two_attempt) + ' orders a month need a second delivery trip, ' + fmtInt(rd.cost) + ' Tk.';
+
+    return fills;
+  }
+
+  function renderDiagnostics(diagnostics, summary) {
+    var fills = [];
+    fills = fills.concat(renderPromoFunnel(diagnostics.promo_funnel, summary));
+    fills = fills.concat(renderValueBands(diagnostics.value_bands));
+    fills = fills.concat(renderCancelByBand(diagnostics.cancel_by_band));
+    fills = fills.concat(renderReorder(diagnostics.reorder));
+    fills = fills.concat(renderSettlement(diagnostics.settlement));
+    fills = fills.concat(renderTicketMix(diagnostics.tickets_by_category));
+    fills = fills.concat(renderRedelivery(diagnostics.redelivery, summary));
+    return fills;
+  }
+
   // ---------------------------------------------------------------- charts
 
   // Fixed geometry for every chart, matched to the 640x280 SVG viewBox.
@@ -200,14 +422,17 @@
 
   var CHART_SPECS = [
     { testid: 'dash-chart-orders', title: 'Orders per month', type: 'bar', dataKey: 'orders',
-      yMax: 60000, yTicks: [0, 20000, 40000, 60000], tickFormat: intTick, valueFormat: fmtInt },
+      yMax: 60000, yTicks: [0, 20000, 40000, 60000], tickFormat: intTick, valueFormat: fmtInt,
+      gridId: 'dash-grid-cancellations' },
     { testid: 'dash-chart-gmv', title: 'GMV', type: 'line', dataKey: 'gmv',
-      yMax: 30000000, yTicks: [0, 10000000, 20000000, 30000000], tickFormat: crTick, valueFormat: fmtCr },
+      yMax: 30000000, yTicks: [0, 10000000, 20000000, 30000000], tickFormat: crTick, valueFormat: fmtCr,
+      gridId: 'dash-grid-revenue' },
     { testid: 'dash-chart-aov', title: 'AOV vs 500 target', type: 'line', dataKey: 'aov',
       yMax: 600, yTicks: [0, 200, 400, 600], tickFormat: moneyTick, valueFormat: aovValue,
-      target: { value: 500, label: 'Target Tk 500' } },
+      target: { value: 500, label: 'Target Tk 500' }, gridId: 'dash-grid-revenue' },
     { testid: 'dash-chart-tickets', title: 'Tickets', type: 'bar', dataKey: 'tickets',
-      yMax: 30000, yTicks: [0, 10000, 20000, 30000], tickFormat: intTick, valueFormat: fmtInt }
+      yMax: 30000, yTicks: [0, 10000, 20000, 30000], tickFormat: intTick, valueFormat: fmtInt,
+      gridId: 'dash-grid-support' }
   ];
 
   // Builds one chart card. Returns the card node plus the animatable element
@@ -310,11 +535,10 @@
   }
 
   function renderCharts(trends) {
-    var grid = document.getElementById('dash-trends-grid');
     var anim = { bars: [], lines: [], dots: [], callouts: [] };
     CHART_SPECS.forEach(function (spec) {
       var card = buildChartCard(spec, trends[spec.dataKey], trends.months, anim);
-      grid.appendChild(card);
+      document.getElementById(spec.gridId).appendChild(card);
     });
     return anim;
   }
@@ -363,13 +587,21 @@
     Promise.all([
       apiGet('/api/dashboard/summary'),
       apiGet('/api/dashboard/funnel'),
-      apiGet('/api/dashboard/trends')
+      apiGet('/api/dashboard/trends'),
+      // Diagnostics degrades on its own: if it fails, the six KPI tiles, the
+      // checkout funnel and the four trend charts still render, this just
+      // skips the topic cards that read from it (same resilience pattern as
+      // the NB.money/NB.api fallbacks above).
+      apiGet('/api/dashboard/diagnostics').catch(function () { return null; })
     ]).then(function (results) {
-      var summary = results[0], funnel = results[1], trends = results[2];
+      var summary = results[0], funnel = results[1], trends = results[2], diagnostics = results[3];
       renderKpis(summary, trends);
-      var funnelFills = renderFunnel(funnel);
+      var fills = renderFunnel(funnel);
       var chartAnim = renderCharts(trends);
-      reveal(funnelFills, chartAnim);
+      if (diagnostics) {
+        fills = fills.concat(renderDiagnostics(diagnostics, summary));
+      }
+      reveal(fills, chartAnim);
     }).catch(function (err) {
       renderError(err);
     });

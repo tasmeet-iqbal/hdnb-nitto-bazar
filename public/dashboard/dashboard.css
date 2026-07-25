@@ -160,12 +160,67 @@ body { background: var(--nb-bg); }
   color: var(--nb-grey);
 }
 
-/* ---- Six-month trends: 2x2 grid of hand-rolled inline SVG charts ---- */
-.dash-trends-grid {
+/* ---- Topic sections: one flat analytics page, grouped by subject ---- */
+.dash-section { margin-bottom: 28px; }
+.dash-topic-grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
   gap: 20px;
+  align-items: start;
 }
+/* A card that reads better at full width (more rows, or a longer summary
+   sentence) spans both columns instead of sharing a row with a trend chart. */
+.dash-card-wide { grid-column: 1 / -1; }
+
+/* ---- List-style cards: bar-list cuts from /api/dashboard/diagnostics.
+   Same nb-card shell and dash-funnel-row bar pattern as the checkout funnel
+   and promo funnel, just with the summary sentence below the rows instead of
+   beside the title (these summaries run longer than the funnel's). ---- */
+.dash-list-card { padding: 20px 20px 18px; }
+.dash-list-card-title {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--nb-ink);
+  margin: 0 0 12px;
+}
+.dash-list-card-summary {
+  font-size: 13px;
+  color: var(--nb-grey);
+  margin: 12px 0 0;
+}
+.dash-list-card-summary:empty { margin: 0; }
+.dash-annotation {
+  font-size: 12px;
+  color: var(--nb-grey);
+  margin: 4px 0 0;
+}
+
+/* Emphasis: the row that clears the target reads in ink/teal text, same
+   tokens as everywhere else on the page, no new color. */
+.dash-funnel-row.is-emphasis .dash-funnel-label { color: var(--nb-ink); }
+.dash-funnel-row.is-emphasis .dash-funnel-count { color: var(--nb-primary); }
+
+/* Paired-bar comparison variant (reorder, settlement sub-views): two rows,
+   roomier so they read as a direct comparison rather than a funnel step. */
+.dash-bar-row-paired { padding: 14px 0; }
+
+/* Settlement card: two small views side by side inside one card. */
+.dash-settlement-views {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 28px;
+  margin-top: 16px;
+}
+.dash-settlement-view-title {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--nb-grey);
+  text-transform: uppercase;
+  letter-spacing: .02em;
+  margin: 0 0 4px;
+}
+
+/* ---- Trend charts: hand-rolled inline SVG, same shell as any topic card ---- */
 .dash-chart-card { padding: 20px 20px 12px; }
 .dash-chart-title {
   font-size: 14px;
@@ -224,7 +279,8 @@ body { background: var(--nb-bg); }
 /* ---- Responsive: keep legible down to a laptop, collapse grids gracefully ---- */
 @media (max-width: 1180px) {
   .dash-kpi-grid { grid-template-columns: repeat(2, 1fr); }
-  .dash-trends-grid { grid-template-columns: 1fr; }
+  .dash-topic-grid { grid-template-columns: 1fr; }
+  .dash-settlement-views { grid-template-columns: 1fr; gap: 20px; }
 }
 @media (max-width: 640px) {
   .dash-kpi-grid { grid-template-columns: 1fr; }

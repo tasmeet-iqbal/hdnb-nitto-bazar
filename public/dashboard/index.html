@@ -8,11 +8,14 @@
   no nav, no persona/login: the dashboard summary endpoints are unauthenticated.
   Honors ?nomotion=1 (see ../shared/common.js and dashboard.js).
 
-  Teaching note: this page's job is to look healthy in aggregate. It shows six KPI
-  tiles, the checkout funnel, and four six-month trend charts (orders, GMV, AOV,
-  tickets). The settlement-days trend and any per-seller-band, promo-funnel, or
-  settlement-histogram cut are deliberately not charted here; those cuts live in
-  the SQL console and the written cases, not on this page.
+  One flat analytics page, organized by topic: six KPI tiles, then revenue and
+  order value, checkout and promos, cancellations and seller quality,
+  settlement, and support and delivery. Every chart and card in every section,
+  including the cuts behind the Class 3 case studies (promo funnel, order
+  value bands, cancel rate by seller catalog size, reorder after a cancel,
+  settlement and churn, ticket category mix, redelivery), reads from the same
+  verification catalog SQL as the SQL console, so this page and the console
+  can never disagree.
 -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -41,20 +44,106 @@
     <!-- Six stat tiles injected by dashboard.js: orders, gmv, aov, cancel-rate, settlement, tickets. -->
   </section>
 
-  <section class="nb-card dash-funnel-card" data-testid="dash-funnel">
-    <div class="dash-funnel-header">
-      <h2 class="dash-funnel-title">Checkout funnel</h2>
-      <p class="dash-funnel-summary" id="dash-funnel-summary" data-testid="dash-funnel-summary"></p>
-    </div>
-    <div class="dash-funnel-rows" id="dash-funnel-rows">
-      <!-- Four funnel rows injected by dashboard.js. -->
+  <section class="dash-section">
+    <h2 class="dash-section-title">Revenue and order value</h2>
+    <div class="dash-topic-grid" id="dash-grid-revenue">
+      <!-- GMV and AOV trend charts injected by dashboard.js. -->
+      <section class="nb-card dash-list-card" data-testid="dash-value-bands">
+        <h3 class="dash-list-card-title">Order value bands</h3>
+        <div class="dash-funnel-rows" id="dash-value-bands-rows">
+          <!-- Three band rows injected by dashboard.js. -->
+        </div>
+        <p class="dash-list-card-summary" id="dash-value-bands-summary" data-testid="dash-value-bands-summary"></p>
+      </section>
     </div>
   </section>
 
-  <section class="dash-trends">
-    <h2 class="dash-section-title">Six-month trends</h2>
-    <div class="dash-trends-grid" id="dash-trends-grid">
-      <!-- Four chart cards injected by dashboard.js: orders, gmv, aov, tickets. -->
+  <section class="dash-section">
+    <h2 class="dash-section-title">Checkout and promos</h2>
+    <div class="dash-topic-grid" id="dash-grid-checkout">
+      <section class="nb-card dash-funnel-card dash-card-wide" data-testid="dash-funnel">
+        <div class="dash-funnel-header">
+          <h2 class="dash-funnel-title">Checkout funnel</h2>
+          <p class="dash-funnel-summary" id="dash-funnel-summary" data-testid="dash-funnel-summary"></p>
+        </div>
+        <div class="dash-funnel-rows" id="dash-funnel-rows">
+          <!-- Four funnel rows injected by dashboard.js. -->
+        </div>
+      </section>
+      <section class="nb-card dash-list-card dash-card-wide" data-testid="dash-promo-funnel">
+        <h3 class="dash-list-card-title">Promo funnel</h3>
+        <div class="dash-funnel-rows" id="dash-promo-funnel-rows">
+          <!-- Four promo-funnel rows injected by dashboard.js. -->
+        </div>
+        <p class="dash-annotation" id="dash-promo-funnel-invalid" data-testid="dash-promo-funnel-invalid"></p>
+        <p class="dash-list-card-summary" id="dash-promo-funnel-summary" data-testid="dash-promo-funnel-summary"></p>
+      </section>
+    </div>
+  </section>
+
+  <section class="dash-section">
+    <h2 class="dash-section-title">Cancellations and seller quality</h2>
+    <div class="dash-topic-grid" id="dash-grid-cancellations">
+      <!-- Orders trend chart injected by dashboard.js. -->
+      <section class="nb-card dash-list-card" data-testid="dash-cancel-by-band">
+        <h3 class="dash-list-card-title">Seller cancel rate by catalog size</h3>
+        <div class="dash-funnel-rows" id="dash-cancel-by-band-rows">
+          <!-- Three catalog-band rows injected by dashboard.js. -->
+        </div>
+        <p class="dash-list-card-summary" id="dash-cancel-by-band-summary" data-testid="dash-cancel-by-band-summary"></p>
+      </section>
+      <section class="nb-card dash-list-card" data-testid="dash-reorder">
+        <h3 class="dash-list-card-title">Reorder after a seller cancel</h3>
+        <div class="dash-funnel-rows" id="dash-reorder-rows">
+          <!-- Two comparison rows injected by dashboard.js. -->
+        </div>
+        <p class="dash-list-card-summary" id="dash-reorder-summary" data-testid="dash-reorder-summary"></p>
+      </section>
+    </div>
+  </section>
+
+  <section class="dash-section">
+    <h2 class="dash-section-title">Settlement</h2>
+    <div class="dash-topic-grid" id="dash-grid-settlement">
+      <section class="nb-card dash-list-card dash-card-wide" data-testid="dash-settlement">
+        <h3 class="dash-list-card-title">Settlement and churn</h3>
+        <p class="dash-list-card-summary" id="dash-settlement-summary" data-testid="dash-settlement-summary"></p>
+        <div class="dash-settlement-views">
+          <div class="dash-settlement-view">
+            <h4 class="dash-settlement-view-title">Settlement time</h4>
+            <div class="dash-funnel-rows" id="dash-settlement-split-rows">
+              <!-- Two rows injected by dashboard.js. -->
+            </div>
+          </div>
+          <div class="dash-settlement-view">
+            <h4 class="dash-settlement-view-title">Churn by settlement speed</h4>
+            <div class="dash-funnel-rows" id="dash-settlement-churn-rows">
+              <!-- Two rows injected by dashboard.js. -->
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </section>
+
+  <section class="dash-section">
+    <h2 class="dash-section-title">Support and delivery</h2>
+    <div class="dash-topic-grid" id="dash-grid-support">
+      <!-- Tickets trend chart injected by dashboard.js. -->
+      <section class="nb-card dash-list-card dash-card-wide" data-testid="dash-ticket-mix">
+        <h3 class="dash-list-card-title">Ticket category mix</h3>
+        <div class="dash-funnel-rows" id="dash-ticket-mix-rows">
+          <!-- Six category rows injected by dashboard.js. -->
+        </div>
+        <p class="dash-list-card-summary" id="dash-ticket-mix-summary" data-testid="dash-ticket-mix-summary"></p>
+      </section>
+      <section class="nb-card dash-list-card" data-testid="dash-redelivery">
+        <h3 class="dash-list-card-title">Redelivery</h3>
+        <div class="dash-funnel-rows" id="dash-redelivery-rows">
+          <!-- One row injected by dashboard.js. -->
+        </div>
+        <p class="dash-list-card-summary" id="dash-redelivery-summary" data-testid="dash-redelivery-summary"></p>
+      </section>
     </div>
   </section>
 

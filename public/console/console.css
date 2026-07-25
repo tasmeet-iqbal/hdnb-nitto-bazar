@@ -203,3 +203,10 @@ body.cx-body {
   color: var(--nb-grey-light);
   font-style: italic;
 }
+
+/* Optgroup labels in the preset dropdown: bold so the group headers (Big
+   picture, Baseline, P1..P8) stand out from the preset rows under them. */
+.cx-preset-select optgroup {
+  font-weight: 700;
+  color: var(--nb-ink);
+}

@@ -9,6 +9,7 @@ const clock = require('./clock.js');
 const db = require('./db.js');
 const sm = require('./orderStateMachine.js');
 const { CATALOG, kpiIds, byId } = require('../shared/verification-catalog.js');
+const { BIG_PICTURE, CASE_TAGS, GROUPS } = require('../shared/console-presets.js');
 
 const PORT = 4173;
 const PUBLIC_DIR = path.join(__dirname, '..', 'public');
@@ -482,6 +483,71 @@ function nextMonthFirst(m) {
   return nm > 12 ? `${y + 1}-01-01` : `${y}-${String(nm).padStart(2, '0')}-01`;
 }
 
+// The case-study cuts, sourced the same way as /api/dashboard/summary: every
+// number is either a verification catalog SQL by id (byId/get) or, for the
+// one cut the catalog does not carry (ticket mix by category), a direct query.
+// Rates are rounded here with the same ROUND(x,1) rule the catalog SQL uses,
+// so the dashboard and the SQL console/verify script can never disagree.
+app.get('/api/dashboard/diagnostics', (req, res) => {
+  const val = (id) => { const e = byId(id); return get(e.sql).v; };
+  const round1 = (n) => Math.round(n * 10) / 10;
+
+  const eligible = val('V23');
+  const promoOrders = val('V28');
+
+  const bigOrders = val('V11'), bigCancels = val('V14');
+  const midOrders = val('V12'), midCancels = val('V15');
+  const smallOrders = val('V13'), smallCancels = val('V16');
+
+  const activeSellers = val('V34');
+  const overFourDays = val('V38');
+
+  const tickets = all(
+    `SELECT category, COUNT(*) AS count FROM support_tickets
+     WHERE created_at >= '2026-06-01' AND created_at < '2026-07-01'
+     GROUP BY category ORDER BY count DESC`
+  );
+
+  res.json({
+    promo_funnel: {
+      eligible: eligible,
+      focused: val('V24'),
+      entered: val('V25'),
+      applied: val('V27'),
+      invalid: val('V26'),
+      redemption_rate: round1(100.0 * promoOrders / eligible),
+      cost_per_redemption: val('V29')
+    },
+    value_bands: {
+      under_400: val('V05'),
+      band_400_499: val('V06'),
+      band_500_plus: val('V07')
+    },
+    cancel_by_band: {
+      big: { orders: bigOrders, cancels: bigCancels, rate: round1(100.0 * bigCancels / bigOrders) },
+      mid: { orders: midOrders, cancels: midCancels, rate: round1(100.0 * midCancels / midOrders) },
+      small: { orders: smallOrders, cancels: smallCancels, rate: round1(100.0 * smallCancels / smallOrders) }
+    },
+    reorder: {
+      after_cancel: val('V19'),
+      baseline: val('V20')
+    },
+    settlement: {
+      over_4_days: overFourDays,
+      under_4_days: activeSellers - overFourDays,
+      share_over: val('V39'),
+      churn_slow: val('V40'),
+      churn_fast: val('V41')
+    },
+    tickets_by_category: tickets,
+    redelivery: {
+      two_attempt: val('V45'),
+      share: val('V46'),
+      cost: val('V48')
+    }
+  });
+});
+
 // =========================================================================
 // SQL console (readOnly connection)
 // =========================================================================
@@ -507,7 +573,11 @@ app.post('/api/console/query', (req, res) => {
 });
 
 app.get('/api/console/presets', (req, res) => {
-  res.json({ presets: CATALOG.map((e) => ({ id: e.id, label: e.label, sql: e.sql.replace(/\s+/g, ' ').trim(), expected: e.expected })) });
+  res.json({
+    presets: CATALOG.map((e) => ({ id: e.id, label: e.label, sql: e.sql.replace(/\s+/g, ' ').trim(), expected: e.expected, group: CASE_TAGS[e.id] || 'baseline' })),
+    bigPicture: BIG_PICTURE.map((p) => ({ id: p.id, label: p.label, sql: p.sql.replace(/\s+/g, ' ').trim(), group: 'big', case: p.case })),
+    groups: GROUPS
+  });
 });
 
 // =========================================================================
