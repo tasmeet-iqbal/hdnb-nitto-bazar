@@ -1122,6 +1122,22 @@ html.nomotion *, html.nomotion *::before, html.nomotion *::after {
 .ns-txt { margin: 0; font-size: 27px; font-weight: 600; line-height: 1.4; color: var(--ink); }
 .ns-rule { margin: 0; font-size: 30px; font-weight: 800; line-height: 1.35; color: var(--blue); }
 
+/* ===== opportunity solution tree ===== */
+.ost-wrap { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; height: 100%; }
+.ost-credit { margin: 0; width: 1680px; font-size: 17px; font-weight: 500; line-height: 1.4; color: var(--grey); }
+.ost-credit a { color: var(--blue); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+.ost-canvas { position: relative; width: 1680px; height: 508px; }
+.ost-svg { position: absolute; left: 0; top: 0; width: 1680px; height: 508px; overflow: visible; }
+.ost-lvl { position: absolute; left: 0; width: 178px; margin: 0; text-align: right; font-size: 16px; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: var(--grey); }
+.ost-box { position: absolute; border: 1px solid var(--border); border-radius: 12px; background: var(--white); padding: 10px 16px; display: flex; flex-direction: column; justify-content: center; }
+.ost-box.on { border-color: var(--blue); }
+.ost-t { margin: 0; font-size: 19px; font-weight: 700; line-height: 1.25; color: var(--ink); }
+.ost-box.on .ost-t { color: var(--blue); }
+.ost-s { margin: 5px 0 0; font-size: 14px; font-weight: 500; line-height: 1.3; color: var(--grey); }
+
+/* chart footnote: says what the bars measure, sits directly under them */
+.chart-fn { margin: -16px 0 0; font-size: 18px; font-weight: 500; line-height: 1.4; color: var(--grey); max-width: 1400px; }
+
 /* Slide: weak vs strong problem statement */
 #slide-weakstrong .compare, #slide-case-map-v .compare { height: auto; align-items: stretch; justify-content: center; }
 #slide-weakstrong .panel, #slide-case-map-v .panel { flex: 1 1 0; max-width: 780px; }
@@ -1584,10 +1600,10 @@ table.lc-tbl th, table.lc-tbl td { padding: 27px 28px; }
 
 /* Slide 1: cover rebuilt to match Class 2 (right-aligned title block, HDNB logo at right, blue bottom bar) */
 #slide-1 .cv2 { position: absolute; inset: 0; background: var(--white); }
-#slide-1 .cv2-title { position: absolute; top: 345px; right: 464px; margin: 0; font-weight: 400; font-size: 104px; line-height: 1.0; color: var(--blue); white-space: nowrap; }
-#slide-1 .cv2-sub { position: absolute; top: 471px; right: 457px; margin: 0; font-weight: 400; font-size: 94px; line-height: 1.0; color: #323232; white-space: nowrap; }
-#slide-1 .cv2-barbox { position: absolute; left: 178px; top: 597px; width: 1262px; height: 80px; background: var(--blue); }
-#slide-1 .cv2-class { position: absolute; top: 616px; right: 496px; margin: 0; font-weight: 700; font-size: 42px; line-height: 1.0; color: #fff; white-space: nowrap; }
+#slide-1 .cv2-title { position: absolute; top: 345px; right: 508px; margin: 0; font-weight: 400; font-size: 104px; line-height: 1.0; color: var(--blue); white-space: nowrap; }
+#slide-1 .cv2-sub { position: absolute; top: 471px; right: 501px; margin: 0; font-weight: 400; font-size: 94px; line-height: 1.0; color: #323232; white-space: nowrap; }
+#slide-1 .cv2-barbox { position: absolute; left: 178px; top: 597px; width: 1218px; height: 80px; background: var(--blue); }
+#slide-1 .cv2-class { position: absolute; top: 616px; right: 540px; margin: 0; font-weight: 700; font-size: 42px; line-height: 1.0; color: #fff; white-space: nowrap; }
 #slide-1 .cv2-vline { position: absolute; left: 1464px; top: 387px; width: 3px; height: 291px; background: var(--blue); }
 #slide-1 .cv2-logo { position: absolute; left: 1488px; top: 383px; width: 272px; height: auto; }
 #slide-1 .cv2-bar { position: absolute; left: 0; right: 0; bottom: 0; height: 17px; background: var(--blue); }
@@ -2234,6 +2250,10 @@ div.opb-row { cursor: default; }
         <p class="s-kicker reveal">Part 1</p>
         <h1 class="reveal">Foundations of problem discovery</h1>
       </div>
+      <footer class="slide-footer">
+        <div class="foot-left"><img src="assets/hdnb-logo.png" alt="HDNB"><span>PM Bootcamp &middot; Class 3</span></div>
+        <span class="pageno">02</span>
+      </footer>
     </section>
 
     <!-- 3a: what a problem statement is -->
@@ -2674,6 +2694,10 @@ div.opb-row { cursor: default; }
         <p class="s-kicker reveal">Part 2</p>
         <h1 class="reveal">Finding the real problem behind a symptom</h1>
       </div>
+      <footer class="slide-footer">
+        <div class="foot-left"><img src="assets/hdnb-logo.png" alt="HDNB"><span>PM Bootcamp &middot; Class 3</span></div>
+        <span class="pageno">12</span>
+      </footer>
     </section>
 
     <!-- 8 -->
@@ -2958,6 +2982,7 @@ div.opb-row { cursor: default; }
           <div class="seg-row reveal"><span class="seg-name">Sellers with more than 100 items</span><div class="seg-track"><div class="seg-fill" style="width:93%"></div></div><span class="seg-val">14.0%</span></div>
           <div class="seg-row reveal"><span class="seg-name">Sellers with 20 to 100 items</span><div class="seg-track"><div class="seg-fill" style="width:34%"></div></div><span class="seg-val">5.1%</span></div>
           <div class="seg-row reveal"><span class="seg-name">Sellers with fewer than 20 items</span><div class="seg-track"><div class="seg-fill lo" style="width:8%"></div></div><span class="seg-val">1.2%</span></div>
+          <p class="chart-fn reveal">Share of each group's June orders cancelled by the seller. Bars scaled to the highest rate, not to 100 percent.</p>
           <p class="seg-note reveal">The 6.8 percent average was hiding this gap. Sellers with big catalogs cancel about twelve times more often than small ones.</p>
         </div>
       </div>
@@ -3079,6 +3104,7 @@ div.opb-row { cursor: default; }
           <div class="seg-row reveal"><span class="seg-name">Opened the promo field</span><div class="seg-track"><div class="seg-fill" style="width:9%"></div></div><span class="seg-val">2,700 (9%)</span></div>
           <div class="seg-row reveal"><span class="seg-name">Typed a code</span><div class="seg-track"><div class="seg-fill" style="width:6%"></div></div><span class="seg-val">1,890 (6%)</span></div>
           <div class="seg-row reveal"><span class="seg-name">Got the discount</span><div class="seg-track"><div class="seg-fill lo" style="width:4%"></div></div><span class="seg-val">1,260 (4%)</span></div>
+          <p class="chart-fn reveal">June checkouts reaching each step. Percent is out of the 30,000 eligible for the code.</p>
           <p class="seg-note reveal">91 percent of buyers never even open the promo field, so most buyers never reach the step where the discount amount matters. The real problem is that buyers cannot find where to type the code.</p>
           <div class="s-links reveal">
             <a class="s-link" target="_blank" rel="noopener" href="../buyer/index.html?screen=checkout" data-testid="sandbox-link-caseP-checkout">
@@ -3212,8 +3238,8 @@ div.opb-row { cursor: default; }
           <div class="panel reveal">
             <p class="p-tag">The map</p>
             <h3>Live GPS map</h3>
-            <p class="ws-quote">It takes about 30 engineer-weeks to build. That means one engineer working for 30 weeks, or five engineers for six.</p>
-            <p class="ws-why">It needs new systems. It keeps costing money to run.</p>
+            <p class="ws-quote">About 4 engineer-weeks on a ready-made map SDK, so roughly one month of one engineer's time. Then we pay the map provider on every order, forever.</p>
+            <p class="ws-why">It also drains rider battery and data. And it still does not tell the buyer when to be home.</p>
           </div>
           <div class="la-conn reveal" aria-hidden="true">
             <svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -3222,7 +3248,7 @@ div.opb-row { cursor: default; }
             <p class="p-tag">The real fix</p>
             <h3>Arrival window and SMS</h3>
             <p class="ws-quote">Show a predicted 2 hour arrival window. Send an SMS when the rider is 20 minutes away.</p>
-            <p class="ws-why">It takes about 4 engineer-weeks. It needs no new systems. It answers the real need.</p>
+            <p class="ws-why">The same 4 engineer-weeks. The only running cost is the SMS, and it answers the real need.</p>
           </div>
         </div>
         <div class="s-links reveal">
@@ -3378,6 +3404,7 @@ div.opb-row { cursor: default; }
           <div class="seg-row reveal"><span class="seg-name">Data entry</span><div class="seg-track"><div class="seg-fill" style="width:62%"></div></div><span class="seg-val">62%</span></div>
           <div class="seg-row reveal"><span class="seg-name">Checking license photos</span><div class="seg-track"><div class="seg-fill lo" style="width:24%"></div></div><span class="seg-val">24%</span></div>
           <div class="seg-row reveal"><span class="seg-name">Training new riders</span><div class="seg-track"><div class="seg-fill" style="width:14%"></div></div><span class="seg-val">14%</span></div>
+          <p class="chart-fn reveal">Share of the onboarding team's working time. The three add up to 100 percent.</p>
           <p class="seg-note reveal">Self-serve sign-up removes most of the data entry, and in-app lessons remove most of the training. But a person must still check each license photo. So the real saving is about 70 percent. The claim of 80 percent counts the photo checks, which a person must still do.</p>
           <div class="s-links reveal">
             <a class="s-link" target="_blank" rel="noopener" href="../rider/index.html?screen=onboarding" data-testid="sandbox-link-onboard-rider">
@@ -3514,6 +3541,7 @@ div.opb-row { cursor: default; }
           <div class="seg-row reveal"><span class="seg-name">Under 400 BDT</span><div class="seg-track"><div class="seg-fill lo" style="width:79%"></div></div><span class="seg-val">15,000</span></div>
           <div class="seg-row reveal"><span class="seg-name">400 to 499 BDT</span><div class="seg-track"><div class="seg-fill lo" style="width:84%"></div></div><span class="seg-val">16,000</span></div>
           <div class="seg-row reveal"><span class="seg-name">500 BDT and above</span><div class="seg-track"><div class="seg-fill" style="width:100%"></div></div><span class="seg-val">19,000</span></div>
+          <p class="chart-fn reveal">June orders in each price band, out of 50,000.</p>
           <p class="seg-note reveal">About 19,000 orders a month, about 38 percent, already cross 500 BDT on their own. So a large part of our orders is already above the target, and the average is held down by the other 62 percent. Three ideas are on the table to close the gap: add-ons at checkout, a "users also bought" list, and free delivery above 500 BDT. We price all three before we pick one.</p>
         </div>
       </div>
@@ -3540,6 +3568,7 @@ div.opb-row { cursor: default; }
           <div class="seg-row reveal"><span class="seg-name">Free delivery to the 19,000 orders already above 500 BDT. 1,140,000 BDT a month.</span><div class="seg-track"><div class="seg-fill loss" style="width:100%"></div></div><span class="seg-val">Lost</span></div>
           <div class="seg-row reveal"><span class="seg-name">Free delivery to the 6,000 orders that newly cross 500 BDT. 360,000 BDT a month.</span><div class="seg-track"><div class="seg-fill loss" style="width:32%"></div></div><span class="seg-val">Lost</span></div>
           <div class="seg-row reveal"><span class="seg-name">Extra commission from those same 6,000 orders. 27,000 BDT a month.</span><div class="seg-track"><div class="seg-fill gain" style="width:3%"></div></div><span class="seg-val">Gained</span></div>
+          <p class="chart-fn reveal">One month of money if we launch free delivery.</p>
           <p class="cv-decision reveal">Option C pushes the average up and loses about 1,470,000 BDT a month, because most of the free delivery goes to orders that were already above 500 BDT. Reject C. Take the add-ons now and the recommendations next. Judge an idea by the money you keep on each order, not by the average alone.</p>
           <div class="s-links reveal">
             <a class="s-link" target="_blank" rel="noopener" href="../cases/case-p2.html" data-testid="sandbox-link-aov-case">
@@ -3597,6 +3626,7 @@ div.opb-row { cursor: default; }
           <div class="tech-row reveal"><span class="tech-tag"><span class="tt-lab">Technique</span>Check the claim</span></div>
           <div class="seg-row reveal"><span class="seg-name">Promised by marketing</span><div class="seg-track"><div class="seg-fill" style="width:100%"></div></div><span class="seg-val">24,000</span></div>
           <div class="seg-row reveal"><span class="seg-name">Really new orders</span><div class="seg-track"><div class="seg-fill lo" style="width:22%"></div></div><span class="seg-val">5,175</span></div>
+          <p class="chart-fn reveal">Top bar: what marketing promised for one month. Bottom bar: what our data supports.</p>
           <p class="seg-note reveal">31 percent of the 25,000 employees, about 7,750 people, already order on Nitto Bazar, and they already place about 9,200 orders a month. That leaves 17,250 employees who have never ordered from us. Marketing's own model says 20 percent of them will start, at 1.5 orders a month each. So 3,450 new buyers place about 5,175 genuinely new orders, not 24,000.</p>
           <div class="s-links reveal">
             <a class="s-link" target="_blank" rel="noopener" href="../docs/proposal-corporate-partnership.html" data-testid="sandbox-link-deal-doc">
@@ -3629,6 +3659,7 @@ div.opb-row { cursor: default; }
           <div class="seg-row reveal"><span class="seg-name">Discount to buyers who already order. 625,600 BDT a month.</span><div class="seg-track"><div class="seg-fill loss" style="width:100%"></div></div><span class="seg-val">Lost</span></div>
           <div class="seg-row reveal"><span class="seg-name">New commission from really new orders. 349,313 BDT a month.</span><div class="seg-track"><div class="seg-fill gain" style="width:56%"></div></div><span class="seg-val">Gained</span></div>
           <div class="seg-row reveal"><span class="seg-name">Discount on those really new orders. 351,900 BDT a month.</span><div class="seg-track"><div class="seg-fill loss" style="width:56%"></div></div><span class="seg-val">Lost</span></div>
+          <p class="chart-fn reveal">One month of money under the deal as signed.</p>
           <p class="cv-decision reveal">Adding it up, the deal loses about 628,000 BDT every month. It looks like growth, but it does not pay for itself, because most of the discount goes to people who were already buying. Go back and change the deal so the discount is only for people who are not already customers.</p>
           <div class="s-links reveal">
             <a class="s-link" target="_blank" rel="noopener" href="../cases/case-p6.html" data-testid="sandbox-link-caseDeal-case">
@@ -3673,6 +3704,109 @@ div.opb-row { cursor: default; }
       </footer>
     </section>
 
+    <!-- Opportunity solution tree: the shape -->
+<section class="slide s-content" id="slide-ost" data-testid="slide-ost">
+      <div class="chrome">
+        <div class="chrome-head">
+          <div>
+            <p class="kicker reveal">Organising what you find</p>
+            <h1 class="title reveal">An opportunity solution tree has four levels</h1>
+            <p class="subtitle reveal">One outcome on top, customer needs below it, solutions under each need, and a cheap test under a solution.</p>
+          </div>
+        </div>
+      </div>
+      <div class="body">
+        <div class="ost-wrap">
+          <div class="ost-canvas">
+            <svg class="ost-svg" viewBox="0 0 1680 508" fill="none" aria-hidden="true">
+              <g stroke="#D8D8D8" stroke-width="2" stroke-linecap="round">
+                <path d="M945 70 V91 M440 91 H1440 M440 91 V112 M945 91 V112 M1440 91 V112"/>
+                <path d="M440 224 V241 M318 241 H563 M318 241 V258 M563 241 V258"/>
+                <path d="M940 224 V241 M818 241 H1063 M818 241 V258 M1063 241 V258"/>
+                <path d="M1440 224 V258"/>
+                <path d="M818 378 V393 M673 393 H963 M673 393 V408 M963 393 V408"/>
+              </g>
+            </svg>
+            <p class="ost-lvl reveal" style="top:25px">Outcome</p>
+            <p class="ost-lvl reveal" style="top:158px">Opportunities</p>
+            <p class="ost-lvl reveal" style="top:308px">Solutions</p>
+            <p class="ost-lvl reveal" style="top:448px">Experiments</p>
+
+            <div class="ost-box reveal" style="left:735px;top:0;width:420px;height:70px"><p class="ost-t">Desired outcome</p></div>
+
+            <div class="ost-box reveal" style="left:240px;top:112px;width:400px;height:112px"><p class="ost-t">Customer need</p><p class="ost-s">A pain or a want, in their own words.</p></div>
+            <div class="ost-box on reveal" style="left:740px;top:112px;width:400px;height:112px"><p class="ost-t">The need you pick</p><p class="ost-s">You compare needs against each other.</p></div>
+            <div class="ost-box reveal" style="left:1240px;top:112px;width:400px;height:112px"><p class="ost-t">Customer need</p><p class="ost-s">Parked, not deleted.</p></div>
+
+            <div class="ost-box reveal" style="left:208px;top:258px;width:220px;height:120px"><p class="ost-t">Solution</p><p class="ost-s">One way to meet that need.</p></div>
+            <div class="ost-box reveal" style="left:453px;top:258px;width:220px;height:120px"><p class="ost-t">Solution</p><p class="ost-s">Another way to meet it.</p></div>
+            <div class="ost-box reveal" style="left:708px;top:258px;width:220px;height:120px"><p class="ost-t">Solution</p><p class="ost-s">Never stop at the first idea.</p></div>
+            <div class="ost-box reveal" style="left:953px;top:258px;width:220px;height:120px"><p class="ost-t">Solution</p><p class="ost-s">Compare these only with each other.</p></div>
+            <div class="ost-box reveal" style="left:1330px;top:258px;width:220px;height:120px"><p class="ost-t">Solution</p><p class="ost-s">Parked with its need.</p></div>
+
+            <div class="ost-box reveal" style="left:543px;top:408px;width:260px;height:100px"><p class="ost-t">Experiment</p><p class="ost-s">The cheapest test that tells you if it works.</p></div>
+            <div class="ost-box reveal" style="left:833px;top:408px;width:260px;height:100px"><p class="ost-t">Experiment</p><p class="ost-s">Run it before you build the whole thing.</p></div>
+          </div>
+          <p class="ost-credit reveal">The opportunity solution tree is Teresa Torres's framework, from the book <a href="https://www.amazon.com/Continuous-Discovery-Habits-Discover-Products/dp/1736633309" target="_blank" rel="noopener" data-testid="ost-book-link">Continuous Discovery Habits</a>.</p>
+        </div>
+      </div>
+      <footer class="slide-footer">
+        <div class="foot-left"><img src="assets/hdnb-logo.png" alt="HDNB"><span>PM Bootcamp &middot; Class 3</span></div>
+        <span class="pageno">41</span>
+      </footer>
+    </section>
+
+    <!-- Opportunity solution tree: Nitto Bazar -->
+<section class="slide s-content" id="slide-ost-nb" data-testid="slide-ost-nb">
+      <div class="chrome">
+        <div class="chrome-head">
+          <div>
+            <p class="kicker reveal">Organising what you find</p>
+            <h1 class="title reveal">Nitto Bazar's tree: one outcome, three buyer needs</h1>
+            <p class="subtitle reveal">Every case tonight hangs somewhere on this tree. Notice that a live GPS map sits in the solutions row, not the needs row.</p>
+          </div>
+        </div>
+      </div>
+      <div class="body">
+        <div class="ost-wrap">
+          <div class="ost-canvas">
+            <svg class="ost-svg" viewBox="0 0 1680 508" fill="none" aria-hidden="true">
+              <g stroke="#D8D8D8" stroke-width="2" stroke-linecap="round">
+                <path d="M945 70 V91 M440 91 H1440 M440 91 V112 M945 91 V112 M1440 91 V112"/>
+                <path d="M440 224 V241 M318 241 H563 M318 241 V258 M563 241 V258"/>
+                <path d="M940 224 V241 M818 241 H1063 M818 241 V258 M1063 241 V258"/>
+                <path d="M1440 224 V258"/>
+                <path d="M818 378 V393 M673 393 H963 M673 393 V408 M963 393 V408"/>
+              </g>
+            </svg>
+            <p class="ost-lvl reveal" style="top:25px">Outcome</p>
+            <p class="ost-lvl reveal" style="top:158px">Opportunities</p>
+            <p class="ost-lvl reveal" style="top:308px">Solutions</p>
+            <p class="ost-lvl reveal" style="top:448px">Experiments</p>
+
+            <div class="ost-box reveal" style="left:735px;top:0;width:420px;height:70px"><p class="ost-t">More buyers order again next month</p></div>
+
+            <div class="ost-box reveal" style="left:240px;top:112px;width:400px;height:112px"><p class="ost-t">"I ordered it and the seller cancelled"</p><p class="ost-s">6.8 percent of orders. Those buyers return at 41 percent.</p></div>
+            <div class="ost-box on reveal" style="left:740px;top:112px;width:400px;height:112px"><p class="ost-t">"I do not know when to be home"</p><p class="ost-s">31 percent of support tickets ask where the order is.</p></div>
+            <div class="ost-box reveal" style="left:1240px;top:112px;width:400px;height:112px"><p class="ost-t">"I did not know there was a discount"</p><p class="ost-s">Only 4.2 percent of eligible buyers use the code.</p></div>
+
+            <div class="ost-box reveal" style="left:208px;top:258px;width:220px;height:120px"><p class="ost-t">Bulk stock editing</p><p class="ost-s">Update many items at once.</p></div>
+            <div class="ost-box reveal" style="left:453px;top:258px;width:220px;height:120px"><p class="ost-t">Auto-hide stale listings</p><p class="ost-s">Nobody can order them.</p></div>
+            <div class="ost-box reveal" style="left:708px;top:258px;width:220px;height:120px"><p class="ost-t">Live GPS map</p><p class="ost-s">What buyers asked for.</p></div>
+            <div class="ost-box reveal" style="left:953px;top:258px;width:220px;height:120px"><p class="ost-t">A 2 hour arrival window</p><p class="ost-s">With an SMS near arrival.</p></div>
+            <div class="ost-box reveal" style="left:1330px;top:258px;width:220px;height:120px"><p class="ost-t">Apply the discount automatically</p><p class="ost-s">No code to type.</p></div>
+
+            <div class="ost-box reveal" style="left:543px;top:408px;width:260px;height:100px"><p class="ost-t">Show a window on 500 orders</p><p class="ost-s">Do failed deliveries drop?</p></div>
+            <div class="ost-box reveal" style="left:833px;top:408px;width:260px;height:100px"><p class="ost-t">Price the map's monthly bill</p><p class="ost-s">How much every month?</p></div>
+          </div>
+        </div>
+      </div>
+      <footer class="slide-footer">
+        <div class="foot-left"><img src="assets/hdnb-logo.png" alt="HDNB"><span>PM Bootcamp &middot; Class 3</span></div>
+        <span class="pageno">42</span>
+      </footer>
+    </section>
+
     <!-- Part 3: one-pager divider -->
 <section class="slide s-section" id="slide-op-section" data-testid="slide-op-section">
       <div class="content">
@@ -3680,6 +3814,10 @@ div.opb-row { cursor: default; }
         <p class="s-kicker reveal">Part 3</p>
         <h1 class="reveal">Writing the problem statement one-pager</h1>
       </div>
+      <footer class="slide-footer">
+        <div class="foot-left"><img src="assets/hdnb-logo.png" alt="HDNB"><span>PM Bootcamp &middot; Class 3</span></div>
+        <span class="pageno">43</span>
+      </footer>
     </section>
 
     <!-- Part 3: doc anatomy -->
@@ -3735,7 +3873,7 @@ div.opb-row { cursor: default; }
       </div>
       <footer class="slide-footer">
         <div class="foot-left"><img src="assets/hdnb-logo.png" alt="HDNB"><span>PM Bootcamp &middot; Class 3</span></div>
-        <span class="pageno">42</span>
+        <span class="pageno">44</span>
       </footer>
     </section>
 
@@ -3803,7 +3941,7 @@ div.opb-row { cursor: default; }
       </div>
       <footer class="slide-footer">
         <div class="foot-left"><img src="assets/hdnb-logo.png" alt="HDNB"><span>PM Bootcamp &middot; Class 3</span></div>
-        <span class="pageno">43</span>
+        <span class="pageno">45</span>
       </footer>
     </section>
 
@@ -3838,18 +3976,18 @@ div.opb-row { cursor: default; }
             <div class="opd-fill step">
               <p class="opd-p">
                 <span class="opd-markwrap" data-testid="opd-mark-m1">
-                  <span class="opd-mark" tabindex="0"><span class="opd-bad">Buyers keep complaining that sellers cancel their orders.</span><span class="opd-fix">Sellers cancelled 3,400 orders in June, 6.8% of everything placed.</span></span>
+                  <span class="opd-mark" tabindex="0"><span class="opd-bad">Buyers keep complaining that sellers cancel their orders.</span><span class="opd-fix">Buyers who order from sellers with big catalogs get the order cancelled after it is placed, because the listing still showed stock that was already gone. That hit 3,400 orders in June, 6.8% of everything placed.</span></span>
                   <span class="opd-tip" role="tooltip">
-                    <span class="opd-tip-label">No cohort, no number</span>
-                    <span class="opd-tip-text">Who, how many, out of how many orders? Name the number.</span>
+                    <span class="opd-tip-label">No cohort, no moment, no number</span>
+                    <span class="opd-tip-text">Which buyers, at what point in the order, and how many out of how many? Name all three.</span>
                     <button type="button" class="opd-apply" data-testid="opd-apply-m1">Apply correction</button>
                   </span>
                 </span>
                 <span class="opd-markwrap" data-testid="opd-mark-m2">
-                  <span class="opd-mark" tabindex="0"><span class="opd-bad">The whole experience feels unreliable and frustrating.</span><span class="opd-fix">Buyers who hit a seller cancellation reorder within 30 days at 41%, against a 72% baseline.</span></span>
+                  <span class="opd-mark" tabindex="0"><span class="opd-bad">The whole experience feels unreliable and frustrating.</span><span class="opd-fix">Those buyers stop coming back: they reorder within 30 days at 41%, against a 72% baseline. That costs us about 1,530,000 BDT of sales a month.</span></span>
                   <span class="opd-tip" role="tooltip">
-                    <span class="opd-tip-label">Vague adjectives</span>
-                    <span class="opd-tip-text">Unreliable and frustrating measure nothing. Use the behavior the data shows.</span>
+                    <span class="opd-tip-label">Vague adjectives, no cost</span>
+                    <span class="opd-tip-text">Unreliable and frustrating measure nothing. Say what buyers actually do next, and what it costs in taka.</span>
                     <button type="button" class="opd-apply" data-testid="opd-apply-m2">Apply correction</button>
                   </span>
                 </span>
@@ -4099,7 +4237,7 @@ div.opb-row { cursor: default; }
       </div>
       <footer class="slide-footer">
         <div class="foot-left"><img src="assets/hdnb-logo.png" alt="HDNB"><span>PM Bootcamp &middot; Class 3</span></div>
-        <span class="pageno">45</span>
+        <span class="pageno">47</span>
       </footer>
     </section>
 
@@ -4134,7 +4272,7 @@ div.opb-row { cursor: default; }
       </div>
       <footer class="slide-footer">
         <div class="foot-left"><img src="assets/hdnb-logo.png" alt="HDNB"><span>PM Bootcamp &middot; Class 3</span></div>
-        <span class="pageno">46</span>
+        <span class="pageno">48</span>
       </footer>
     </section>
 
@@ -4212,7 +4350,7 @@ div.opb-row { cursor: default; }
       </div>
       <footer class="slide-footer">
         <div class="foot-left"><img src="assets/hdnb-logo.png" alt="HDNB"><span>PM Bootcamp &middot; Class 3</span></div>
-        <span class="pageno">49</span>
+        <span class="pageno">51</span>
       </footer>
     </section>
 
@@ -4240,7 +4378,7 @@ div.opb-row { cursor: default; }
       </div>
       <footer class="slide-footer">
         <div class="foot-left"><img src="assets/hdnb-logo.png" alt="HDNB"><span>PM Bootcamp &middot; Class 3</span></div>
-        <span class="pageno">50</span>
+        <span class="pageno">52</span>
       </footer>
     </section>
 
@@ -4265,7 +4403,7 @@ div.opb-row { cursor: default; }
       </div>
       <footer class="slide-footer">
         <div class="foot-left"><img src="assets/hdnb-logo.png" alt="HDNB"><span>PM Bootcamp &middot; Class 3</span></div>
-        <span class="pageno">51</span>
+        <span class="pageno">53</span>
       </footer>
     </section>
 
@@ -4290,7 +4428,7 @@ div.opb-row { cursor: default; }
       </div>
       <footer class="slide-footer">
         <div class="foot-left"><img src="assets/hdnb-logo.png" alt="HDNB"><span>PM Bootcamp &middot; Class 3</span></div>
-        <span class="pageno">52</span>
+        <span class="pageno">54</span>
       </footer>
     </section>
 
@@ -4318,7 +4456,7 @@ div.opb-row { cursor: default; }
       </div>
       <footer class="slide-footer">
         <div class="foot-left"><img src="assets/hdnb-logo.png" alt="HDNB"><span>PM Bootcamp &middot; Class 3</span></div>
-        <span class="pageno">53</span>
+        <span class="pageno">55</span>
       </footer>
     </section>
 
@@ -4348,7 +4486,7 @@ div.opb-row { cursor: default; }
       </div>
       <footer class="slide-footer">
         <div class="foot-left"><img src="assets/hdnb-logo.png" alt="HDNB"><span>PM Bootcamp &middot; Class 3</span></div>
-        <span class="pageno">54</span>
+        <span class="pageno">56</span>
       </footer>
     </section>
 
