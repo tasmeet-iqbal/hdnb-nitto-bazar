@@ -11,7 +11,7 @@ const sm = require('./orderStateMachine.js');
 const { CATALOG, kpiIds, byId } = require('../shared/verification-catalog.js');
 const { BIG_PICTURE, CASE_TAGS, GROUPS } = require('../shared/console-presets.js');
 
-const PORT = 4173;
+const PORT = process.env.PORT || 4173;
 const PUBLIC_DIR = path.join(__dirname, '..', 'public');
 const DEMO = { buyer: 999001, seller: 999002, rider: 999003 };
 const PERSONA_ID = { buyer: DEMO.buyer, seller: DEMO.seller, rider: DEMO.rider, ops: null };
