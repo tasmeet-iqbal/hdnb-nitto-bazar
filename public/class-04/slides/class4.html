@@ -908,6 +908,7 @@ html.rail-cramped .deck-rail { display: none; }
   font-variant-numeric: tabular-nums;
 }
 html.rail-tight .rail-count { display: none; }
+.rail-title { min-width: 0; overflow: hidden; }
 .rail-close {
   display: flex;
   align-items: center;
@@ -989,6 +990,30 @@ html.rail-tight .rail-count { display: none; }
   transition: none !important;
 }
 .rail-thumb-inner .tip { display: none; }
+
+/* In a narrow gutter the number moves inside the thumbnail, which buys the
+   thumbnail back the 22px the outside column was taking. */
+.rail-badge {
+  display: none;
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 2;
+  min-width: 15px;
+  padding: 1px 3px;
+  background: rgba(11, 12, 16, 0.72);
+  color: rgba(255, 255, 255, 0.92);
+  font-size: 9px;
+  font-weight: 700;
+  line-height: 1.35;
+  text-align: center;
+  border-bottom-right-radius: 3px;
+  font-variant-numeric: tabular-nums;
+}
+html.rail-tight .rail-badge { display: block; }
+html.rail-tight .rail-num { display: none; }
+html.rail-tight .rail-item { gap: 0; }
+.rail-item.current .rail-badge { background: var(--blue); color: #FFFFFF; }
 
 .rail-item:hover .rail-thumb { border-color: rgba(255, 255, 255, 0.45); }
 .rail-item:hover .rail-num { color: rgba(255, 255, 255, 0.75); }
@@ -4163,13 +4188,16 @@ html.nomotion *, html.nomotion *::before, html.nomotion *::after {
   "use strict";
 
   var STORE = "hdnbClass4Rail";
-  /* Panel width the thumbnail itself does not get: padding, the number column,
-     the gap, the borders and the scrollbar. */
+  /* Panel width the thumbnail itself does not get: padding, borders and the
+     scrollbar, plus the number column when there is room for one. A 1920
+     monitor at Windows 125% scaling leaves about 119px of gutter, so these
+     numbers decide whether the panel shows at all on a normal laptop. */
   var CHROME = 40;
-  /* Below this much gutter a thumbnail is too small to read, so the panel hides
-     rather than overlap the slide. */
-  var MIN_GUTTER = 120;
-  var TIGHT = 190;
+  var CHROME_TIGHT = 22;
+  /* Below this much gutter even a bare thumbnail is too small to read, so the
+     panel hides rather than overlap the slide. */
+  var MIN_GUTTER = 88;
+  var TIGHT = 150;
   var root = document.documentElement;
   var rail = document.getElementById("deckRail");
   var list = document.getElementById("deckRailList");
@@ -4195,9 +4223,10 @@ html.nomotion *, html.nomotion *::before, html.nomotion *::after {
      stage. The panel takes exactly that, so the slide never moves. */
   function fitToGutter(gutter) {
     var w = Math.floor(gutter);
+    var tight = w < TIGHT;
     root.classList.toggle("rail-cramped", w < MIN_GUTTER);
-    root.classList.toggle("rail-tight", w < TIGHT);
-    var thumb = Math.max(60, w - CHROME);
+    root.classList.toggle("rail-tight", tight);
+    var thumb = Math.max(60, w - (tight ? CHROME_TIGHT : CHROME));
     root.style.setProperty("--rail-w", w + "px");
     root.style.setProperty("--rail-thumb-w", thumb + "px");
     root.style.setProperty("--thumb-scale", String(thumb / 1920));
@@ -4247,6 +4276,14 @@ html.nomotion *, html.nomotion *::before, html.nomotion *::after {
     inner.appendChild(clone);
     frame.appendChild(inner);
     return frame;
+  }
+
+  function badge(i) {
+    var el = document.createElement("span");
+    el.className = "rail-badge";
+    el.setAttribute("aria-hidden", "true");
+    el.textContent = String(i + 1);
+    return el;
   }
 
   function scrollTo(item) {
@@ -4311,8 +4348,10 @@ html.nomotion *, html.nomotion *::before, html.nomotion *::after {
       num.className = "rail-num";
       num.textContent = String(i + 1);
 
+      var thumb = thumbOf(slide);
+      thumb.appendChild(badge(i));
       item.appendChild(num);
-      item.appendChild(thumbOf(slide));
+      item.appendChild(thumb);
 
       /* Blur after a mouse click, so the space bar goes back to advancing the
          deck instead of landing on the thumbnail that still holds focus. Enter
