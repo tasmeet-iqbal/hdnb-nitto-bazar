@@ -599,12 +599,6 @@ app.post('/api/admin/reset', (req, res) => {
 // =========================================================================
 app.use(express.static(PUBLIC_DIR, { extensions: ['html'] }));
 
-// Class 4 prototypes live outside public/, in the sibling class-04 folder. The hub
-// tile links to them with ../../../class-04/... so the one href works both ways:
-// opened from disk it walks up three real folders, and served here the browser
-// clamps the extra ../ at the web root and lands on this route.
-app.use('/class-04', express.static(path.join(__dirname, '..', '..', '..', 'class-04'), { extensions: ['html'] }));
-
 app.use('/api', (req, res) => res.status(404).json({ error: 'not_found', path: req.path }));
 
 const server = app.listen(PORT, () => {
