@@ -10,6 +10,7 @@
     "build": "node --no-warnings=ExperimentalWarning seed/seed.js",
     "start": "node --no-warnings=ExperimentalWarning server/server.js",
     "lint": "node --no-warnings=ExperimentalWarning scripts/lint-content.js",
+    "sync:class-04": "node --no-warnings=ExperimentalWarning scripts/sync-class-04.js",
     "test": "playwright test"
   },
   "engines": {
