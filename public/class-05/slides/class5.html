@@ -1651,10 +1651,26 @@ html.nomotion *, html.nomotion *::before, html.nomotion *::after {
 .dgm-e2e-row-note .dgm-e2e-track { height: 48px; }
 .dgm-e2e-bar { position: absolute; top: 0; height: 30px; background: #F7F8F9; border: 1px solid #DADDE3; border-radius: 8px; display: flex; align-items: center; gap: 10px; padding: 0 12px; box-sizing: border-box; }
 .dgm-e2e-bartext { display: block; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 15px; font-weight: 600; color: #31364A; }
-.dgm-e2e-bar-key { border-color: #148FE8; }
 .dgm-e2e-note { position: absolute; top: 34px; font-size: 13px; font-weight: 600; color: #70758A; white-space: nowrap; }
 .dgm-e2e-inline { flex: none; font-size: 13px; font-weight: 600; color: #70758A; white-space: nowrap; }
 .dgm-e2e-arrow { position: absolute; top: 0; right: -8px; width: 22px; height: 30px; display: block; }
+
+/* DGM-E2E-FOCUS: one phase lit, the rest of the timeline held as dim context. */
+.dgm-e2e-focus .dgm-e2e-phase,
+.dgm-e2e-focus .dgm-e2e-label,
+.dgm-e2e-focus .dgm-e2e-bar,
+.dgm-e2e-focus .dgm-e2e-bartext,
+.dgm-e2e-focus .dgm-e2e-inline,
+.dgm-e2e-focus .dgm-e2e-note,
+.dgm-e2e-focus .dgm-e2e-arrow { opacity: 0.4; }
+.dgm-e2e-focus .dgm-e2e-bar.is-on { opacity: 1; background: #148FE8; border-color: #148FE8; }
+.dgm-e2e-focus .dgm-e2e-bar.is-on .dgm-e2e-bartext { opacity: 1; font-size: 15px; color: #FFFFFF; }
+.dgm-e2e-focus .dgm-e2e-bar.is-on .dgm-e2e-inline { opacity: 1; color: #FFFFFF; }
+.dgm-e2e-focus .dgm-e2e-label.is-on { opacity: 1; color: #31364A; }
+.dgm-e2e-focus .dgm-e2e-phase.is-on { opacity: 1; color: #148FE8; }
+.dgm-e2e-focus .dgm-e2e-note.is-on { opacity: 1; }
+.dgm-e2e-focus .dgm-e2e-arrow.is-on { opacity: 1; }
+.dgm-e2e-focus .dgm-e2e-arrow.is-on path { fill: #148FE8; stroke: #148FE8; }
 
 /* ===== END MOCK VISUALS ===== */
 </style>
@@ -2263,7 +2279,7 @@ html.nomotion *, html.nomotion *::before, html.nomotion *::after {
       <div class="dgm-e2e-row dgm-e2e-row-note">
         <div class="dgm-e2e-label">Launch prep</div>
         <div class="dgm-e2e-track">
-          <div class="dgm-e2e-bar dgm-e2e-bar-key" style="left:20.5%;width:39%;"><span class="dgm-e2e-bartext">Config values, final copy, CX docs, GTM</span></div>
+          <div class="dgm-e2e-bar" style="left:20.5%;width:39%;"><span class="dgm-e2e-bartext">Config values, final copy, CX docs, GTM</span></div>
           <span class="dgm-e2e-note" style="left:20.5%;">runs alongside development</span>
         </div>
       </div>
@@ -2380,6 +2396,84 @@ html.nomotion *, html.nomotion *::before, html.nomotion *::after {
         <span class="pageno">14</span>
       </footer>
     </section>
+
+    <section class="slide s-content" id="slide-map-p1">
+      <div class="chrome"><div class="chrome-head"><div>
+        <p class="kicker reveal">Phase 1</p><h1 class="title reveal">Define and Plan</h1>
+        <p class="subtitle reveal">The PRD, the backlog, and the sprint plan happen here.</p>
+      </div></div></div>
+      <div class="body">
+        <div class="dgm-e2e dgm-e2e-focus reveal">
+  <div class="dgm-e2e-card">
+    <div class="dgm-e2e-head">
+      <div class="dgm-e2e-labelcell"></div>
+      <div class="dgm-e2e-phases">
+        <div class="dgm-e2e-phase is-on">Before the sprint</div>
+        <div class="dgm-e2e-phase">During development</div>
+        <div class="dgm-e2e-phase">Testing and sign-offs</div>
+        <div class="dgm-e2e-phase">Release</div>
+        <div class="dgm-e2e-phase">After release</div>
+      </div>
+    </div>
+    <div class="dgm-e2e-body">
+      <div class="dgm-e2e-gridbg"></div>
+      <div class="dgm-e2e-row">
+        <div class="dgm-e2e-label is-on">Define</div>
+        <div class="dgm-e2e-track">
+          <div class="dgm-e2e-bar is-on" style="left:0.5%;width:19%;"><span class="dgm-e2e-bartext">Write PRD, check feasibility</span></div>
+        </div>
+      </div>
+      <div class="dgm-e2e-row">
+        <div class="dgm-e2e-label is-on">Plan</div>
+        <div class="dgm-e2e-track">
+          <div class="dgm-e2e-bar is-on" style="left:0.5%;width:19%;"><span class="dgm-e2e-bartext">Backlog, tickets, estimates</span></div>
+        </div>
+      </div>
+      <div class="dgm-e2e-row">
+        <div class="dgm-e2e-label">Build support</div>
+        <div class="dgm-e2e-track">
+          <div class="dgm-e2e-bar" style="left:20.5%;width:19%;"><span class="dgm-e2e-bartext">Standups, blockers, scope</span></div>
+        </div>
+      </div>
+      <div class="dgm-e2e-row dgm-e2e-row-note">
+        <div class="dgm-e2e-label">Launch prep</div>
+        <div class="dgm-e2e-track">
+          <div class="dgm-e2e-bar" style="left:20.5%;width:39%;"><span class="dgm-e2e-bartext">Config values, final copy, CX docs, GTM</span></div>
+          <span class="dgm-e2e-note" style="left:20.5%;">runs alongside development</span>
+        </div>
+      </div>
+      <div class="dgm-e2e-row">
+        <div class="dgm-e2e-label">Verify</div>
+        <div class="dgm-e2e-track">
+          <div class="dgm-e2e-bar" style="left:40.5%;width:19%;"><span class="dgm-e2e-bartext">PM testing, design QA, UAT</span></div>
+        </div>
+      </div>
+      <div class="dgm-e2e-row">
+        <div class="dgm-e2e-label">Ship</div>
+        <div class="dgm-e2e-track">
+          <div class="dgm-e2e-bar" style="left:60.5%;width:19%;"><span class="dgm-e2e-bartext">Flags, deploy, smoke test</span></div>
+        </div>
+      </div>
+      <div class="dgm-e2e-row">
+        <div class="dgm-e2e-label">Learn</div>
+        <div class="dgm-e2e-track">
+          <div class="dgm-e2e-bar" style="left:70.5%;right:14px;border-right:none;border-top-right-radius:0;border-bottom-right-radius:0;">
+            <span class="dgm-e2e-bartext">Metrics, feedback, retro</span>
+            <span class="dgm-e2e-inline">feeds the next PRD</span>
+          </div>
+          <svg class="dgm-e2e-arrow" viewBox="0 0 22 30" fill="none" aria-hidden="true"><path d="M0 0.5 L20.5 15 L0 29.5" fill="#F7F8F9" stroke="#DADDE3" stroke-width="1" stroke-linejoin="round"></path><path d="M0 0.5 L0 29.5" stroke="#F7F8F9" stroke-width="2"></path></svg>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      </div>
+      <footer class="slide-footer">
+        <div class="foot-left"><img src="assets/hdnb-logo.png" alt="HDNB"><span>PM Bootcamp &middot; Class 5</span></div>
+        <span class="pageno">15</span>
+      </footer>
+    </section>
+
   
     <section class="slide s-content" id="slide-step1">
       <div class="chrome"><div class="chrome-head"><div>
@@ -2404,7 +2498,7 @@ html.nomotion *, html.nomotion *::before, html.nomotion *::after {
       </div>
       <footer class="slide-footer">
         <div class="foot-left"><img src="assets/hdnb-logo.png" alt="HDNB"><span>PM Bootcamp &middot; Class 5</span></div>
-        <span class="pageno">15</span>
+        <span class="pageno">16</span>
       </footer>
     </section>
   
@@ -2427,7 +2521,7 @@ html.nomotion *, html.nomotion *::before, html.nomotion *::after {
       </div>
       <footer class="slide-footer">
         <div class="foot-left"><img src="assets/hdnb-logo.png" alt="HDNB"><span>PM Bootcamp &middot; Class 5</span></div>
-        <span class="pageno">16</span>
+        <span class="pageno">17</span>
       </footer>
     </section>
   
@@ -2553,7 +2647,7 @@ html.nomotion *, html.nomotion *::before, html.nomotion *::after {
       </div>
       <footer class="slide-footer">
         <div class="foot-left"><img src="assets/hdnb-logo.png" alt="HDNB"><span>PM Bootcamp &middot; Class 5</span></div>
-        <span class="pageno">17</span>
+        <span class="pageno">18</span>
       </footer>
     </section>
   
@@ -2581,7 +2675,7 @@ html.nomotion *, html.nomotion *::before, html.nomotion *::after {
       </div>
       <footer class="slide-footer">
         <div class="foot-left"><img src="assets/hdnb-logo.png" alt="HDNB"><span>PM Bootcamp &middot; Class 5</span></div>
-        <span class="pageno">18</span>
+        <span class="pageno">19</span>
       </footer>
     </section>
   
@@ -2606,7 +2700,7 @@ html.nomotion *, html.nomotion *::before, html.nomotion *::after {
       </div>
       <footer class="slide-footer">
         <div class="foot-left"><img src="assets/hdnb-logo.png" alt="HDNB"><span>PM Bootcamp &middot; Class 5</span></div>
-        <span class="pageno">19</span>
+        <span class="pageno">20</span>
       </footer>
     </section>
   
@@ -2701,7 +2795,7 @@ html.nomotion *, html.nomotion *::before, html.nomotion *::after {
       </div>
       <footer class="slide-footer">
         <div class="foot-left"><img src="assets/hdnb-logo.png" alt="HDNB"><span>PM Bootcamp &middot; Class 5</span></div>
-        <span class="pageno">20</span>
+        <span class="pageno">21</span>
       </footer>
     </section>
   
@@ -2777,7 +2871,7 @@ html.nomotion *, html.nomotion *::before, html.nomotion *::after {
       </div>
       <footer class="slide-footer">
         <div class="foot-left"><img src="assets/hdnb-logo.png" alt="HDNB"><span>PM Bootcamp &middot; Class 5</span></div>
-        <span class="pageno">21</span>
+        <span class="pageno">22</span>
       </footer>
     </section>
   
@@ -2866,7 +2960,7 @@ html.nomotion *, html.nomotion *::before, html.nomotion *::after {
       </div>
       <footer class="slide-footer">
         <div class="foot-left"><img src="assets/hdnb-logo.png" alt="HDNB"><span>PM Bootcamp &middot; Class 5</span></div>
-        <span class="pageno">22</span>
+        <span class="pageno">23</span>
       </footer>
     </section>
   
@@ -2939,7 +3033,7 @@ Scenario 1, [name]:
       </div>
       <footer class="slide-footer">
         <div class="foot-left"><img src="assets/hdnb-logo.png" alt="HDNB"><span>PM Bootcamp &middot; Class 5</span></div>
-        <span class="pageno">23</span>
+        <span class="pageno">24</span>
       </footer>
     </section>
   
@@ -2966,7 +3060,7 @@ Scenario 1, [name]:
       </div>
       <footer class="slide-footer">
         <div class="foot-left"><img src="assets/hdnb-logo.png" alt="HDNB"><span>PM Bootcamp &middot; Class 5</span></div>
-        <span class="pageno">24</span>
+        <span class="pageno">25</span>
       </footer>
     </section>
   
@@ -3054,7 +3148,7 @@ Scenario 1, [name]:
       </div>
       <footer class="slide-footer">
         <div class="foot-left"><img src="assets/hdnb-logo.png" alt="HDNB"><span>PM Bootcamp &middot; Class 5</span></div>
-        <span class="pageno">25</span>
+        <span class="pageno">26</span>
       </footer>
     </section>
   
@@ -3170,7 +3264,7 @@ Scenario 1, [name]:
       </div>
       <footer class="slide-footer">
         <div class="foot-left"><img src="assets/hdnb-logo.png" alt="HDNB"><span>PM Bootcamp &middot; Class 5</span></div>
-        <span class="pageno">26</span>
+        <span class="pageno">27</span>
       </footer>
     </section>
   
@@ -3197,7 +3291,7 @@ Scenario 1, [name]:
       </div>
       <footer class="slide-footer">
         <div class="foot-left"><img src="assets/hdnb-logo.png" alt="HDNB"><span>PM Bootcamp &middot; Class 5</span></div>
-        <span class="pageno">27</span>
+        <span class="pageno">28</span>
       </footer>
     </section>
   
@@ -3224,7 +3318,7 @@ Scenario 1, [name]:
       </div>
       <footer class="slide-footer">
         <div class="foot-left"><img src="assets/hdnb-logo.png" alt="HDNB"><span>PM Bootcamp &middot; Class 5</span></div>
-        <span class="pageno">28</span>
+        <span class="pageno">29</span>
       </footer>
     </section>
   
@@ -3365,7 +3459,7 @@ Scenario 1, [name]:
       </div>
       <footer class="slide-footer">
         <div class="foot-left"><img src="assets/hdnb-logo.png" alt="HDNB"><span>PM Bootcamp &middot; Class 5</span></div>
-        <span class="pageno">29</span>
+        <span class="pageno">30</span>
       </footer>
     </section>
 
@@ -3416,7 +3510,7 @@ Scenario 1, [name]:
       </div>
       <footer class="slide-footer">
         <div class="foot-left"><img src="assets/hdnb-logo.png" alt="HDNB"><span>PM Bootcamp &middot; Class 5</span></div>
-        <span class="pageno">30</span>
+        <span class="pageno">31</span>
       </footer>
     </section>
   
@@ -3486,7 +3580,7 @@ Known blockers:
       </div>
       <footer class="slide-footer">
         <div class="foot-left"><img src="assets/hdnb-logo.png" alt="HDNB"><span>PM Bootcamp &middot; Class 5</span></div>
-        <span class="pageno">31</span>
+        <span class="pageno">32</span>
       </footer>
     </section>
   
@@ -3499,9 +3593,87 @@ Known blockers:
       </div>
       <footer class="slide-footer">
         <div class="foot-left"><img src="assets/hdnb-logo.png" alt="HDNB"><span>PM Bootcamp &middot; Class 5</span></div>
-        <span class="pageno">32</span>
+        <span class="pageno">33</span>
       </footer>
     </section>
+
+    <section class="slide s-content" id="slide-map-p2">
+      <div class="chrome"><div class="chrome-head"><div>
+        <p class="kicker reveal">Phase 2</p><h1 class="title reveal">Build Support</h1>
+        <p class="subtitle reveal">The team writes the code; the PM clears blockers and guards scope.</p>
+      </div></div></div>
+      <div class="body">
+        <div class="dgm-e2e dgm-e2e-focus reveal">
+  <div class="dgm-e2e-card">
+    <div class="dgm-e2e-head">
+      <div class="dgm-e2e-labelcell"></div>
+      <div class="dgm-e2e-phases">
+        <div class="dgm-e2e-phase">Before the sprint</div>
+        <div class="dgm-e2e-phase is-on">During development</div>
+        <div class="dgm-e2e-phase">Testing and sign-offs</div>
+        <div class="dgm-e2e-phase">Release</div>
+        <div class="dgm-e2e-phase">After release</div>
+      </div>
+    </div>
+    <div class="dgm-e2e-body">
+      <div class="dgm-e2e-gridbg"></div>
+      <div class="dgm-e2e-row">
+        <div class="dgm-e2e-label">Define</div>
+        <div class="dgm-e2e-track">
+          <div class="dgm-e2e-bar" style="left:0.5%;width:19%;"><span class="dgm-e2e-bartext">Write PRD, check feasibility</span></div>
+        </div>
+      </div>
+      <div class="dgm-e2e-row">
+        <div class="dgm-e2e-label">Plan</div>
+        <div class="dgm-e2e-track">
+          <div class="dgm-e2e-bar" style="left:0.5%;width:19%;"><span class="dgm-e2e-bartext">Backlog, tickets, estimates</span></div>
+        </div>
+      </div>
+      <div class="dgm-e2e-row">
+        <div class="dgm-e2e-label is-on">Build support</div>
+        <div class="dgm-e2e-track">
+          <div class="dgm-e2e-bar is-on" style="left:20.5%;width:19%;"><span class="dgm-e2e-bartext">Standups, blockers, scope</span></div>
+        </div>
+      </div>
+      <div class="dgm-e2e-row dgm-e2e-row-note">
+        <div class="dgm-e2e-label">Launch prep</div>
+        <div class="dgm-e2e-track">
+          <div class="dgm-e2e-bar" style="left:20.5%;width:39%;"><span class="dgm-e2e-bartext">Config values, final copy, CX docs, GTM</span></div>
+          <span class="dgm-e2e-note" style="left:20.5%;">runs alongside development</span>
+        </div>
+      </div>
+      <div class="dgm-e2e-row">
+        <div class="dgm-e2e-label">Verify</div>
+        <div class="dgm-e2e-track">
+          <div class="dgm-e2e-bar" style="left:40.5%;width:19%;"><span class="dgm-e2e-bartext">PM testing, design QA, UAT</span></div>
+        </div>
+      </div>
+      <div class="dgm-e2e-row">
+        <div class="dgm-e2e-label">Ship</div>
+        <div class="dgm-e2e-track">
+          <div class="dgm-e2e-bar" style="left:60.5%;width:19%;"><span class="dgm-e2e-bartext">Flags, deploy, smoke test</span></div>
+        </div>
+      </div>
+      <div class="dgm-e2e-row">
+        <div class="dgm-e2e-label">Learn</div>
+        <div class="dgm-e2e-track">
+          <div class="dgm-e2e-bar" style="left:70.5%;right:14px;border-right:none;border-top-right-radius:0;border-bottom-right-radius:0;">
+            <span class="dgm-e2e-bartext">Metrics, feedback, retro</span>
+            <span class="dgm-e2e-inline">feeds the next PRD</span>
+          </div>
+          <svg class="dgm-e2e-arrow" viewBox="0 0 22 30" fill="none" aria-hidden="true"><path d="M0 0.5 L20.5 15 L0 29.5" fill="#F7F8F9" stroke="#DADDE3" stroke-width="1" stroke-linejoin="round"></path><path d="M0 0.5 L0 29.5" stroke="#F7F8F9" stroke-width="2"></path></svg>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      </div>
+      <footer class="slide-footer">
+        <div class="foot-left"><img src="assets/hdnb-logo.png" alt="HDNB"><span>PM Bootcamp &middot; Class 5</span></div>
+        <span class="pageno">34</span>
+      </footer>
+    </section>
+
   
     <section class="slide s-content" id="slide-step8a">
       <div class="chrome"><div class="chrome-head"><div>
@@ -3583,7 +3755,7 @@ Known blockers:
       </div>
       <footer class="slide-footer">
         <div class="foot-left"><img src="assets/hdnb-logo.png" alt="HDNB"><span>PM Bootcamp &middot; Class 5</span></div>
-        <span class="pageno">33</span>
+        <span class="pageno">35</span>
       </footer>
     </section>
   
@@ -3610,7 +3782,7 @@ Known blockers:
       </div>
       <footer class="slide-footer">
         <div class="foot-left"><img src="assets/hdnb-logo.png" alt="HDNB"><span>PM Bootcamp &middot; Class 5</span></div>
-        <span class="pageno">34</span>
+        <span class="pageno">36</span>
       </footer>
     </section>
   
@@ -3688,7 +3860,7 @@ Known blockers:
       </div>
       <footer class="slide-footer">
         <div class="foot-left"><img src="assets/hdnb-logo.png" alt="HDNB"><span>PM Bootcamp &middot; Class 5</span></div>
-        <span class="pageno">35</span>
+        <span class="pageno">37</span>
       </footer>
     </section>
   
@@ -3749,7 +3921,7 @@ Known blockers:
       </div>
       <footer class="slide-footer">
         <div class="foot-left"><img src="assets/hdnb-logo.png" alt="HDNB"><span>PM Bootcamp &middot; Class 5</span></div>
-        <span class="pageno">36</span>
+        <span class="pageno">38</span>
       </footer>
     </section>
   
@@ -3776,7 +3948,7 @@ Known blockers:
       </div>
       <footer class="slide-footer">
         <div class="foot-left"><img src="assets/hdnb-logo.png" alt="HDNB"><span>PM Bootcamp &middot; Class 5</span></div>
-        <span class="pageno">37</span>
+        <span class="pageno">39</span>
       </footer>
     </section>
   
@@ -3803,7 +3975,7 @@ Known blockers:
       </div>
       <footer class="slide-footer">
         <div class="foot-left"><img src="assets/hdnb-logo.png" alt="HDNB"><span>PM Bootcamp &middot; Class 5</span></div>
-        <span class="pageno">38</span>
+        <span class="pageno">40</span>
       </footer>
     </section>
   
@@ -3876,7 +4048,7 @@ Known blockers:
       </div>
       <footer class="slide-footer">
         <div class="foot-left"><img src="assets/hdnb-logo.png" alt="HDNB"><span>PM Bootcamp &middot; Class 5</span></div>
-        <span class="pageno">39</span>
+        <span class="pageno">41</span>
       </footer>
     </section>
   
@@ -3940,7 +4112,7 @@ Known blockers:
       </div>
       <footer class="slide-footer">
         <div class="foot-left"><img src="assets/hdnb-logo.png" alt="HDNB"><span>PM Bootcamp &middot; Class 5</span></div>
-        <span class="pageno">40</span>
+        <span class="pageno">42</span>
       </footer>
     </section>
   
@@ -3997,7 +4169,7 @@ Known blockers:
       </div>
       <footer class="slide-footer">
         <div class="foot-left"><img src="assets/hdnb-logo.png" alt="HDNB"><span>PM Bootcamp &middot; Class 5</span></div>
-        <span class="pageno">41</span>
+        <span class="pageno">43</span>
       </footer>
     </section>
   
@@ -4010,9 +4182,87 @@ Known blockers:
       </div>
       <footer class="slide-footer">
         <div class="foot-left"><img src="assets/hdnb-logo.png" alt="HDNB"><span>PM Bootcamp &middot; Class 5</span></div>
-        <span class="pageno">42</span>
+        <span class="pageno">44</span>
       </footer>
     </section>
+
+    <section class="slide s-content" id="slide-map-p3">
+      <div class="chrome"><div class="chrome-head"><div>
+        <p class="kicker reveal">Phase 3</p><h1 class="title reveal">Verify</h1>
+        <p class="subtitle reveal">Testing, design QA, UAT, and the sign-offs run here.</p>
+      </div></div></div>
+      <div class="body">
+        <div class="dgm-e2e dgm-e2e-focus reveal">
+  <div class="dgm-e2e-card">
+    <div class="dgm-e2e-head">
+      <div class="dgm-e2e-labelcell"></div>
+      <div class="dgm-e2e-phases">
+        <div class="dgm-e2e-phase">Before the sprint</div>
+        <div class="dgm-e2e-phase">During development</div>
+        <div class="dgm-e2e-phase is-on">Testing and sign-offs</div>
+        <div class="dgm-e2e-phase">Release</div>
+        <div class="dgm-e2e-phase">After release</div>
+      </div>
+    </div>
+    <div class="dgm-e2e-body">
+      <div class="dgm-e2e-gridbg"></div>
+      <div class="dgm-e2e-row">
+        <div class="dgm-e2e-label">Define</div>
+        <div class="dgm-e2e-track">
+          <div class="dgm-e2e-bar" style="left:0.5%;width:19%;"><span class="dgm-e2e-bartext">Write PRD, check feasibility</span></div>
+        </div>
+      </div>
+      <div class="dgm-e2e-row">
+        <div class="dgm-e2e-label">Plan</div>
+        <div class="dgm-e2e-track">
+          <div class="dgm-e2e-bar" style="left:0.5%;width:19%;"><span class="dgm-e2e-bartext">Backlog, tickets, estimates</span></div>
+        </div>
+      </div>
+      <div class="dgm-e2e-row">
+        <div class="dgm-e2e-label">Build support</div>
+        <div class="dgm-e2e-track">
+          <div class="dgm-e2e-bar" style="left:20.5%;width:19%;"><span class="dgm-e2e-bartext">Standups, blockers, scope</span></div>
+        </div>
+      </div>
+      <div class="dgm-e2e-row dgm-e2e-row-note">
+        <div class="dgm-e2e-label">Launch prep</div>
+        <div class="dgm-e2e-track">
+          <div class="dgm-e2e-bar" style="left:20.5%;width:39%;"><span class="dgm-e2e-bartext">Config values, final copy, CX docs, GTM</span></div>
+          <span class="dgm-e2e-note" style="left:20.5%;">runs alongside development</span>
+        </div>
+      </div>
+      <div class="dgm-e2e-row">
+        <div class="dgm-e2e-label is-on">Verify</div>
+        <div class="dgm-e2e-track">
+          <div class="dgm-e2e-bar is-on" style="left:40.5%;width:19%;"><span class="dgm-e2e-bartext">PM testing, design QA, UAT</span></div>
+        </div>
+      </div>
+      <div class="dgm-e2e-row">
+        <div class="dgm-e2e-label">Ship</div>
+        <div class="dgm-e2e-track">
+          <div class="dgm-e2e-bar" style="left:60.5%;width:19%;"><span class="dgm-e2e-bartext">Flags, deploy, smoke test</span></div>
+        </div>
+      </div>
+      <div class="dgm-e2e-row">
+        <div class="dgm-e2e-label">Learn</div>
+        <div class="dgm-e2e-track">
+          <div class="dgm-e2e-bar" style="left:70.5%;right:14px;border-right:none;border-top-right-radius:0;border-bottom-right-radius:0;">
+            <span class="dgm-e2e-bartext">Metrics, feedback, retro</span>
+            <span class="dgm-e2e-inline">feeds the next PRD</span>
+          </div>
+          <svg class="dgm-e2e-arrow" viewBox="0 0 22 30" fill="none" aria-hidden="true"><path d="M0 0.5 L20.5 15 L0 29.5" fill="#F7F8F9" stroke="#DADDE3" stroke-width="1" stroke-linejoin="round"></path><path d="M0 0.5 L0 29.5" stroke="#F7F8F9" stroke-width="2"></path></svg>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      </div>
+      <footer class="slide-footer">
+        <div class="foot-left"><img src="assets/hdnb-logo.png" alt="HDNB"><span>PM Bootcamp &middot; Class 5</span></div>
+        <span class="pageno">45</span>
+      </footer>
+    </section>
+
   
     <section class="slide s-content" id="slide-step21">
       <div class="chrome"><div class="chrome-head"><div>
@@ -4037,7 +4287,7 @@ Known blockers:
       </div>
       <footer class="slide-footer">
         <div class="foot-left"><img src="assets/hdnb-logo.png" alt="HDNB"><span>PM Bootcamp &middot; Class 5</span></div>
-        <span class="pageno">43</span>
+        <span class="pageno">46</span>
       </footer>
     </section>
   
@@ -4064,7 +4314,7 @@ Known blockers:
       </div>
       <footer class="slide-footer">
         <div class="foot-left"><img src="assets/hdnb-logo.png" alt="HDNB"><span>PM Bootcamp &middot; Class 5</span></div>
-        <span class="pageno">44</span>
+        <span class="pageno">47</span>
       </footer>
     </section>
   
@@ -4091,7 +4341,7 @@ Known blockers:
       </div>
       <footer class="slide-footer">
         <div class="foot-left"><img src="assets/hdnb-logo.png" alt="HDNB"><span>PM Bootcamp &middot; Class 5</span></div>
-        <span class="pageno">45</span>
+        <span class="pageno">48</span>
       </footer>
     </section>
   
@@ -4118,7 +4368,7 @@ Known blockers:
       </div>
       <footer class="slide-footer">
         <div class="foot-left"><img src="assets/hdnb-logo.png" alt="HDNB"><span>PM Bootcamp &middot; Class 5</span></div>
-        <span class="pageno">46</span>
+        <span class="pageno">49</span>
       </footer>
     </section>
   
@@ -4187,7 +4437,7 @@ Position: [approved to proceed / not approved]</div>
       </div>
       <footer class="slide-footer">
         <div class="foot-left"><img src="assets/hdnb-logo.png" alt="HDNB"><span>PM Bootcamp &middot; Class 5</span></div>
-        <span class="pageno">47</span>
+        <span class="pageno">50</span>
       </footer>
     </section>
   
@@ -4214,7 +4464,7 @@ Position: [approved to proceed / not approved]</div>
       </div>
       <footer class="slide-footer">
         <div class="foot-left"><img src="assets/hdnb-logo.png" alt="HDNB"><span>PM Bootcamp &middot; Class 5</span></div>
-        <span class="pageno">48</span>
+        <span class="pageno">51</span>
       </footer>
     </section>
   
@@ -4288,7 +4538,7 @@ STEPS TO REPRODUCE: [filled by whoever reproduces it. Leave it blank if reproduc
       </div>
       <footer class="slide-footer">
         <div class="foot-left"><img src="assets/hdnb-logo.png" alt="HDNB"><span>PM Bootcamp &middot; Class 5</span></div>
-        <span class="pageno">49</span>
+        <span class="pageno">52</span>
       </footer>
     </section>
   
@@ -4326,7 +4576,7 @@ STEPS TO REPRODUCE: [filled by whoever reproduces it. Leave it blank if reproduc
       </div>
       <footer class="slide-footer">
         <div class="foot-left"><img src="assets/hdnb-logo.png" alt="HDNB"><span>PM Bootcamp &middot; Class 5</span></div>
-        <span class="pageno">50</span>
+        <span class="pageno">53</span>
       </footer>
     </section>
   
@@ -4353,7 +4603,7 @@ STEPS TO REPRODUCE: [filled by whoever reproduces it. Leave it blank if reproduc
       </div>
       <footer class="slide-footer">
         <div class="foot-left"><img src="assets/hdnb-logo.png" alt="HDNB"><span>PM Bootcamp &middot; Class 5</span></div>
-        <span class="pageno">51</span>
+        <span class="pageno">54</span>
       </footer>
     </section>
   
@@ -4421,7 +4671,7 @@ Signed: [role, date]</div>
       </div>
       <footer class="slide-footer">
         <div class="foot-left"><img src="assets/hdnb-logo.png" alt="HDNB"><span>PM Bootcamp &middot; Class 5</span></div>
-        <span class="pageno">52</span>
+        <span class="pageno">55</span>
       </footer>
     </section>
   
@@ -4448,7 +4698,7 @@ Signed: [role, date]</div>
       </div>
       <footer class="slide-footer">
         <div class="foot-left"><img src="assets/hdnb-logo.png" alt="HDNB"><span>PM Bootcamp &middot; Class 5</span></div>
-        <span class="pageno">53</span>
+        <span class="pageno">56</span>
       </footer>
     </section>
   
@@ -4530,7 +4780,7 @@ Signed: [role, date]</div>
       </div>
       <footer class="slide-footer">
         <div class="foot-left"><img src="assets/hdnb-logo.png" alt="HDNB"><span>PM Bootcamp &middot; Class 5</span></div>
-        <span class="pageno">54</span>
+        <span class="pageno">57</span>
       </footer>
     </section>
   
@@ -4543,9 +4793,87 @@ Signed: [role, date]</div>
       </div>
       <footer class="slide-footer">
         <div class="foot-left"><img src="assets/hdnb-logo.png" alt="HDNB"><span>PM Bootcamp &middot; Class 5</span></div>
-        <span class="pageno">55</span>
+        <span class="pageno">58</span>
       </footer>
     </section>
+
+    <section class="slide s-content" id="slide-map-prelaunch">
+      <div class="chrome"><div class="chrome-head"><div>
+        <p class="kicker reveal">Parallel Work</p><h1 class="title reveal">Launch Prep</h1>
+        <p class="subtitle reveal">Configs, copy, CX docs, and GTM run alongside development.</p>
+      </div></div></div>
+      <div class="body">
+        <div class="dgm-e2e dgm-e2e-focus reveal">
+  <div class="dgm-e2e-card">
+    <div class="dgm-e2e-head">
+      <div class="dgm-e2e-labelcell"></div>
+      <div class="dgm-e2e-phases">
+        <div class="dgm-e2e-phase">Before the sprint</div>
+        <div class="dgm-e2e-phase is-on">During development</div>
+        <div class="dgm-e2e-phase is-on">Testing and sign-offs</div>
+        <div class="dgm-e2e-phase">Release</div>
+        <div class="dgm-e2e-phase">After release</div>
+      </div>
+    </div>
+    <div class="dgm-e2e-body">
+      <div class="dgm-e2e-gridbg"></div>
+      <div class="dgm-e2e-row">
+        <div class="dgm-e2e-label">Define</div>
+        <div class="dgm-e2e-track">
+          <div class="dgm-e2e-bar" style="left:0.5%;width:19%;"><span class="dgm-e2e-bartext">Write PRD, check feasibility</span></div>
+        </div>
+      </div>
+      <div class="dgm-e2e-row">
+        <div class="dgm-e2e-label">Plan</div>
+        <div class="dgm-e2e-track">
+          <div class="dgm-e2e-bar" style="left:0.5%;width:19%;"><span class="dgm-e2e-bartext">Backlog, tickets, estimates</span></div>
+        </div>
+      </div>
+      <div class="dgm-e2e-row">
+        <div class="dgm-e2e-label">Build support</div>
+        <div class="dgm-e2e-track">
+          <div class="dgm-e2e-bar" style="left:20.5%;width:19%;"><span class="dgm-e2e-bartext">Standups, blockers, scope</span></div>
+        </div>
+      </div>
+      <div class="dgm-e2e-row dgm-e2e-row-note">
+        <div class="dgm-e2e-label is-on">Launch prep</div>
+        <div class="dgm-e2e-track">
+          <div class="dgm-e2e-bar is-on" style="left:20.5%;width:39%;"><span class="dgm-e2e-bartext">Config values, final copy, CX docs, GTM</span></div>
+          <span class="dgm-e2e-note is-on" style="left:20.5%;">runs alongside development</span>
+        </div>
+      </div>
+      <div class="dgm-e2e-row">
+        <div class="dgm-e2e-label">Verify</div>
+        <div class="dgm-e2e-track">
+          <div class="dgm-e2e-bar" style="left:40.5%;width:19%;"><span class="dgm-e2e-bartext">PM testing, design QA, UAT</span></div>
+        </div>
+      </div>
+      <div class="dgm-e2e-row">
+        <div class="dgm-e2e-label">Ship</div>
+        <div class="dgm-e2e-track">
+          <div class="dgm-e2e-bar" style="left:60.5%;width:19%;"><span class="dgm-e2e-bartext">Flags, deploy, smoke test</span></div>
+        </div>
+      </div>
+      <div class="dgm-e2e-row">
+        <div class="dgm-e2e-label">Learn</div>
+        <div class="dgm-e2e-track">
+          <div class="dgm-e2e-bar" style="left:70.5%;right:14px;border-right:none;border-top-right-radius:0;border-bottom-right-radius:0;">
+            <span class="dgm-e2e-bartext">Metrics, feedback, retro</span>
+            <span class="dgm-e2e-inline">feeds the next PRD</span>
+          </div>
+          <svg class="dgm-e2e-arrow" viewBox="0 0 22 30" fill="none" aria-hidden="true"><path d="M0 0.5 L20.5 15 L0 29.5" fill="#F7F8F9" stroke="#DADDE3" stroke-width="1" stroke-linejoin="round"></path><path d="M0 0.5 L0 29.5" stroke="#F7F8F9" stroke-width="2"></path></svg>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      </div>
+      <footer class="slide-footer">
+        <div class="foot-left"><img src="assets/hdnb-logo.png" alt="HDNB"><span>PM Bootcamp &middot; Class 5</span></div>
+        <span class="pageno">59</span>
+      </footer>
+    </section>
+
   
     <section class="slide s-content" id="slide-step15a">
       <div class="chrome"><div class="chrome-head"><div>
@@ -4570,7 +4898,7 @@ Signed: [role, date]</div>
       </div>
       <footer class="slide-footer">
         <div class="foot-left"><img src="assets/hdnb-logo.png" alt="HDNB"><span>PM Bootcamp &middot; Class 5</span></div>
-        <span class="pageno">56</span>
+        <span class="pageno">60</span>
       </footer>
     </section>
   
@@ -4689,7 +5017,7 @@ Signed: [role, date]</div>
       </div>
       <footer class="slide-footer">
         <div class="foot-left"><img src="assets/hdnb-logo.png" alt="HDNB"><span>PM Bootcamp &middot; Class 5</span></div>
-        <span class="pageno">57</span>
+        <span class="pageno">61</span>
       </footer>
     </section>
   
@@ -4716,7 +5044,7 @@ Signed: [role, date]</div>
       </div>
       <footer class="slide-footer">
         <div class="foot-left"><img src="assets/hdnb-logo.png" alt="HDNB"><span>PM Bootcamp &middot; Class 5</span></div>
-        <span class="pageno">58</span>
+        <span class="pageno">62</span>
       </footer>
     </section>
   
@@ -4766,7 +5094,7 @@ Signed: [role, date]</div>
       </div>
       <footer class="slide-footer">
         <div class="foot-left"><img src="assets/hdnb-logo.png" alt="HDNB"><span>PM Bootcamp &middot; Class 5</span></div>
-        <span class="pageno">59</span>
+        <span class="pageno">63</span>
       </footer>
     </section>
   
@@ -4858,7 +5186,7 @@ Signed: [role, date]</div>
       </div>
       <footer class="slide-footer">
         <div class="foot-left"><img src="assets/hdnb-logo.png" alt="HDNB"><span>PM Bootcamp &middot; Class 5</span></div>
-        <span class="pageno">60</span>
+        <span class="pageno">64</span>
       </footer>
     </section>
   
@@ -4952,7 +5280,7 @@ Signed: [role, date]</div>
       </div>
       <footer class="slide-footer">
         <div class="foot-left"><img src="assets/hdnb-logo.png" alt="HDNB"><span>PM Bootcamp &middot; Class 5</span></div>
-        <span class="pageno">61</span>
+        <span class="pageno">65</span>
       </footer>
     </section>
   
@@ -5015,7 +5343,7 @@ Signed: [role, date]</div>
       </div>
       <footer class="slide-footer">
         <div class="foot-left"><img src="assets/hdnb-logo.png" alt="HDNB"><span>PM Bootcamp &middot; Class 5</span></div>
-        <span class="pageno">62</span>
+        <span class="pageno">66</span>
       </footer>
     </section>
   
@@ -5028,9 +5356,87 @@ Signed: [role, date]</div>
       </div>
       <footer class="slide-footer">
         <div class="foot-left"><img src="assets/hdnb-logo.png" alt="HDNB"><span>PM Bootcamp &middot; Class 5</span></div>
-        <span class="pageno">63</span>
+        <span class="pageno">67</span>
       </footer>
     </section>
+
+    <section class="slide s-content" id="slide-map-p4">
+      <div class="chrome"><div class="chrome-head"><div>
+        <p class="kicker reveal">Phase 4</p><h1 class="title reveal">Ship</h1>
+        <p class="subtitle reveal">Flags, deploy, smoke test, and the gradual rollout happen here.</p>
+      </div></div></div>
+      <div class="body">
+        <div class="dgm-e2e dgm-e2e-focus reveal">
+  <div class="dgm-e2e-card">
+    <div class="dgm-e2e-head">
+      <div class="dgm-e2e-labelcell"></div>
+      <div class="dgm-e2e-phases">
+        <div class="dgm-e2e-phase">Before the sprint</div>
+        <div class="dgm-e2e-phase">During development</div>
+        <div class="dgm-e2e-phase">Testing and sign-offs</div>
+        <div class="dgm-e2e-phase is-on">Release</div>
+        <div class="dgm-e2e-phase">After release</div>
+      </div>
+    </div>
+    <div class="dgm-e2e-body">
+      <div class="dgm-e2e-gridbg"></div>
+      <div class="dgm-e2e-row">
+        <div class="dgm-e2e-label">Define</div>
+        <div class="dgm-e2e-track">
+          <div class="dgm-e2e-bar" style="left:0.5%;width:19%;"><span class="dgm-e2e-bartext">Write PRD, check feasibility</span></div>
+        </div>
+      </div>
+      <div class="dgm-e2e-row">
+        <div class="dgm-e2e-label">Plan</div>
+        <div class="dgm-e2e-track">
+          <div class="dgm-e2e-bar" style="left:0.5%;width:19%;"><span class="dgm-e2e-bartext">Backlog, tickets, estimates</span></div>
+        </div>
+      </div>
+      <div class="dgm-e2e-row">
+        <div class="dgm-e2e-label">Build support</div>
+        <div class="dgm-e2e-track">
+          <div class="dgm-e2e-bar" style="left:20.5%;width:19%;"><span class="dgm-e2e-bartext">Standups, blockers, scope</span></div>
+        </div>
+      </div>
+      <div class="dgm-e2e-row dgm-e2e-row-note">
+        <div class="dgm-e2e-label">Launch prep</div>
+        <div class="dgm-e2e-track">
+          <div class="dgm-e2e-bar" style="left:20.5%;width:39%;"><span class="dgm-e2e-bartext">Config values, final copy, CX docs, GTM</span></div>
+          <span class="dgm-e2e-note" style="left:20.5%;">runs alongside development</span>
+        </div>
+      </div>
+      <div class="dgm-e2e-row">
+        <div class="dgm-e2e-label">Verify</div>
+        <div class="dgm-e2e-track">
+          <div class="dgm-e2e-bar" style="left:40.5%;width:19%;"><span class="dgm-e2e-bartext">PM testing, design QA, UAT</span></div>
+        </div>
+      </div>
+      <div class="dgm-e2e-row">
+        <div class="dgm-e2e-label is-on">Ship</div>
+        <div class="dgm-e2e-track">
+          <div class="dgm-e2e-bar is-on" style="left:60.5%;width:19%;"><span class="dgm-e2e-bartext">Flags, deploy, smoke test</span></div>
+        </div>
+      </div>
+      <div class="dgm-e2e-row">
+        <div class="dgm-e2e-label">Learn</div>
+        <div class="dgm-e2e-track">
+          <div class="dgm-e2e-bar" style="left:70.5%;right:14px;border-right:none;border-top-right-radius:0;border-bottom-right-radius:0;">
+            <span class="dgm-e2e-bartext">Metrics, feedback, retro</span>
+            <span class="dgm-e2e-inline">feeds the next PRD</span>
+          </div>
+          <svg class="dgm-e2e-arrow" viewBox="0 0 22 30" fill="none" aria-hidden="true"><path d="M0 0.5 L20.5 15 L0 29.5" fill="#F7F8F9" stroke="#DADDE3" stroke-width="1" stroke-linejoin="round"></path><path d="M0 0.5 L0 29.5" stroke="#F7F8F9" stroke-width="2"></path></svg>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      </div>
+      <footer class="slide-footer">
+        <div class="foot-left"><img src="assets/hdnb-logo.png" alt="HDNB"><span>PM Bootcamp &middot; Class 5</span></div>
+        <span class="pageno">68</span>
+      </footer>
+    </section>
+
   
     <section class="slide s-content" id="slide-step28a">
       <div class="chrome"><div class="chrome-head"><div>
@@ -5089,7 +5495,7 @@ Signed: [role, date]</div>
       </div>
       <footer class="slide-footer">
         <div class="foot-left"><img src="assets/hdnb-logo.png" alt="HDNB"><span>PM Bootcamp &middot; Class 5</span></div>
-        <span class="pageno">64</span>
+        <span class="pageno">69</span>
       </footer>
     </section>
   
@@ -5116,7 +5522,7 @@ Signed: [role, date]</div>
       </div>
       <footer class="slide-footer">
         <div class="foot-left"><img src="assets/hdnb-logo.png" alt="HDNB"><span>PM Bootcamp &middot; Class 5</span></div>
-        <span class="pageno">65</span>
+        <span class="pageno">70</span>
       </footer>
     </section>
   
@@ -5143,7 +5549,7 @@ Signed: [role, date]</div>
       </div>
       <footer class="slide-footer">
         <div class="foot-left"><img src="assets/hdnb-logo.png" alt="HDNB"><span>PM Bootcamp &middot; Class 5</span></div>
-        <span class="pageno">66</span>
+        <span class="pageno">71</span>
       </footer>
     </section>
   
@@ -5215,7 +5621,7 @@ Signed: [role, date]</div>
       </div>
       <footer class="slide-footer">
         <div class="foot-left"><img src="assets/hdnb-logo.png" alt="HDNB"><span>PM Bootcamp &middot; Class 5</span></div>
-        <span class="pageno">67</span>
+        <span class="pageno">72</span>
       </footer>
     </section>
   
@@ -5242,7 +5648,7 @@ Signed: [role, date]</div>
       </div>
       <footer class="slide-footer">
         <div class="foot-left"><img src="assets/hdnb-logo.png" alt="HDNB"><span>PM Bootcamp &middot; Class 5</span></div>
-        <span class="pageno">68</span>
+        <span class="pageno">73</span>
       </footer>
     </section>
   
@@ -5310,7 +5716,7 @@ Questions or issues: [role and channel].</div>
       </div>
       <footer class="slide-footer">
         <div class="foot-left"><img src="assets/hdnb-logo.png" alt="HDNB"><span>PM Bootcamp &middot; Class 5</span></div>
-        <span class="pageno">69</span>
+        <span class="pageno">74</span>
       </footer>
     </section>
   
@@ -5323,9 +5729,87 @@ Questions or issues: [role and channel].</div>
       </div>
       <footer class="slide-footer">
         <div class="foot-left"><img src="assets/hdnb-logo.png" alt="HDNB"><span>PM Bootcamp &middot; Class 5</span></div>
-        <span class="pageno">70</span>
+        <span class="pageno">75</span>
       </footer>
     </section>
+
+    <section class="slide s-content" id="slide-map-p5">
+      <div class="chrome"><div class="chrome-head"><div>
+        <p class="kicker reveal">Phase 5</p><h1 class="title reveal">Learn</h1>
+        <p class="subtitle reveal">Metrics, feedback, and the retro close the loop into the next PRD.</p>
+      </div></div></div>
+      <div class="body">
+        <div class="dgm-e2e dgm-e2e-focus reveal">
+  <div class="dgm-e2e-card">
+    <div class="dgm-e2e-head">
+      <div class="dgm-e2e-labelcell"></div>
+      <div class="dgm-e2e-phases">
+        <div class="dgm-e2e-phase">Before the sprint</div>
+        <div class="dgm-e2e-phase">During development</div>
+        <div class="dgm-e2e-phase">Testing and sign-offs</div>
+        <div class="dgm-e2e-phase is-on">Release</div>
+        <div class="dgm-e2e-phase is-on">After release</div>
+      </div>
+    </div>
+    <div class="dgm-e2e-body">
+      <div class="dgm-e2e-gridbg"></div>
+      <div class="dgm-e2e-row">
+        <div class="dgm-e2e-label">Define</div>
+        <div class="dgm-e2e-track">
+          <div class="dgm-e2e-bar" style="left:0.5%;width:19%;"><span class="dgm-e2e-bartext">Write PRD, check feasibility</span></div>
+        </div>
+      </div>
+      <div class="dgm-e2e-row">
+        <div class="dgm-e2e-label">Plan</div>
+        <div class="dgm-e2e-track">
+          <div class="dgm-e2e-bar" style="left:0.5%;width:19%;"><span class="dgm-e2e-bartext">Backlog, tickets, estimates</span></div>
+        </div>
+      </div>
+      <div class="dgm-e2e-row">
+        <div class="dgm-e2e-label">Build support</div>
+        <div class="dgm-e2e-track">
+          <div class="dgm-e2e-bar" style="left:20.5%;width:19%;"><span class="dgm-e2e-bartext">Standups, blockers, scope</span></div>
+        </div>
+      </div>
+      <div class="dgm-e2e-row dgm-e2e-row-note">
+        <div class="dgm-e2e-label">Launch prep</div>
+        <div class="dgm-e2e-track">
+          <div class="dgm-e2e-bar" style="left:20.5%;width:39%;"><span class="dgm-e2e-bartext">Config values, final copy, CX docs, GTM</span></div>
+          <span class="dgm-e2e-note" style="left:20.5%;">runs alongside development</span>
+        </div>
+      </div>
+      <div class="dgm-e2e-row">
+        <div class="dgm-e2e-label">Verify</div>
+        <div class="dgm-e2e-track">
+          <div class="dgm-e2e-bar" style="left:40.5%;width:19%;"><span class="dgm-e2e-bartext">PM testing, design QA, UAT</span></div>
+        </div>
+      </div>
+      <div class="dgm-e2e-row">
+        <div class="dgm-e2e-label">Ship</div>
+        <div class="dgm-e2e-track">
+          <div class="dgm-e2e-bar" style="left:60.5%;width:19%;"><span class="dgm-e2e-bartext">Flags, deploy, smoke test</span></div>
+        </div>
+      </div>
+      <div class="dgm-e2e-row">
+        <div class="dgm-e2e-label is-on">Learn</div>
+        <div class="dgm-e2e-track">
+          <div class="dgm-e2e-bar is-on" style="left:70.5%;right:14px;border-right:none;border-top-right-radius:0;border-bottom-right-radius:0;">
+            <span class="dgm-e2e-bartext">Metrics, feedback, retro</span>
+            <span class="dgm-e2e-inline">feeds the next PRD</span>
+          </div>
+          <svg class="dgm-e2e-arrow is-on" viewBox="0 0 22 30" fill="none" aria-hidden="true"><path d="M0 0.5 L20.5 15 L0 29.5" fill="#F7F8F9" stroke="#DADDE3" stroke-width="1" stroke-linejoin="round"></path><path d="M0 0.5 L0 29.5" stroke="#F7F8F9" stroke-width="2"></path></svg>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      </div>
+      <footer class="slide-footer">
+        <div class="foot-left"><img src="assets/hdnb-logo.png" alt="HDNB"><span>PM Bootcamp &middot; Class 5</span></div>
+        <span class="pageno">76</span>
+      </footer>
+    </section>
+
   
     <section class="slide s-content" id="slide-step36">
       <div class="chrome"><div class="chrome-head"><div>
@@ -5361,7 +5845,7 @@ Questions or issues: [role and channel].</div>
       </div>
       <footer class="slide-footer">
         <div class="foot-left"><img src="assets/hdnb-logo.png" alt="HDNB"><span>PM Bootcamp &middot; Class 5</span></div>
-        <span class="pageno">71</span>
+        <span class="pageno">77</span>
       </footer>
     </section>
   
@@ -5388,7 +5872,7 @@ Questions or issues: [role and channel].</div>
       </div>
       <footer class="slide-footer">
         <div class="foot-left"><img src="assets/hdnb-logo.png" alt="HDNB"><span>PM Bootcamp &middot; Class 5</span></div>
-        <span class="pageno">72</span>
+        <span class="pageno">78</span>
       </footer>
     </section>
   
@@ -5415,7 +5899,7 @@ Questions or issues: [role and channel].</div>
       </div>
       <footer class="slide-footer">
         <div class="foot-left"><img src="assets/hdnb-logo.png" alt="HDNB"><span>PM Bootcamp &middot; Class 5</span></div>
-        <span class="pageno">73</span>
+        <span class="pageno">79</span>
       </footer>
     </section>
   
@@ -5442,7 +5926,7 @@ Questions or issues: [role and channel].</div>
       </div>
       <footer class="slide-footer">
         <div class="foot-left"><img src="assets/hdnb-logo.png" alt="HDNB"><span>PM Bootcamp &middot; Class 5</span></div>
-        <span class="pageno">74</span>
+        <span class="pageno">80</span>
       </footer>
     </section>
   
@@ -5513,7 +5997,7 @@ Next sprint starts [date]. Provisional goal: [one line].</div>
       </div>
       <footer class="slide-footer">
         <div class="foot-left"><img src="assets/hdnb-logo.png" alt="HDNB"><span>PM Bootcamp &middot; Class 5</span></div>
-        <span class="pageno">75</span>
+        <span class="pageno">81</span>
       </footer>
     </section>
   
@@ -5540,7 +6024,7 @@ Next sprint starts [date]. Provisional goal: [one line].</div>
       </div>
       <footer class="slide-footer">
         <div class="foot-left"><img src="assets/hdnb-logo.png" alt="HDNB"><span>PM Bootcamp &middot; Class 5</span></div>
-        <span class="pageno">76</span>
+        <span class="pageno">82</span>
       </footer>
     </section>
   
@@ -5605,7 +6089,7 @@ Next: [ship, iterate or stop, and the reason]</div>
       </div>
       <footer class="slide-footer">
         <div class="foot-left"><img src="assets/hdnb-logo.png" alt="HDNB"><span>PM Bootcamp &middot; Class 5</span></div>
-        <span class="pageno">77</span>
+        <span class="pageno">83</span>
       </footer>
     </section>
   
@@ -5632,7 +6116,7 @@ Next: [ship, iterate or stop, and the reason]</div>
       </div>
       <footer class="slide-footer">
         <div class="foot-left"><img src="assets/hdnb-logo.png" alt="HDNB"><span>PM Bootcamp &middot; Class 5</span></div>
-        <span class="pageno">78</span>
+        <span class="pageno">84</span>
       </footer>
     </section>
 
@@ -5643,7 +6127,7 @@ Next: [ship, iterate or stop, and the reason]</div>
       </div>
       <footer class="slide-footer">
         <div class="foot-left"><img src="assets/hdnb-logo.png" alt="HDNB"><span>PM Bootcamp &middot; Class 5</span></div>
-        <span class="pageno">79</span>
+        <span class="pageno">85</span>
       </footer>
     </section>
     </div>
