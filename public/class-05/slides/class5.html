@@ -1106,6 +1106,7 @@ html.nomotion *, html.nomotion *::before, html.nomotion *::after {
 #slide-stake .body { top: 300px; bottom: 140px; }
 #slide-rc1 .body,
 #slide-rc2 .body { top: 300px; bottom: 140px; }
+#slide-pm-timeline .body { top: 300px; bottom: 140px; justify-content: flex-start; }
 
 /* ===== MOCK VISUALS: portable kit + family styles. Added 8 Aug 2026. ===== */
 
@@ -1632,6 +1633,28 @@ html.nomotion *, html.nomotion *::before, html.nomotion *::after {
 .gc-standup-focus .gc-grow-standup .gc-glabel { opacity: 1; color: #0E76BE; font-weight: 800; }
 .gc-standup-focus .gc-grow-standup .gc-gbar { opacity: 1; background: #148FE8; border-color: #148FE8; }
 .gc-standup-focus .gc-grow-standup .gc-gbartext { color: #FFFFFF; font-weight: 700; }
+
+/* DGM-E2E: five phase timeline of the seven PM workstreams. slide-pm-timeline. */
+.dgm-e2e { width: 100%; font-family: "Montserrat", Arial, Helvetica, sans-serif; }
+.dgm-e2e-card { width: 100%; background: #FFFFFF; border: 1px solid #DADDE3; border-radius: 12px; padding: 16px 20px 18px; box-sizing: border-box; }
+.dgm-e2e-head { display: flex; }
+.dgm-e2e-labelcell { width: 240px; flex: none; }
+.dgm-e2e-phases { flex: 1; display: flex; }
+.dgm-e2e-phase { width: 20%; text-align: center; font-size: 13px; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; color: #148FE8; padding-bottom: 6px; border-bottom: 1px solid #DADDE3; box-sizing: border-box; }
+.dgm-e2e-phase + .dgm-e2e-phase { border-left: 1px solid #DADDE3; }
+.dgm-e2e-body { position: relative; margin-top: 10px; }
+.dgm-e2e-gridbg { position: absolute; z-index: 0; pointer-events: none; left: 240px; right: 0; top: 0; bottom: 0; background-image: repeating-linear-gradient(to right, #D1D1D1 0, #D1D1D1 1px, transparent 1px, transparent 20%); }
+.dgm-e2e-row { position: relative; z-index: 1; display: flex; align-items: center; height: 50px; border-bottom: 1px solid #D1D1D1; box-sizing: border-box; }
+.dgm-e2e-row-note { height: 66px; }
+.dgm-e2e-label { width: 240px; flex: none; font-size: 16px; font-weight: 600; color: #31364A; }
+.dgm-e2e-track { flex: 1; position: relative; height: 30px; }
+.dgm-e2e-row-note .dgm-e2e-track { height: 48px; }
+.dgm-e2e-bar { position: absolute; top: 0; height: 30px; background: #F7F8F9; border: 1px solid #DADDE3; border-radius: 8px; display: flex; align-items: center; gap: 10px; padding: 0 12px; box-sizing: border-box; }
+.dgm-e2e-bartext { display: block; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 15px; font-weight: 600; color: #31364A; }
+.dgm-e2e-bar-key { border-color: #148FE8; }
+.dgm-e2e-note { position: absolute; top: 34px; font-size: 13px; font-weight: 600; color: #70758A; white-space: nowrap; }
+.dgm-e2e-inline { flex: none; font-size: 13px; font-weight: 600; color: #70758A; white-space: nowrap; }
+.dgm-e2e-arrow { position: absolute; top: 0; right: -8px; width: 22px; height: 30px; display: block; }
 
 /* ===== END MOCK VISUALS ===== */
 </style>
@@ -2199,6 +2222,83 @@ html.nomotion *, html.nomotion *::before, html.nomotion *::after {
       </footer>
     </section>
 
+    <section class="slide s-content" id="slide-pm-timeline">
+      <div class="chrome"><div class="chrome-head"><div>
+        <p class="kicker reveal">Overview</p><h1 class="title reveal">The PM's Tasks, End to End</h1>
+        <p class="subtitle reveal">Seven workstreams across the five phases, and where they overlap.</p>
+      </div></div></div>
+      <div class="body">
+        <div class="dgm-e2e reveal">
+  <div class="dgm-e2e-card">
+    <div class="dgm-e2e-head">
+      <div class="dgm-e2e-labelcell"></div>
+      <div class="dgm-e2e-phases">
+        <div class="dgm-e2e-phase">Before the sprint</div>
+        <div class="dgm-e2e-phase">During development</div>
+        <div class="dgm-e2e-phase">Testing and sign-offs</div>
+        <div class="dgm-e2e-phase">Release</div>
+        <div class="dgm-e2e-phase">After release</div>
+      </div>
+    </div>
+    <div class="dgm-e2e-body">
+      <div class="dgm-e2e-gridbg"></div>
+      <div class="dgm-e2e-row">
+        <div class="dgm-e2e-label">Define</div>
+        <div class="dgm-e2e-track">
+          <div class="dgm-e2e-bar" style="left:0.5%;width:19%;"><span class="dgm-e2e-bartext">Write PRD, check feasibility</span></div>
+        </div>
+      </div>
+      <div class="dgm-e2e-row">
+        <div class="dgm-e2e-label">Plan</div>
+        <div class="dgm-e2e-track">
+          <div class="dgm-e2e-bar" style="left:0.5%;width:19%;"><span class="dgm-e2e-bartext">Backlog, tickets, estimates</span></div>
+        </div>
+      </div>
+      <div class="dgm-e2e-row">
+        <div class="dgm-e2e-label">Build support</div>
+        <div class="dgm-e2e-track">
+          <div class="dgm-e2e-bar" style="left:20.5%;width:19%;"><span class="dgm-e2e-bartext">Standups, blockers, scope</span></div>
+        </div>
+      </div>
+      <div class="dgm-e2e-row dgm-e2e-row-note">
+        <div class="dgm-e2e-label">Launch prep</div>
+        <div class="dgm-e2e-track">
+          <div class="dgm-e2e-bar dgm-e2e-bar-key" style="left:20.5%;width:39%;"><span class="dgm-e2e-bartext">Config values, final copy, CX docs, GTM</span></div>
+          <span class="dgm-e2e-note" style="left:20.5%;">runs alongside development</span>
+        </div>
+      </div>
+      <div class="dgm-e2e-row">
+        <div class="dgm-e2e-label">Verify</div>
+        <div class="dgm-e2e-track">
+          <div class="dgm-e2e-bar" style="left:40.5%;width:19%;"><span class="dgm-e2e-bartext">PM testing, design QA, UAT</span></div>
+        </div>
+      </div>
+      <div class="dgm-e2e-row">
+        <div class="dgm-e2e-label">Ship</div>
+        <div class="dgm-e2e-track">
+          <div class="dgm-e2e-bar" style="left:60.5%;width:19%;"><span class="dgm-e2e-bartext">Flags, deploy, smoke test</span></div>
+        </div>
+      </div>
+      <div class="dgm-e2e-row">
+        <div class="dgm-e2e-label">Learn</div>
+        <div class="dgm-e2e-track">
+          <div class="dgm-e2e-bar" style="left:70.5%;right:14px;border-right:none;border-top-right-radius:0;border-bottom-right-radius:0;">
+            <span class="dgm-e2e-bartext">Metrics, feedback, retro</span>
+            <span class="dgm-e2e-inline">feeds the next PRD</span>
+          </div>
+          <svg class="dgm-e2e-arrow" viewBox="0 0 22 30" fill="none" aria-hidden="true"><path d="M0 0.5 L20.5 15 L0 29.5" fill="#F7F8F9" stroke="#DADDE3" stroke-width="1" stroke-linejoin="round"></path><path d="M0 0.5 L0 29.5" stroke="#F7F8F9" stroke-width="2"></path></svg>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      </div>
+      <footer class="slide-footer">
+        <div class="foot-left"><img src="assets/hdnb-logo.png" alt="HDNB"><span>PM Bootcamp &middot; Class 5</span></div>
+        <span class="pageno">12</span>
+      </footer>
+    </section>
+
     <section class="slide s-content" id="slide-sprint-calendar">
       <div class="chrome"><div class="chrome-head"><div>
         <p class="kicker reveal">Overview</p><h1 class="title reveal">The Two-Week Sprint Calendar</h1>
@@ -2264,7 +2364,7 @@ html.nomotion *, html.nomotion *::before, html.nomotion *::after {
       </div>
       <footer class="slide-footer">
         <div class="foot-left"><img src="assets/hdnb-logo.png" alt="HDNB"><span>PM Bootcamp &middot; Class 5</span></div>
-        <span class="pageno">12</span>
+        <span class="pageno">13</span>
       </footer>
     </section>
 
@@ -2277,7 +2377,7 @@ html.nomotion *, html.nomotion *::before, html.nomotion *::after {
       </div>
       <footer class="slide-footer">
         <div class="foot-left"><img src="assets/hdnb-logo.png" alt="HDNB"><span>PM Bootcamp &middot; Class 5</span></div>
-        <span class="pageno">13</span>
+        <span class="pageno">14</span>
       </footer>
     </section>
   
@@ -2304,7 +2404,7 @@ html.nomotion *, html.nomotion *::before, html.nomotion *::after {
       </div>
       <footer class="slide-footer">
         <div class="foot-left"><img src="assets/hdnb-logo.png" alt="HDNB"><span>PM Bootcamp &middot; Class 5</span></div>
-        <span class="pageno">14</span>
+        <span class="pageno">15</span>
       </footer>
     </section>
   
@@ -2327,7 +2427,7 @@ html.nomotion *, html.nomotion *::before, html.nomotion *::after {
       </div>
       <footer class="slide-footer">
         <div class="foot-left"><img src="assets/hdnb-logo.png" alt="HDNB"><span>PM Bootcamp &middot; Class 5</span></div>
-        <span class="pageno">15</span>
+        <span class="pageno">16</span>
       </footer>
     </section>
   
@@ -2453,7 +2553,7 @@ html.nomotion *, html.nomotion *::before, html.nomotion *::after {
       </div>
       <footer class="slide-footer">
         <div class="foot-left"><img src="assets/hdnb-logo.png" alt="HDNB"><span>PM Bootcamp &middot; Class 5</span></div>
-        <span class="pageno">16</span>
+        <span class="pageno">17</span>
       </footer>
     </section>
   
@@ -2481,7 +2581,7 @@ html.nomotion *, html.nomotion *::before, html.nomotion *::after {
       </div>
       <footer class="slide-footer">
         <div class="foot-left"><img src="assets/hdnb-logo.png" alt="HDNB"><span>PM Bootcamp &middot; Class 5</span></div>
-        <span class="pageno">17</span>
+        <span class="pageno">18</span>
       </footer>
     </section>
   
@@ -2506,7 +2606,7 @@ html.nomotion *, html.nomotion *::before, html.nomotion *::after {
       </div>
       <footer class="slide-footer">
         <div class="foot-left"><img src="assets/hdnb-logo.png" alt="HDNB"><span>PM Bootcamp &middot; Class 5</span></div>
-        <span class="pageno">18</span>
+        <span class="pageno">19</span>
       </footer>
     </section>
   
@@ -2601,7 +2701,7 @@ html.nomotion *, html.nomotion *::before, html.nomotion *::after {
       </div>
       <footer class="slide-footer">
         <div class="foot-left"><img src="assets/hdnb-logo.png" alt="HDNB"><span>PM Bootcamp &middot; Class 5</span></div>
-        <span class="pageno">19</span>
+        <span class="pageno">20</span>
       </footer>
     </section>
   
@@ -2677,7 +2777,7 @@ html.nomotion *, html.nomotion *::before, html.nomotion *::after {
       </div>
       <footer class="slide-footer">
         <div class="foot-left"><img src="assets/hdnb-logo.png" alt="HDNB"><span>PM Bootcamp &middot; Class 5</span></div>
-        <span class="pageno">20</span>
+        <span class="pageno">21</span>
       </footer>
     </section>
   
@@ -2766,7 +2866,7 @@ html.nomotion *, html.nomotion *::before, html.nomotion *::after {
       </div>
       <footer class="slide-footer">
         <div class="foot-left"><img src="assets/hdnb-logo.png" alt="HDNB"><span>PM Bootcamp &middot; Class 5</span></div>
-        <span class="pageno">21</span>
+        <span class="pageno">22</span>
       </footer>
     </section>
   
@@ -2839,7 +2939,7 @@ Scenario 1, [name]:
       </div>
       <footer class="slide-footer">
         <div class="foot-left"><img src="assets/hdnb-logo.png" alt="HDNB"><span>PM Bootcamp &middot; Class 5</span></div>
-        <span class="pageno">22</span>
+        <span class="pageno">23</span>
       </footer>
     </section>
   
@@ -2866,7 +2966,7 @@ Scenario 1, [name]:
       </div>
       <footer class="slide-footer">
         <div class="foot-left"><img src="assets/hdnb-logo.png" alt="HDNB"><span>PM Bootcamp &middot; Class 5</span></div>
-        <span class="pageno">23</span>
+        <span class="pageno">24</span>
       </footer>
     </section>
   
@@ -2954,7 +3054,7 @@ Scenario 1, [name]:
       </div>
       <footer class="slide-footer">
         <div class="foot-left"><img src="assets/hdnb-logo.png" alt="HDNB"><span>PM Bootcamp &middot; Class 5</span></div>
-        <span class="pageno">24</span>
+        <span class="pageno">25</span>
       </footer>
     </section>
   
@@ -3070,7 +3170,7 @@ Scenario 1, [name]:
       </div>
       <footer class="slide-footer">
         <div class="foot-left"><img src="assets/hdnb-logo.png" alt="HDNB"><span>PM Bootcamp &middot; Class 5</span></div>
-        <span class="pageno">25</span>
+        <span class="pageno">26</span>
       </footer>
     </section>
   
@@ -3097,7 +3197,7 @@ Scenario 1, [name]:
       </div>
       <footer class="slide-footer">
         <div class="foot-left"><img src="assets/hdnb-logo.png" alt="HDNB"><span>PM Bootcamp &middot; Class 5</span></div>
-        <span class="pageno">26</span>
+        <span class="pageno">27</span>
       </footer>
     </section>
   
@@ -3124,7 +3224,7 @@ Scenario 1, [name]:
       </div>
       <footer class="slide-footer">
         <div class="foot-left"><img src="assets/hdnb-logo.png" alt="HDNB"><span>PM Bootcamp &middot; Class 5</span></div>
-        <span class="pageno">27</span>
+        <span class="pageno">28</span>
       </footer>
     </section>
   
@@ -3265,7 +3365,7 @@ Scenario 1, [name]:
       </div>
       <footer class="slide-footer">
         <div class="foot-left"><img src="assets/hdnb-logo.png" alt="HDNB"><span>PM Bootcamp &middot; Class 5</span></div>
-        <span class="pageno">28</span>
+        <span class="pageno">29</span>
       </footer>
     </section>
 
@@ -3316,7 +3416,7 @@ Scenario 1, [name]:
       </div>
       <footer class="slide-footer">
         <div class="foot-left"><img src="assets/hdnb-logo.png" alt="HDNB"><span>PM Bootcamp &middot; Class 5</span></div>
-        <span class="pageno">29</span>
+        <span class="pageno">30</span>
       </footer>
     </section>
   
@@ -3386,7 +3486,7 @@ Known blockers:
       </div>
       <footer class="slide-footer">
         <div class="foot-left"><img src="assets/hdnb-logo.png" alt="HDNB"><span>PM Bootcamp &middot; Class 5</span></div>
-        <span class="pageno">30</span>
+        <span class="pageno">31</span>
       </footer>
     </section>
   
@@ -3399,7 +3499,7 @@ Known blockers:
       </div>
       <footer class="slide-footer">
         <div class="foot-left"><img src="assets/hdnb-logo.png" alt="HDNB"><span>PM Bootcamp &middot; Class 5</span></div>
-        <span class="pageno">31</span>
+        <span class="pageno">32</span>
       </footer>
     </section>
   
@@ -3483,7 +3583,7 @@ Known blockers:
       </div>
       <footer class="slide-footer">
         <div class="foot-left"><img src="assets/hdnb-logo.png" alt="HDNB"><span>PM Bootcamp &middot; Class 5</span></div>
-        <span class="pageno">32</span>
+        <span class="pageno">33</span>
       </footer>
     </section>
   
@@ -3510,7 +3610,7 @@ Known blockers:
       </div>
       <footer class="slide-footer">
         <div class="foot-left"><img src="assets/hdnb-logo.png" alt="HDNB"><span>PM Bootcamp &middot; Class 5</span></div>
-        <span class="pageno">33</span>
+        <span class="pageno">34</span>
       </footer>
     </section>
   
@@ -3588,7 +3688,7 @@ Known blockers:
       </div>
       <footer class="slide-footer">
         <div class="foot-left"><img src="assets/hdnb-logo.png" alt="HDNB"><span>PM Bootcamp &middot; Class 5</span></div>
-        <span class="pageno">34</span>
+        <span class="pageno">35</span>
       </footer>
     </section>
   
@@ -3649,7 +3749,7 @@ Known blockers:
       </div>
       <footer class="slide-footer">
         <div class="foot-left"><img src="assets/hdnb-logo.png" alt="HDNB"><span>PM Bootcamp &middot; Class 5</span></div>
-        <span class="pageno">35</span>
+        <span class="pageno">36</span>
       </footer>
     </section>
   
@@ -3676,7 +3776,7 @@ Known blockers:
       </div>
       <footer class="slide-footer">
         <div class="foot-left"><img src="assets/hdnb-logo.png" alt="HDNB"><span>PM Bootcamp &middot; Class 5</span></div>
-        <span class="pageno">36</span>
+        <span class="pageno">37</span>
       </footer>
     </section>
   
@@ -3703,7 +3803,7 @@ Known blockers:
       </div>
       <footer class="slide-footer">
         <div class="foot-left"><img src="assets/hdnb-logo.png" alt="HDNB"><span>PM Bootcamp &middot; Class 5</span></div>
-        <span class="pageno">37</span>
+        <span class="pageno">38</span>
       </footer>
     </section>
   
@@ -3776,7 +3876,7 @@ Known blockers:
       </div>
       <footer class="slide-footer">
         <div class="foot-left"><img src="assets/hdnb-logo.png" alt="HDNB"><span>PM Bootcamp &middot; Class 5</span></div>
-        <span class="pageno">38</span>
+        <span class="pageno">39</span>
       </footer>
     </section>
   
@@ -3840,7 +3940,7 @@ Known blockers:
       </div>
       <footer class="slide-footer">
         <div class="foot-left"><img src="assets/hdnb-logo.png" alt="HDNB"><span>PM Bootcamp &middot; Class 5</span></div>
-        <span class="pageno">39</span>
+        <span class="pageno">40</span>
       </footer>
     </section>
   
@@ -3897,7 +3997,7 @@ Known blockers:
       </div>
       <footer class="slide-footer">
         <div class="foot-left"><img src="assets/hdnb-logo.png" alt="HDNB"><span>PM Bootcamp &middot; Class 5</span></div>
-        <span class="pageno">40</span>
+        <span class="pageno">41</span>
       </footer>
     </section>
   
@@ -3910,7 +4010,7 @@ Known blockers:
       </div>
       <footer class="slide-footer">
         <div class="foot-left"><img src="assets/hdnb-logo.png" alt="HDNB"><span>PM Bootcamp &middot; Class 5</span></div>
-        <span class="pageno">41</span>
+        <span class="pageno">42</span>
       </footer>
     </section>
   
@@ -3937,7 +4037,7 @@ Known blockers:
       </div>
       <footer class="slide-footer">
         <div class="foot-left"><img src="assets/hdnb-logo.png" alt="HDNB"><span>PM Bootcamp &middot; Class 5</span></div>
-        <span class="pageno">42</span>
+        <span class="pageno">43</span>
       </footer>
     </section>
   
@@ -3964,7 +4064,7 @@ Known blockers:
       </div>
       <footer class="slide-footer">
         <div class="foot-left"><img src="assets/hdnb-logo.png" alt="HDNB"><span>PM Bootcamp &middot; Class 5</span></div>
-        <span class="pageno">43</span>
+        <span class="pageno">44</span>
       </footer>
     </section>
   
@@ -3991,7 +4091,7 @@ Known blockers:
       </div>
       <footer class="slide-footer">
         <div class="foot-left"><img src="assets/hdnb-logo.png" alt="HDNB"><span>PM Bootcamp &middot; Class 5</span></div>
-        <span class="pageno">44</span>
+        <span class="pageno">45</span>
       </footer>
     </section>
   
@@ -4018,7 +4118,7 @@ Known blockers:
       </div>
       <footer class="slide-footer">
         <div class="foot-left"><img src="assets/hdnb-logo.png" alt="HDNB"><span>PM Bootcamp &middot; Class 5</span></div>
-        <span class="pageno">45</span>
+        <span class="pageno">46</span>
       </footer>
     </section>
   
@@ -4087,7 +4187,7 @@ Position: [approved to proceed / not approved]</div>
       </div>
       <footer class="slide-footer">
         <div class="foot-left"><img src="assets/hdnb-logo.png" alt="HDNB"><span>PM Bootcamp &middot; Class 5</span></div>
-        <span class="pageno">46</span>
+        <span class="pageno">47</span>
       </footer>
     </section>
   
@@ -4114,7 +4214,7 @@ Position: [approved to proceed / not approved]</div>
       </div>
       <footer class="slide-footer">
         <div class="foot-left"><img src="assets/hdnb-logo.png" alt="HDNB"><span>PM Bootcamp &middot; Class 5</span></div>
-        <span class="pageno">47</span>
+        <span class="pageno">48</span>
       </footer>
     </section>
   
@@ -4188,7 +4288,7 @@ STEPS TO REPRODUCE: [filled by whoever reproduces it. Leave it blank if reproduc
       </div>
       <footer class="slide-footer">
         <div class="foot-left"><img src="assets/hdnb-logo.png" alt="HDNB"><span>PM Bootcamp &middot; Class 5</span></div>
-        <span class="pageno">48</span>
+        <span class="pageno">49</span>
       </footer>
     </section>
   
@@ -4226,7 +4326,7 @@ STEPS TO REPRODUCE: [filled by whoever reproduces it. Leave it blank if reproduc
       </div>
       <footer class="slide-footer">
         <div class="foot-left"><img src="assets/hdnb-logo.png" alt="HDNB"><span>PM Bootcamp &middot; Class 5</span></div>
-        <span class="pageno">49</span>
+        <span class="pageno">50</span>
       </footer>
     </section>
   
@@ -4253,7 +4353,7 @@ STEPS TO REPRODUCE: [filled by whoever reproduces it. Leave it blank if reproduc
       </div>
       <footer class="slide-footer">
         <div class="foot-left"><img src="assets/hdnb-logo.png" alt="HDNB"><span>PM Bootcamp &middot; Class 5</span></div>
-        <span class="pageno">50</span>
+        <span class="pageno">51</span>
       </footer>
     </section>
   
@@ -4321,7 +4421,7 @@ Signed: [role, date]</div>
       </div>
       <footer class="slide-footer">
         <div class="foot-left"><img src="assets/hdnb-logo.png" alt="HDNB"><span>PM Bootcamp &middot; Class 5</span></div>
-        <span class="pageno">51</span>
+        <span class="pageno">52</span>
       </footer>
     </section>
   
@@ -4348,7 +4448,7 @@ Signed: [role, date]</div>
       </div>
       <footer class="slide-footer">
         <div class="foot-left"><img src="assets/hdnb-logo.png" alt="HDNB"><span>PM Bootcamp &middot; Class 5</span></div>
-        <span class="pageno">52</span>
+        <span class="pageno">53</span>
       </footer>
     </section>
   
@@ -4430,7 +4530,7 @@ Signed: [role, date]</div>
       </div>
       <footer class="slide-footer">
         <div class="foot-left"><img src="assets/hdnb-logo.png" alt="HDNB"><span>PM Bootcamp &middot; Class 5</span></div>
-        <span class="pageno">53</span>
+        <span class="pageno">54</span>
       </footer>
     </section>
   
@@ -4443,7 +4543,7 @@ Signed: [role, date]</div>
       </div>
       <footer class="slide-footer">
         <div class="foot-left"><img src="assets/hdnb-logo.png" alt="HDNB"><span>PM Bootcamp &middot; Class 5</span></div>
-        <span class="pageno">54</span>
+        <span class="pageno">55</span>
       </footer>
     </section>
   
@@ -4470,7 +4570,7 @@ Signed: [role, date]</div>
       </div>
       <footer class="slide-footer">
         <div class="foot-left"><img src="assets/hdnb-logo.png" alt="HDNB"><span>PM Bootcamp &middot; Class 5</span></div>
-        <span class="pageno">55</span>
+        <span class="pageno">56</span>
       </footer>
     </section>
   
@@ -4589,7 +4689,7 @@ Signed: [role, date]</div>
       </div>
       <footer class="slide-footer">
         <div class="foot-left"><img src="assets/hdnb-logo.png" alt="HDNB"><span>PM Bootcamp &middot; Class 5</span></div>
-        <span class="pageno">56</span>
+        <span class="pageno">57</span>
       </footer>
     </section>
   
@@ -4616,7 +4716,7 @@ Signed: [role, date]</div>
       </div>
       <footer class="slide-footer">
         <div class="foot-left"><img src="assets/hdnb-logo.png" alt="HDNB"><span>PM Bootcamp &middot; Class 5</span></div>
-        <span class="pageno">57</span>
+        <span class="pageno">58</span>
       </footer>
     </section>
   
@@ -4666,7 +4766,7 @@ Signed: [role, date]</div>
       </div>
       <footer class="slide-footer">
         <div class="foot-left"><img src="assets/hdnb-logo.png" alt="HDNB"><span>PM Bootcamp &middot; Class 5</span></div>
-        <span class="pageno">58</span>
+        <span class="pageno">59</span>
       </footer>
     </section>
   
@@ -4758,7 +4858,7 @@ Signed: [role, date]</div>
       </div>
       <footer class="slide-footer">
         <div class="foot-left"><img src="assets/hdnb-logo.png" alt="HDNB"><span>PM Bootcamp &middot; Class 5</span></div>
-        <span class="pageno">59</span>
+        <span class="pageno">60</span>
       </footer>
     </section>
   
@@ -4852,7 +4952,7 @@ Signed: [role, date]</div>
       </div>
       <footer class="slide-footer">
         <div class="foot-left"><img src="assets/hdnb-logo.png" alt="HDNB"><span>PM Bootcamp &middot; Class 5</span></div>
-        <span class="pageno">60</span>
+        <span class="pageno">61</span>
       </footer>
     </section>
   
@@ -4915,7 +5015,7 @@ Signed: [role, date]</div>
       </div>
       <footer class="slide-footer">
         <div class="foot-left"><img src="assets/hdnb-logo.png" alt="HDNB"><span>PM Bootcamp &middot; Class 5</span></div>
-        <span class="pageno">61</span>
+        <span class="pageno">62</span>
       </footer>
     </section>
   
@@ -4928,7 +5028,7 @@ Signed: [role, date]</div>
       </div>
       <footer class="slide-footer">
         <div class="foot-left"><img src="assets/hdnb-logo.png" alt="HDNB"><span>PM Bootcamp &middot; Class 5</span></div>
-        <span class="pageno">62</span>
+        <span class="pageno">63</span>
       </footer>
     </section>
   
@@ -4989,7 +5089,7 @@ Signed: [role, date]</div>
       </div>
       <footer class="slide-footer">
         <div class="foot-left"><img src="assets/hdnb-logo.png" alt="HDNB"><span>PM Bootcamp &middot; Class 5</span></div>
-        <span class="pageno">63</span>
+        <span class="pageno">64</span>
       </footer>
     </section>
   
@@ -5016,7 +5116,7 @@ Signed: [role, date]</div>
       </div>
       <footer class="slide-footer">
         <div class="foot-left"><img src="assets/hdnb-logo.png" alt="HDNB"><span>PM Bootcamp &middot; Class 5</span></div>
-        <span class="pageno">64</span>
+        <span class="pageno">65</span>
       </footer>
     </section>
   
@@ -5043,7 +5143,7 @@ Signed: [role, date]</div>
       </div>
       <footer class="slide-footer">
         <div class="foot-left"><img src="assets/hdnb-logo.png" alt="HDNB"><span>PM Bootcamp &middot; Class 5</span></div>
-        <span class="pageno">65</span>
+        <span class="pageno">66</span>
       </footer>
     </section>
   
@@ -5115,7 +5215,7 @@ Signed: [role, date]</div>
       </div>
       <footer class="slide-footer">
         <div class="foot-left"><img src="assets/hdnb-logo.png" alt="HDNB"><span>PM Bootcamp &middot; Class 5</span></div>
-        <span class="pageno">66</span>
+        <span class="pageno">67</span>
       </footer>
     </section>
   
@@ -5142,7 +5242,7 @@ Signed: [role, date]</div>
       </div>
       <footer class="slide-footer">
         <div class="foot-left"><img src="assets/hdnb-logo.png" alt="HDNB"><span>PM Bootcamp &middot; Class 5</span></div>
-        <span class="pageno">67</span>
+        <span class="pageno">68</span>
       </footer>
     </section>
   
@@ -5210,7 +5310,7 @@ Questions or issues: [role and channel].</div>
       </div>
       <footer class="slide-footer">
         <div class="foot-left"><img src="assets/hdnb-logo.png" alt="HDNB"><span>PM Bootcamp &middot; Class 5</span></div>
-        <span class="pageno">68</span>
+        <span class="pageno">69</span>
       </footer>
     </section>
   
@@ -5223,7 +5323,7 @@ Questions or issues: [role and channel].</div>
       </div>
       <footer class="slide-footer">
         <div class="foot-left"><img src="assets/hdnb-logo.png" alt="HDNB"><span>PM Bootcamp &middot; Class 5</span></div>
-        <span class="pageno">69</span>
+        <span class="pageno">70</span>
       </footer>
     </section>
   
@@ -5261,7 +5361,7 @@ Questions or issues: [role and channel].</div>
       </div>
       <footer class="slide-footer">
         <div class="foot-left"><img src="assets/hdnb-logo.png" alt="HDNB"><span>PM Bootcamp &middot; Class 5</span></div>
-        <span class="pageno">70</span>
+        <span class="pageno">71</span>
       </footer>
     </section>
   
@@ -5288,7 +5388,7 @@ Questions or issues: [role and channel].</div>
       </div>
       <footer class="slide-footer">
         <div class="foot-left"><img src="assets/hdnb-logo.png" alt="HDNB"><span>PM Bootcamp &middot; Class 5</span></div>
-        <span class="pageno">71</span>
+        <span class="pageno">72</span>
       </footer>
     </section>
   
@@ -5315,7 +5415,7 @@ Questions or issues: [role and channel].</div>
       </div>
       <footer class="slide-footer">
         <div class="foot-left"><img src="assets/hdnb-logo.png" alt="HDNB"><span>PM Bootcamp &middot; Class 5</span></div>
-        <span class="pageno">72</span>
+        <span class="pageno">73</span>
       </footer>
     </section>
   
@@ -5342,7 +5442,7 @@ Questions or issues: [role and channel].</div>
       </div>
       <footer class="slide-footer">
         <div class="foot-left"><img src="assets/hdnb-logo.png" alt="HDNB"><span>PM Bootcamp &middot; Class 5</span></div>
-        <span class="pageno">73</span>
+        <span class="pageno">74</span>
       </footer>
     </section>
   
@@ -5413,7 +5513,7 @@ Next sprint starts [date]. Provisional goal: [one line].</div>
       </div>
       <footer class="slide-footer">
         <div class="foot-left"><img src="assets/hdnb-logo.png" alt="HDNB"><span>PM Bootcamp &middot; Class 5</span></div>
-        <span class="pageno">74</span>
+        <span class="pageno">75</span>
       </footer>
     </section>
   
@@ -5440,7 +5540,7 @@ Next sprint starts [date]. Provisional goal: [one line].</div>
       </div>
       <footer class="slide-footer">
         <div class="foot-left"><img src="assets/hdnb-logo.png" alt="HDNB"><span>PM Bootcamp &middot; Class 5</span></div>
-        <span class="pageno">75</span>
+        <span class="pageno">76</span>
       </footer>
     </section>
   
@@ -5505,7 +5605,7 @@ Next: [ship, iterate or stop, and the reason]</div>
       </div>
       <footer class="slide-footer">
         <div class="foot-left"><img src="assets/hdnb-logo.png" alt="HDNB"><span>PM Bootcamp &middot; Class 5</span></div>
-        <span class="pageno">76</span>
+        <span class="pageno">77</span>
       </footer>
     </section>
   
@@ -5532,7 +5632,7 @@ Next: [ship, iterate or stop, and the reason]</div>
       </div>
       <footer class="slide-footer">
         <div class="foot-left"><img src="assets/hdnb-logo.png" alt="HDNB"><span>PM Bootcamp &middot; Class 5</span></div>
-        <span class="pageno">77</span>
+        <span class="pageno">78</span>
       </footer>
     </section>
 
@@ -5543,7 +5643,7 @@ Next: [ship, iterate or stop, and the reason]</div>
       </div>
       <footer class="slide-footer">
         <div class="foot-left"><img src="assets/hdnb-logo.png" alt="HDNB"><span>PM Bootcamp &middot; Class 5</span></div>
-        <span class="pageno">78</span>
+        <span class="pageno">79</span>
       </footer>
     </section>
     </div>
